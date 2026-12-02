@@ -1,0 +1,29 @@
+{
+  "name": "@naba/sms-twilio",
+  "version": "0.1.0",
+  "description": "Twilio sandbox SMS adapter.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "customer-experience",
+    "capability": "sms",
+    "countries": [
+      "US",
+      "GB",
+      "CA",
+      "AE",
+      "IN",
+      "SG",
+      "SA",
+      "AU"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "sms.twilio"
+    ]
+  }
+}

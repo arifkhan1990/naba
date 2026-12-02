@@ -1,0 +1,54 @@
+{
+  "name": "@naba/cli",
+  "version": "0.1.0",
+  "description": "NABA command-line interface: create, add, ask, generate and inspect projects.",
+  "keywords": [
+    "naba",
+    "framework",
+    "full-stack"
+  ],
+  "license": "MIT",
+  "author": "NABA Contributors",
+  "homepage": "https://github.com/arifkhan1990/naba#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifkhan1990/naba.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/arifkhan1990/naba/issues"
+  },
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "bin": {
+    "naba": "./dist/src/index.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "naba.package.json"
+  ],
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-templates.mjs",
+    "test": "node --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist templates"
+  },
+  "dependencies": {
+    "@naba/core": "workspace:*"
+  },
+  "devDependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
+}

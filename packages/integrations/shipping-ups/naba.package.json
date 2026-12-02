@@ -1,0 +1,28 @@
+{
+  "name": "@naba/shipping-ups",
+  "version": "0.1.0",
+  "description": "UPS sandbox shipping adapter.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "logistics",
+    "capability": "shipping",
+    "countries": [
+      "US",
+      "GB",
+      "CA",
+      "AE",
+      "IN",
+      "SG",
+      "SA"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "shipping.ups"
+    ]
+  }
+}

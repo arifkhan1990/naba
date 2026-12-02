@@ -1,0 +1,21 @@
+{
+  "name": "@naba/core",
+  "version": "0.1.0",
+  "description": "Registry, configuration, money, events, logging and country primitives.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "core",
+    "maturity": "stable",
+    "implemented": true,
+    "countries": [
+      "*"
+    ],
+    "provides": [
+      "core.registry",
+      "core.money",
+      "core.events",
+      "core.config",
+      "core.countries"
+    ]
+  }
+}

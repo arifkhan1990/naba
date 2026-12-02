@@ -1,0 +1,23 @@
+# Keep the build context small and reproducible. Builds regenerate dist.
+#
+# Both images (API + storefront) share this context. `deploy/` must stay
+# available because web.Dockerfile copies deploy/nginx.conf; `examples/` is the
+# demo source and `packages/` is the workspace.
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/coverage
+**/.vite
+**/playwright-report
+**/test-results
+.git
+.github
+.env
+.env.*
+!/.env.example
+tmp
+artifacts
+docs
+registry
+requierments.md
+.DS_Store

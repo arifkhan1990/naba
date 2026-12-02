@@ -1,0 +1,23 @@
+{
+  "name": "@naba/country-gb",
+  "version": "0.1.0",
+  "description": "United Kingdom country pack: GBP, en-GB, VAT 20%.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "country",
+    "domain": "localization",
+    "countries": [
+      "GB"
+    ],
+    "maturity": "stable",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "country.GB",
+      "tax.vat.GB",
+      "locale.en-GB"
+    ]
+  }
+}

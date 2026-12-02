@@ -1,0 +1,49 @@
+{
+  "name": "naba-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NABA - AI-native, country-aware, modular full-stack framework",
+  "license": "MIT",
+  "author": "NABA Contributors",
+  "homepage": "https://github.com/arifkhan1990/naba#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifkhan1990/naba.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arifkhan1990/naba/issues"
+  },
+  "keywords": [
+    "naba",
+    "framework",
+    "full-stack",
+    "typescript",
+    "country-aware",
+    "ecommerce",
+    "code-generation"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present --workspace-concurrency=4 build",
+    "test": "pnpm -r --filter '!@naba/e2e' --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "verify": "pnpm build && pnpm test && pnpm acceptance",
+    "acceptance": "node scripts/acceptance.mjs examples/demo-store && node scripts/acceptance.mjs examples/us-store",
+    "release:check": "node scripts/check-release.mjs",
+    "release:pack": "node scripts/pack-release.mjs",
+    "metadata:sync": "node scripts/sync-metadata.mjs",
+    "metadata:check": "node scripts/sync-metadata.mjs --check",
+    "naba": "node packages/cli/dist/src/index.js",
+    "demo:create": "node packages/cli/dist/src/index.js create examples/demo-store --country BD --preset ecommerce --yes --local",
+    "clean": "pnpm -r --if-present clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.2"
+  }
+}

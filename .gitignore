@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+examples/*/apps/web/dist/
+.DS_Store
+coverage/
+/tmp/
+.naba/
+*.log
+release/
+packages/cli/templates/

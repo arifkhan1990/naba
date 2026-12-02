@@ -1,0 +1,23 @@
+{
+  "name": "@naba/country-ae",
+  "version": "0.1.0",
+  "description": "United Arab Emirates country pack: AED, ar-AE, VAT 5%.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "country",
+    "domain": "localization",
+    "countries": [
+      "AE"
+    ],
+    "maturity": "stable",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "country.AE",
+      "tax.vat.AE",
+      "locale.ar-AE"
+    ]
+  }
+}

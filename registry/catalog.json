@@ -1,0 +1,2852 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "packages": [
+    {
+      "name": "@naba/core",
+      "version": "0.1.0",
+      "description": "Registry, configuration, money, events, logging and country primitives.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "core",
+        "maturity": "stable",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "provides": [
+          "core.registry",
+          "core.money",
+          "core.events",
+          "core.config",
+          "core.countries"
+        ]
+      }
+    },
+    {
+      "name": "@naba/runtime",
+      "version": "0.1.0",
+      "description": "HTTP router, service container, module lifecycle and app host.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "runtime",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "runtime.http",
+          "runtime.services",
+          "runtime.modules"
+        ]
+      }
+    },
+    {
+      "name": "@naba/cli",
+      "version": "0.1.0",
+      "description": "Conversational scaffold CLI: create, add, remove, inspect, doctor.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "devtool",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "cli.create",
+          "cli.inspect",
+          "cli.business"
+        ],
+        "permissions": [
+          "cli:registry:read"
+        ]
+      }
+    },
+    {
+      "name": "@naba/auth",
+      "version": "0.1.0",
+      "description": "HMAC token authentication module for generated applications.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "business-domain",
+        "domain": "security",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0",
+          "@naba/auth-oidc": "^0.1.0"
+        },
+        "provides": [
+          "auth.token",
+          "auth.verify"
+        ],
+        "permissions": [
+          "auth:token",
+          "auth:verify"
+        ],
+        "events": {
+          "publishes": [
+            "auth.token.issued"
+          ],
+          "subscribes": []
+        }
+      }
+    },
+    {
+      "name": "@naba/auth-oidc",
+      "version": "0.1.0",
+      "description": "OIDC/JWKS SSO verifier and runtime authorizer for NABA.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "security",
+        "domain": "security",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "auth.oidc",
+          "auth.oidc.verify",
+          "auth.oidc.authorize"
+        ],
+        "permissions": [
+          "auth:oidc"
+        ]
+      }
+    },
+    {
+      "name": "@naba/commerce",
+      "version": "0.1.0",
+      "description": "Catalog, cart, checkout, orders and storefront API routes.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "business-domain",
+        "domain": "commerce",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0",
+          "@naba/inventory": "^0.1.0",
+          "@naba/payment": "^0.1.0",
+          "@naba/tax": "^0.1.0"
+        },
+        "provides": [
+          "commerce.catalog",
+          "commerce.cart",
+          "commerce.checkout",
+          "commerce.orders"
+        ],
+        "consumes": [
+          "inventory.stock",
+          "payment.intents"
+        ],
+        "permissions": [
+          "commerce:read",
+          "commerce:write",
+          "commerce:checkout"
+        ],
+        "events": {
+          "publishes": [
+            "order.created",
+            "order.confirmed",
+            "order.cancelled"
+          ],
+          "subscribes": [
+            "inventory.reserved",
+            "payment.succeeded"
+          ]
+        }
+      }
+    },
+    {
+      "name": "@naba/inventory",
+      "version": "0.1.0",
+      "description": "Atomic in-process stock, reservations and release/commit lifecycle.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "business-domain",
+        "domain": "inventory-warehouse",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "inventory.stock",
+          "inventory.reservations"
+        ],
+        "permissions": [
+          "inventory:read",
+          "inventory:reserve",
+          "inventory:commit"
+        ],
+        "events": {
+          "publishes": [
+            "inventory.reserved",
+            "inventory.released",
+            "inventory.committed"
+          ],
+          "subscribes": [
+            "order.confirmed",
+            "order.cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "name": "@naba/payment",
+      "version": "0.1.0",
+      "description": "Payment intents, verification and refunds over provider adapters.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "business-domain",
+        "domain": "payment-management",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.intents",
+          "payment.verify",
+          "payment.refunds"
+        ],
+        "permissions": [
+          "payment:read",
+          "payment:create",
+          "payment:refund"
+        ],
+        "events": {
+          "publishes": [
+            "payment.initiated",
+            "payment.succeeded",
+            "payment.refunded"
+          ],
+          "subscribes": [
+            "order.created"
+          ]
+        }
+      }
+    },
+    {
+      "name": "@naba/accounting",
+      "version": "0.1.0",
+      "description": "Immutable journals, double-entry posting and trial balance.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "business-domain",
+        "domain": "accounting",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "accounting.journals",
+          "accounting.trial-balance"
+        ],
+        "permissions": [
+          "accounting:read",
+          "accounting:post"
+        ],
+        "events": {
+          "publishes": [
+            "accounting.journal_posted"
+          ],
+          "subscribes": [
+            "order.confirmed"
+          ]
+        }
+      }
+    },
+    {
+      "name": "@naba/tax",
+      "version": "0.1.0",
+      "description": "Country and region tax engine with inclusive/exclusive rates.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "business-capability",
+        "domain": "tax",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "tax.rates",
+          "tax.calculate",
+          "tax.jurisdiction"
+        ]
+      }
+    },
+    {
+      "name": "@naba/persistence",
+      "version": "0.1.0",
+      "description": "StateStore implementations: in-memory and atomic JSON files.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "backend",
+        "maturity": "stable",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "persistence.state-store",
+          "persistence.memory",
+          "persistence.file"
+        ]
+      }
+    },
+    {
+      "name": "@naba/database-postgres",
+      "version": "0.1.0",
+      "description": "Embedded PGlite and server PostgreSQL StateStore with migrations.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "backend",
+        "maturity": "beta",
+        "implemented": true,
+        "countries": [
+          "*"
+        ],
+        "dependencies": {
+          "@naba/core": "^0.1.0",
+          "@naba/persistence": "^0.1.0"
+        },
+        "provides": [
+          "database.postgres",
+          "database.pglite",
+          "database.migrations"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-bd",
+      "version": "0.1.0",
+      "description": "Bangladesh country pack: BDT, bn-BD, VAT 15%, local providers.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.BD",
+          "tax.vat.BD",
+          "locale.bn-BD"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-us",
+      "version": "0.1.0",
+      "description": "United States country pack: USD, en-US, state sales tax, US carriers.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "US"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.US",
+          "tax.sales-tax.US",
+          "locale.en-US"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-gb",
+      "version": "0.1.0",
+      "description": "United Kingdom country pack: GBP, en-GB, VAT 20%.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "GB"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.GB",
+          "tax.vat.GB",
+          "locale.en-GB"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-ae",
+      "version": "0.1.0",
+      "description": "United Arab Emirates country pack: AED, ar-AE, VAT 5%.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "AE"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.AE",
+          "tax.vat.AE",
+          "locale.ar-AE"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-in",
+      "version": "0.1.0",
+      "description": "India country pack: INR, en-IN, GST 18%.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "IN"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.IN",
+          "tax.gst.IN",
+          "locale.en-IN"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-sg",
+      "version": "0.1.0",
+      "description": "Singapore country pack: SGD, en-SG, GST 9%.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "SG"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.SG",
+          "tax.gst.SG",
+          "locale.en-SG"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-ca",
+      "version": "0.1.0",
+      "description": "Canada country pack: CAD, en-CA, GST 5%.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "CA"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.CA",
+          "tax.gst.CA",
+          "locale.en-CA"
+        ]
+      }
+    },
+    {
+      "name": "@naba/country-sa",
+      "version": "0.1.0",
+      "description": "Saudi Arabia country pack: SAR, ar-SA, VAT 15%.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "country",
+        "domain": "localization",
+        "countries": [
+          "SA"
+        ],
+        "maturity": "stable",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "country.SA",
+          "tax.vat.SA",
+          "locale.ar-SA"
+        ]
+      }
+    },
+    {
+      "name": "@naba/payment-bkash",
+      "version": "0.1.0",
+      "description": "bKash sandbox payment adapter for Bangladesh.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "payment-management",
+        "capability": "payment",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.bkash"
+        ]
+      }
+    },
+    {
+      "name": "@naba/payment-nagad",
+      "version": "0.1.0",
+      "description": "Nagad sandbox payment adapter for Bangladesh.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "payment-management",
+        "capability": "payment",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.nagad"
+        ]
+      }
+    },
+    {
+      "name": "@naba/payment-sslcommerz",
+      "version": "0.1.0",
+      "description": "SSLCommerz sandbox payment adapter for Bangladesh.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "payment-management",
+        "capability": "payment",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.sslcommerz"
+        ]
+      }
+    },
+    {
+      "name": "@naba/payment-stripe",
+      "version": "0.1.0",
+      "description": "Stripe sandbox payment adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "payment-management",
+        "capability": "payment",
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "AE",
+          "SG",
+          "IN"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.stripe"
+        ]
+      }
+    },
+    {
+      "name": "@naba/payment-paypal",
+      "version": "0.1.0",
+      "description": "PayPal sandbox payment adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "payment-management",
+        "capability": "payment",
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "AE",
+          "SG"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.paypal"
+        ]
+      }
+    },
+    {
+      "name": "@naba/payment-googlepay",
+      "version": "0.1.0",
+      "description": "Google Pay sandbox payment adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "payment-management",
+        "capability": "payment",
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "IN",
+          "SG"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "payment.googlepay"
+        ]
+      }
+    },
+    {
+      "name": "@naba/shipping-pathao",
+      "version": "0.1.0",
+      "description": "Pathao sandbox shipping adapter for Bangladesh.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "logistics",
+        "capability": "shipping",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "shipping.pathao"
+        ]
+      }
+    },
+    {
+      "name": "@naba/shipping-steadfast",
+      "version": "0.1.0",
+      "description": "Steadfast sandbox shipping adapter for Bangladesh.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "logistics",
+        "capability": "shipping",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "shipping.steadfast"
+        ]
+      }
+    },
+    {
+      "name": "@naba/shipping-usps",
+      "version": "0.1.0",
+      "description": "USPS sandbox shipping adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "logistics",
+        "capability": "shipping",
+        "countries": [
+          "US"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "shipping.usps"
+        ]
+      }
+    },
+    {
+      "name": "@naba/shipping-ups",
+      "version": "0.1.0",
+      "description": "UPS sandbox shipping adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "logistics",
+        "capability": "shipping",
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "AE"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "shipping.ups"
+        ]
+      }
+    },
+    {
+      "name": "@naba/shipping-fedex",
+      "version": "0.1.0",
+      "description": "FedEx sandbox shipping adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "logistics",
+        "capability": "shipping",
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "AE"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "shipping.fedex"
+        ]
+      }
+    },
+    {
+      "name": "@naba/sms-bulksms",
+      "version": "0.1.0",
+      "description": "BulkSMS sandbox adapter for Bangladesh.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "customer-experience",
+        "capability": "sms",
+        "countries": [
+          "BD"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "sms.bulksms"
+        ]
+      }
+    },
+    {
+      "name": "@naba/sms-twilio",
+      "version": "0.1.0",
+      "description": "Twilio sandbox SMS adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "customer-experience",
+        "capability": "sms",
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "AU",
+          "SG"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "sms.twilio"
+        ]
+      }
+    },
+    {
+      "name": "@naba/email-resend",
+      "version": "0.1.0",
+      "description": "Resend sandbox transactional email adapter.",
+      "naba": {
+        "apiVersion": "1",
+        "type": "integration",
+        "domain": "customer-experience",
+        "capability": "email",
+        "countries": [
+          "*"
+        ],
+        "maturity": "beta",
+        "implemented": true,
+        "dependencies": {
+          "@naba/core": "^0.1.0"
+        },
+        "provides": [
+          "email.resend"
+        ]
+      }
+    }
+  ],
+  "domains": [
+    {
+      "id": "commerce",
+      "name": "Commerce",
+      "group": "commerce-retail",
+      "description": "Product catalog, cart, checkout and order lifecycle APIs.",
+      "status": "implemented",
+      "packages": [
+        "@naba/commerce"
+      ],
+      "capabilities": [
+        "catalog",
+        "cart",
+        "checkout",
+        "orders"
+      ],
+      "dependencies": [
+        "inventory-warehouse",
+        "payment-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "retail-pos",
+      "name": "Retail & POS",
+      "group": "commerce-retail",
+      "description": "In-store point of sale, barcode scanning, returns and offline sales.",
+      "status": "planned",
+      "packages": [
+        "@naba/retail-pos",
+        "@naba/retail-pos-offline"
+      ],
+      "capabilities": [
+        "pos",
+        "barcode",
+        "cash-drawer",
+        "returns",
+        "offline-sales"
+      ],
+      "dependencies": [
+        "commerce",
+        "inventory-warehouse",
+        "payment-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace",
+      "group": "commerce-retail",
+      "description": "Multi-vendor listings, commissions, seller payouts and settlements.",
+      "status": "planned",
+      "packages": [
+        "@naba/marketplace",
+        "@naba/marketplace-payouts"
+      ],
+      "capabilities": [
+        "vendors",
+        "commissions",
+        "listings",
+        "payouts"
+      ],
+      "dependencies": [
+        "commerce",
+        "payment-management",
+        "logistics"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "wholesale",
+      "name": "Wholesale",
+      "group": "commerce-retail",
+      "description": "B2B price tiers, quotes, minimum order quantities and account pricing.",
+      "status": "planned",
+      "packages": [
+        "@naba/wholesale"
+      ],
+      "capabilities": [
+        "b2b-pricing",
+        "tier-pricing",
+        "quotes",
+        "min-order"
+      ],
+      "dependencies": [
+        "commerce",
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "franchise",
+      "name": "Franchise",
+      "group": "commerce-retail",
+      "description": "Franchisee onboarding, territories, royalties and store-level reporting.",
+      "status": "planned",
+      "packages": [
+        "@naba/franchise"
+      ],
+      "capabilities": [
+        "franchisees",
+        "royalties",
+        "territories",
+        "store-profiles"
+      ],
+      "dependencies": [
+        "commerce",
+        "financial-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "group": "sales-marketing",
+      "description": "Contacts, accounts, deal pipelines and activity tracking.",
+      "status": "planned",
+      "packages": [
+        "@naba/crm"
+      ],
+      "capabilities": [
+        "contacts",
+        "accounts",
+        "deals",
+        "pipeline",
+        "activities"
+      ],
+      "dependencies": [
+        "customer-experience"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "sales-automation",
+      "name": "Sales Automation",
+      "group": "sales-marketing",
+      "description": "Lead scoring, outreach sequences, forecasting and territory rules.",
+      "status": "planned",
+      "packages": [
+        "@naba/sales-automation"
+      ],
+      "capabilities": [
+        "lead-scoring",
+        "sequences",
+        "forecasting",
+        "territories"
+      ],
+      "dependencies": [
+        "crm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "marketing-automation",
+      "name": "Marketing Automation",
+      "group": "sales-marketing",
+      "description": "Campaigns, audience segments and multi-step customer journeys.",
+      "status": "planned",
+      "packages": [
+        "@naba/marketing-automation"
+      ],
+      "capabilities": [
+        "campaigns",
+        "segments",
+        "journeys",
+        "email-campaigns"
+      ],
+      "dependencies": [
+        "crm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "advertising-affiliate",
+      "name": "Advertising & Affiliate",
+      "group": "sales-marketing",
+      "description": "Paid campaigns, affiliate programs, attribution and conversion tracking.",
+      "status": "planned",
+      "packages": [
+        "@naba/advertising-affiliate"
+      ],
+      "capabilities": [
+        "ad-campaigns",
+        "affiliates",
+        "attribution",
+        "conversions"
+      ],
+      "dependencies": [
+        "marketing-automation"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "customer-experience",
+      "name": "Customer Experience",
+      "group": "sales-marketing",
+      "description": "Feedback, NPS, customer journeys and account health scoring.",
+      "status": "planned",
+      "packages": [
+        "@naba/customer-experience"
+      ],
+      "capabilities": [
+        "feedback",
+        "nps",
+        "journeys",
+        "health-score"
+      ],
+      "dependencies": [
+        "crm",
+        "support"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "financial-management",
+      "name": "Financial Management",
+      "group": "finance-accounting",
+      "description": "General ledger planning, budgets, financial reports and period close.",
+      "status": "planned",
+      "packages": [
+        "@naba/financial-management"
+      ],
+      "capabilities": [
+        "gl",
+        "budgets",
+        "reports",
+        "close"
+      ],
+      "dependencies": [
+        "accounting"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting",
+      "group": "finance-accounting",
+      "description": "Immutable double-entry journals, trial balance and revenue posting.",
+      "status": "implemented",
+      "packages": [
+        "@naba/accounting"
+      ],
+      "capabilities": [
+        "journals",
+        "ledger",
+        "trial-balance",
+        "tax-posting"
+      ],
+      "dependencies": [],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "payment-management",
+      "name": "Payment Management",
+      "group": "finance-accounting",
+      "description": "Payment intents, provider verification and refunds. Reconciliation is roadmap.",
+      "status": "implemented",
+      "packages": [
+        "@naba/payment"
+      ],
+      "capabilities": [
+        "intents",
+        "verify",
+        "refunds",
+        "provider-selection"
+      ],
+      "dependencies": [
+        "accounting"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "billing-subscription",
+      "name": "Billing & Subscription",
+      "group": "finance-accounting",
+      "description": "Plans, recurring subscriptions, invoicing and dunning workflows.",
+      "status": "planned",
+      "packages": [
+        "@naba/billing-subscription"
+      ],
+      "capabilities": [
+        "plans",
+        "subscriptions",
+        "invoices",
+        "dunning"
+      ],
+      "dependencies": [
+        "payment-management",
+        "accounting"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "treasury",
+      "name": "Treasury",
+      "group": "finance-accounting",
+      "description": "Cash positions, bank accounts, liquidity forecasts and reconciliation.",
+      "status": "planned",
+      "packages": [
+        "@naba/treasury"
+      ],
+      "capabilities": [
+        "cash-position",
+        "bank-accounts",
+        "forecasts",
+        "reconciliation"
+      ],
+      "dependencies": [
+        "financial-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "tax",
+      "name": "Tax",
+      "group": "finance-accounting",
+      "description": "Country tax rates, returns, withholding and exemption handling.",
+      "status": "planned",
+      "packages": [
+        "@naba/tax"
+      ],
+      "capabilities": [
+        "tax-rates",
+        "tax-returns",
+        "withholding",
+        "exemptions"
+      ],
+      "dependencies": [
+        "accounting"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "procurement",
+      "name": "Procurement",
+      "group": "supply-chain-operations",
+      "description": "Purchase orders, RFQs, approval chains and goods receiving.",
+      "status": "planned",
+      "packages": [
+        "@naba/procurement"
+      ],
+      "capabilities": [
+        "purchase-orders",
+        "rfq",
+        "approvals",
+        "receiving"
+      ],
+      "dependencies": [
+        "supplier-management",
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "supplier-management",
+      "name": "Supplier Management",
+      "group": "supply-chain-operations",
+      "description": "Supplier records, onboarding, scorecards and commercial contracts.",
+      "status": "planned",
+      "packages": [
+        "@naba/supplier-management"
+      ],
+      "capabilities": [
+        "suppliers",
+        "scorecards",
+        "contracts",
+        "onboarding"
+      ],
+      "dependencies": [],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "inventory-warehouse",
+      "name": "Inventory & Warehouse",
+      "group": "supply-chain-operations",
+      "description": "In-process stock levels with atomic reservations, commits and releases. Warehouse transfers are roadmap.",
+      "status": "implemented",
+      "packages": [
+        "@naba/inventory"
+      ],
+      "capabilities": [
+        "stock",
+        "reservations",
+        "commit",
+        "release",
+        "restock"
+      ],
+      "dependencies": [],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "supply-chain",
+      "name": "Supply Chain",
+      "group": "supply-chain-operations",
+      "description": "Demand planning, replenishment, allocation and chain visibility.",
+      "status": "planned",
+      "packages": [
+        "@naba/supply-chain"
+      ],
+      "capabilities": [
+        "demand-planning",
+        "replenishment",
+        "allocation",
+        "visibility"
+      ],
+      "dependencies": [
+        "inventory-warehouse",
+        "logistics",
+        "procurement"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics",
+      "group": "supply-chain-operations",
+      "description": "Shipments, carrier selection, route planning and tracking.",
+      "status": "planned",
+      "packages": [
+        "@naba/logistics"
+      ],
+      "capabilities": [
+        "shipments",
+        "carriers",
+        "routes",
+        "tracking"
+      ],
+      "dependencies": [
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "group": "supply-chain-operations",
+      "description": "Bills of material, work orders, routings and shop-floor execution.",
+      "status": "planned",
+      "packages": [
+        "@naba/manufacturing"
+      ],
+      "capabilities": [
+        "bom",
+        "work-orders",
+        "routing",
+        "shop-floor"
+      ],
+      "dependencies": [
+        "inventory-warehouse",
+        "qms",
+        "plm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "plm",
+      "name": "Product Lifecycle (PLM)",
+      "group": "supply-chain-operations",
+      "description": "Item masters, revisions, BOM lifecycle and engineering change control.",
+      "status": "planned",
+      "packages": [
+        "@naba/plm"
+      ],
+      "capabilities": [
+        "items",
+        "revisions",
+        "bom-lifecycle",
+        "change-control"
+      ],
+      "dependencies": [
+        "engineering-operations"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "qms",
+      "name": "Quality (QMS)",
+      "group": "supply-chain-operations",
+      "description": "Inspections, non-conformance, CAPA and quality audits.",
+      "status": "planned",
+      "packages": [
+        "@naba/qms"
+      ],
+      "capabilities": [
+        "inspections",
+        "nonconformance",
+        "capa",
+        "audits"
+      ],
+      "dependencies": [
+        "manufacturing"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "asset-maintenance",
+      "name": "Asset & Maintenance",
+      "group": "supply-chain-operations",
+      "description": "Asset registers, maintenance work orders, schedules and downtime.",
+      "status": "planned",
+      "packages": [
+        "@naba/asset-maintenance"
+      ],
+      "capabilities": [
+        "assets",
+        "work-orders",
+        "schedules",
+        "downtime"
+      ],
+      "dependencies": [
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "engineering-operations",
+      "name": "Engineering Operations",
+      "group": "supply-chain-operations",
+      "description": "Engineering documents, CAD links, requirements and release records.",
+      "status": "planned",
+      "packages": [
+        "@naba/engineering-operations"
+      ],
+      "capabilities": [
+        "documents",
+        "cad-links",
+        "requirements",
+        "releases"
+      ],
+      "dependencies": [],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "hrm",
+      "name": "HRM",
+      "group": "people-hr",
+      "description": "Employee records, org structure, leave and HR documents.",
+      "status": "planned",
+      "packages": [
+        "@naba/hrm"
+      ],
+      "capabilities": [
+        "employees",
+        "org-structure",
+        "leave",
+        "documents"
+      ],
+      "dependencies": [
+        "payroll"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "workforce",
+      "name": "Workforce",
+      "group": "people-hr",
+      "description": "Shift planning, attendance, timesheets and workforce scheduling.",
+      "status": "planned",
+      "packages": [
+        "@naba/workforce"
+      ],
+      "capabilities": [
+        "shifts",
+        "attendance",
+        "timesheets",
+        "scheduling"
+      ],
+      "dependencies": [
+        "hrm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "payroll",
+      "name": "Payroll",
+      "group": "people-hr",
+      "description": "Pay runs, deductions, benefits and payslip generation.",
+      "status": "planned",
+      "packages": [
+        "@naba/payroll"
+      ],
+      "capabilities": [
+        "pay-runs",
+        "deductions",
+        "benefits",
+        "payslips"
+      ],
+      "dependencies": [
+        "hrm",
+        "accounting"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "talent-performance",
+      "name": "Talent & Performance",
+      "group": "people-hr",
+      "description": "Goals, performance reviews, succession planning and competencies.",
+      "status": "planned",
+      "packages": [
+        "@naba/talent-performance"
+      ],
+      "capabilities": [
+        "goals",
+        "reviews",
+        "succession",
+        "competencies"
+      ],
+      "dependencies": [
+        "hrm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "learning-development",
+      "name": "Learning & Development",
+      "group": "people-hr",
+      "description": "Courses, enrollments, certifications and learning paths.",
+      "status": "planned",
+      "packages": [
+        "@naba/learning-development"
+      ],
+      "capabilities": [
+        "courses",
+        "enrollments",
+        "certifications",
+        "paths"
+      ],
+      "dependencies": [
+        "talent-performance"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "group": "service-experience",
+      "description": "Tickets, SLAs, queues and a customer knowledge base.",
+      "status": "planned",
+      "packages": [
+        "@naba/support"
+      ],
+      "capabilities": [
+        "tickets",
+        "sla",
+        "queues",
+        "knowledge-base"
+      ],
+      "dependencies": [
+        "customer-experience"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "field-service",
+      "name": "Field Service",
+      "group": "service-experience",
+      "description": "Job dispatch, technician scheduling and field service routing.",
+      "status": "planned",
+      "packages": [
+        "@naba/field-service"
+      ],
+      "capabilities": [
+        "dispatch",
+        "jobs",
+        "technicians",
+        "routes"
+      ],
+      "dependencies": [
+        "support",
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "itsm",
+      "name": "IT Service Management",
+      "group": "service-experience",
+      "description": "Incidents, changes, problems and an internal service catalog.",
+      "status": "planned",
+      "packages": [
+        "@naba/itsm"
+      ],
+      "capabilities": [
+        "incidents",
+        "changes",
+        "problems",
+        "service-catalog"
+      ],
+      "dependencies": [
+        "asset-maintenance",
+        "support"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "workflow-bpm",
+      "name": "Workflow & BPM",
+      "group": "service-experience",
+      "description": "Configurable workflows, approvals, human tasks and business rules.",
+      "status": "planned",
+      "packages": [
+        "@naba/workflow-bpm"
+      ],
+      "capabilities": [
+        "workflows",
+        "approvals",
+        "tasks",
+        "rules"
+      ],
+      "dependencies": [],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "records-management",
+      "name": "Records Management",
+      "group": "governance-risk",
+      "description": "Retention schedules, archives, classifications and disposition.",
+      "status": "planned",
+      "packages": [
+        "@naba/records-management"
+      ],
+      "capabilities": [
+        "retention",
+        "archives",
+        "classifications",
+        "disposition"
+      ],
+      "dependencies": [
+        "workflow-bpm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "legal-contracts",
+      "name": "Legal & Contracts",
+      "group": "governance-risk",
+      "description": "Contract lifecycle, clause libraries, renewals and obligations.",
+      "status": "planned",
+      "packages": [
+        "@naba/legal-contracts"
+      ],
+      "capabilities": [
+        "contracts",
+        "clauses",
+        "renewals",
+        "obligations"
+      ],
+      "dependencies": [
+        "records-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "grc",
+      "name": "GRC",
+      "group": "governance-risk",
+      "description": "Governance controls, risk registers, policies and assessments.",
+      "status": "planned",
+      "packages": [
+        "@naba/grc"
+      ],
+      "capabilities": [
+        "controls",
+        "risks",
+        "policies",
+        "assessments"
+      ],
+      "dependencies": [
+        "legal-contracts",
+        "enterprise-audit"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "privacy-governance",
+      "name": "Privacy & Governance",
+      "group": "governance-risk",
+      "description": "Consent, data-subject requests, data maps and retention rules.",
+      "status": "planned",
+      "packages": [
+        "@naba/privacy-governance"
+      ],
+      "capabilities": [
+        "consent",
+        "dsar",
+        "data-map",
+        "retention"
+      ],
+      "dependencies": [
+        "grc"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "enterprise-audit",
+      "name": "Enterprise Audit",
+      "group": "governance-risk",
+      "description": "Audit plans, findings, evidence collection and remediation tracking.",
+      "status": "planned",
+      "packages": [
+        "@naba/enterprise-audit"
+      ],
+      "capabilities": [
+        "audit-plans",
+        "findings",
+        "evidence",
+        "remediation"
+      ],
+      "dependencies": [
+        "records-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "fraud-risk",
+      "name": "Fraud & Risk",
+      "group": "governance-risk",
+      "description": "Fraud scoring, rules, alerts and investigation cases.",
+      "status": "planned",
+      "packages": [
+        "@naba/fraud-risk"
+      ],
+      "capabilities": [
+        "scoring",
+        "rules",
+        "alerts",
+        "cases"
+      ],
+      "dependencies": [
+        "payment-management",
+        "enterprise-audit"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "real-estate",
+      "name": "Real Estate",
+      "group": "industry-verticals",
+      "description": "Properties, leases, tenants and property maintenance.",
+      "status": "planned",
+      "packages": [
+        "@naba/real-estate"
+      ],
+      "capabilities": [
+        "properties",
+        "leases",
+        "tenants",
+        "maintenance"
+      ],
+      "dependencies": [
+        "financial-management",
+        "crm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "Construction",
+      "group": "industry-verticals",
+      "description": "Project deliveries, bills of quantities, subcontractors and progress.",
+      "status": "planned",
+      "packages": [
+        "@naba/construction"
+      ],
+      "capabilities": [
+        "projects",
+        "boq",
+        "subcontractors",
+        "progress"
+      ],
+      "dependencies": [
+        "procurement",
+        "asset-maintenance"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "healthcare-admin",
+      "name": "Healthcare Admin",
+      "group": "industry-verticals",
+      "description": "Patient administration, appointments, billing and health records.",
+      "status": "planned",
+      "packages": [
+        "@naba/healthcare-admin"
+      ],
+      "capabilities": [
+        "patients",
+        "appointments",
+        "billing",
+        "records"
+      ],
+      "dependencies": [
+        "crm",
+        "billing-subscription"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "group": "industry-verticals",
+      "description": "Students, courses, grading and enrollment administration.",
+      "status": "planned",
+      "packages": [
+        "@naba/education"
+      ],
+      "capabilities": [
+        "students",
+        "courses",
+        "grades",
+        "enrollment"
+      ],
+      "dependencies": [
+        "learning-development",
+        "billing-subscription"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitality",
+      "group": "industry-verticals",
+      "description": "Rooms, reservations, housekeeping and dynamic rates.",
+      "status": "planned",
+      "packages": [
+        "@naba/hospitality"
+      ],
+      "capabilities": [
+        "rooms",
+        "reservations",
+        "housekeeping",
+        "rates"
+      ],
+      "dependencies": [
+        "commerce",
+        "billing-subscription"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "group": "industry-verticals",
+      "description": "Menus, table orders, kitchen flow and ingredient inventory.",
+      "status": "planned",
+      "packages": [
+        "@naba/restaurant"
+      ],
+      "capabilities": [
+        "menus",
+        "orders",
+        "tables",
+        "kitchen"
+      ],
+      "dependencies": [
+        "retail-pos",
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture",
+      "group": "industry-verticals",
+      "description": "Farm records, crop cycles, harvests and input tracking.",
+      "status": "planned",
+      "packages": [
+        "@naba/agriculture"
+      ],
+      "capabilities": [
+        "farms",
+        "crops",
+        "harvests",
+        "inputs"
+      ],
+      "dependencies": [
+        "inventory-warehouse",
+        "supply-chain"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive",
+      "group": "industry-verticals",
+      "description": "Vehicle records, parts catalogs, service jobs and warranties.",
+      "status": "planned",
+      "packages": [
+        "@naba/automotive"
+      ],
+      "capabilities": [
+        "vehicles",
+        "parts",
+        "service-jobs",
+        "warranty"
+      ],
+      "dependencies": [
+        "manufacturing",
+        "inventory-warehouse"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "group": "industry-verticals",
+      "description": "Itineraries, bookings, supplier inventory and ticketing.",
+      "status": "planned",
+      "packages": [
+        "@naba/travel"
+      ],
+      "capabilities": [
+        "itineraries",
+        "bookings",
+        "suppliers",
+        "ticketing"
+      ],
+      "dependencies": [
+        "billing-subscription",
+        "crm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance",
+      "group": "industry-verticals",
+      "description": "Policies, claims, underwriting and premium accounting.",
+      "status": "planned",
+      "packages": [
+        "@naba/insurance"
+      ],
+      "capabilities": [
+        "policies",
+        "claims",
+        "underwriting",
+        "premiums"
+      ],
+      "dependencies": [
+        "crm",
+        "financial-management",
+        "fraud-risk"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "banking-operations",
+      "name": "Banking Operations",
+      "group": "industry-verticals",
+      "description": "Account operations, transactions, KYC and statements.",
+      "status": "planned",
+      "packages": [
+        "@naba/banking-operations"
+      ],
+      "capabilities": [
+        "accounts",
+        "transactions",
+        "kyc",
+        "statements"
+      ],
+      "dependencies": [
+        "financial-management",
+        "fraud-risk"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "fleet",
+      "name": "Fleet",
+      "group": "industry-verticals",
+      "description": "Fleet vehicles, drivers, telematics and fuel management.",
+      "status": "planned",
+      "packages": [
+        "@naba/fleet"
+      ],
+      "capabilities": [
+        "vehicles",
+        "drivers",
+        "telematics",
+        "fuel"
+      ],
+      "dependencies": [
+        "logistics",
+        "asset-maintenance"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "group": "industry-verticals",
+      "description": "Media assets, rights, distribution and campaign delivery.",
+      "status": "planned",
+      "packages": [
+        "@naba/media"
+      ],
+      "capabilities": [
+        "assets",
+        "rights",
+        "distribution",
+        "campaigns"
+      ],
+      "dependencies": [
+        "advertising-affiliate",
+        "billing-subscription"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "events-ticketing",
+      "name": "Events & Ticketing",
+      "group": "industry-verticals",
+      "description": "Events, venues, ticket sales and check-in.",
+      "status": "planned",
+      "packages": [
+        "@naba/events-ticketing"
+      ],
+      "capabilities": [
+        "events",
+        "venues",
+        "tickets",
+        "check-in"
+      ],
+      "dependencies": [
+        "commerce",
+        "payment-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "nonprofit",
+      "name": "Nonprofit",
+      "group": "industry-verticals",
+      "description": "Donors, donations, grants and program reporting.",
+      "status": "planned",
+      "packages": [
+        "@naba/nonprofit"
+      ],
+      "capabilities": [
+        "donors",
+        "donations",
+        "grants",
+        "programs"
+      ],
+      "dependencies": [
+        "crm",
+        "financial-management"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "professional-services",
+      "name": "Professional Services",
+      "group": "industry-verticals",
+      "description": "Client engagements, time capture, billing and utilization.",
+      "status": "planned",
+      "packages": [
+        "@naba/professional-services"
+      ],
+      "capabilities": [
+        "engagements",
+        "time",
+        "billing",
+        "utilization"
+      ],
+      "dependencies": [
+        "crm",
+        "workflow-bpm"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "telecom",
+      "name": "Telecom",
+      "group": "industry-verticals",
+      "description": "Subscribers, plans, usage rating and service provisioning.",
+      "status": "planned",
+      "packages": [
+        "@naba/telecom"
+      ],
+      "capabilities": [
+        "subscribers",
+        "plans",
+        "usage",
+        "provisioning"
+      ],
+      "dependencies": [
+        "billing-subscription",
+        "support"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities",
+      "group": "industry-verticals",
+      "description": "Meters, readings, utility billing and outage management.",
+      "status": "planned",
+      "packages": [
+        "@naba/utilities"
+      ],
+      "capabilities": [
+        "meters",
+        "readings",
+        "billing",
+        "outages"
+      ],
+      "dependencies": [
+        "billing-subscription",
+        "field-service"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "freight",
+      "name": "Freight",
+      "group": "industry-verticals",
+      "description": "Loads, carrier rates, dispatch and freight settlement.",
+      "status": "planned",
+      "packages": [
+        "@naba/freight"
+      ],
+      "capabilities": [
+        "loads",
+        "carriers",
+        "rates",
+        "dispatch"
+      ],
+      "dependencies": [
+        "logistics",
+        "fleet"
+      ],
+      "countries": [
+        "*"
+      ]
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "group": "industry-verticals",
+      "description": "Members, forums, moderation and community events.",
+      "status": "planned",
+      "packages": [
+        "@naba/community"
+      ],
+      "capabilities": [
+        "members",
+        "forums",
+        "moderation",
+        "events"
+      ],
+      "dependencies": [
+        "crm",
+        "support"
+      ],
+      "countries": [
+        "*"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "description": "Country-aware storefront: catalog, cart, checkout, payments and accounting.",
+      "modules": [
+        "@naba/auth",
+        "@naba/commerce",
+        "@naba/inventory",
+        "@naba/payment",
+        "@naba/accounting"
+      ],
+      "optional": [
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace",
+      "description": "Multi-seller commerce foundation with payments, inventory and auth.",
+      "modules": [
+        "@naba/auth",
+        "@naba/commerce",
+        "@naba/inventory",
+        "@naba/payment",
+        "@naba/accounting"
+      ],
+      "optional": [
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "saas",
+      "name": "SaaS",
+      "description": "Authenticated application shell with optional billing and accounting.",
+      "modules": [
+        "@naba/auth"
+      ],
+      "optional": [
+        "@naba/payment",
+        "@naba/accounting",
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "description": "Authenticated customer relationship management foundation.",
+      "modules": [
+        "@naba/auth"
+      ],
+      "optional": [
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "erp",
+      "name": "ERP",
+      "description": "Integrated commerce, stock, payment and accounting operations.",
+      "modules": [
+        "@naba/auth",
+        "@naba/commerce",
+        "@naba/inventory",
+        "@naba/payment",
+        "@naba/accounting"
+      ],
+      "optional": [
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "lms",
+      "name": "LMS",
+      "description": "Authenticated learning platform foundation.",
+      "modules": [
+        "@naba/auth"
+      ],
+      "optional": [
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Booking",
+      "description": "Reservable inventory with checkout, payments and accounting.",
+      "modules": [
+        "@naba/commerce",
+        "@naba/inventory",
+        "@naba/payment",
+        "@naba/accounting"
+      ],
+      "optional": [
+        "@naba/email-resend"
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics",
+      "description": "Stock and fulfillment foundation with optional payments and accounting.",
+      "modules": [
+        "@naba/inventory"
+      ],
+      "optional": [
+        "@naba/payment",
+        "@naba/accounting",
+        "@naba/email-resend"
+      ]
+    }
+  ],
+  "providers": [
+    {
+      "id": "bkash",
+      "kind": "payment",
+      "label": "bKash",
+      "package": "@naba/payment-bkash",
+      "exportName": "bkashProvider",
+      "countries": [
+        "BD"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "nagad",
+      "kind": "payment",
+      "label": "Nagad",
+      "package": "@naba/payment-nagad",
+      "exportName": "nagadProvider",
+      "countries": [
+        "BD"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "sslcommerz",
+      "kind": "payment",
+      "label": "SSLCommerz",
+      "package": "@naba/payment-sslcommerz",
+      "exportName": "sslcommerzProvider",
+      "countries": [
+        "BD"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "stripe",
+      "kind": "payment",
+      "label": "Stripe",
+      "package": "@naba/payment-stripe",
+      "exportName": "stripeProvider",
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AE",
+        "SG",
+        "IN"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "paypal",
+      "kind": "payment",
+      "label": "PayPal",
+      "package": "@naba/payment-paypal",
+      "exportName": "paypalProvider",
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AE",
+        "SG",
+        "SA"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "googlepay",
+      "kind": "payment",
+      "label": "Google Pay",
+      "package": "@naba/payment-googlepay",
+      "exportName": "googlePayProvider",
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "IN",
+        "SG"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "pathao",
+      "kind": "shipping",
+      "label": "Pathao",
+      "package": "@naba/shipping-pathao",
+      "exportName": "pathaoProvider",
+      "countries": [
+        "BD"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "steadfast",
+      "kind": "shipping",
+      "label": "Steadfast",
+      "package": "@naba/shipping-steadfast",
+      "exportName": "steadfastProvider",
+      "countries": [
+        "BD"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "usps",
+      "kind": "shipping",
+      "label": "USPS",
+      "package": "@naba/shipping-usps",
+      "exportName": "uspsProvider",
+      "countries": [
+        "US"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "ups",
+      "kind": "shipping",
+      "label": "UPS",
+      "package": "@naba/shipping-ups",
+      "exportName": "upsProvider",
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AE",
+        "IN",
+        "SG",
+        "SA"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "fedex",
+      "kind": "shipping",
+      "label": "FedEx",
+      "package": "@naba/shipping-fedex",
+      "exportName": "fedexProvider",
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AE",
+        "IN",
+        "SG",
+        "SA"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "bulksms",
+      "kind": "sms",
+      "label": "BulkSMS",
+      "package": "@naba/sms-bulksms",
+      "exportName": "bulksmsProvider",
+      "countries": [
+        "BD"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "twilio",
+      "kind": "sms",
+      "label": "Twilio",
+      "package": "@naba/sms-twilio",
+      "exportName": "twilioProvider",
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AE",
+        "IN",
+        "SG",
+        "SA",
+        "AU"
+      ],
+      "sandbox": true
+    },
+    {
+      "id": "resend",
+      "kind": "email",
+      "label": "Resend",
+      "package": "@naba/email-resend",
+      "exportName": "resendProvider",
+      "countries": [
+        "*"
+      ],
+      "sandbox": true
+    }
+  ],
+  "countries": [
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "flag": "🇧🇩",
+      "currency": "BDT",
+      "locale": "bn-BD",
+      "timezone": "Asia/Dhaka",
+      "phonePrefix": "+880",
+      "postalCode": {
+        "pattern": "^\\d{4}$",
+        "example": "1205"
+      },
+      "tax": {
+        "label": "VAT",
+        "rate": 0.15,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "area",
+        "city",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "bkash",
+        "nagad",
+        "sslcommerz"
+      ],
+      "shipping": [
+        "pathao",
+        "steadfast"
+      ],
+      "sms": [
+        "bulksms"
+      ],
+      "fiscalYearStart": "07-01"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "currency": "USD",
+      "locale": "en-US",
+      "timezone": "America/New_York",
+      "phonePrefix": "+1",
+      "postalCode": {
+        "pattern": "^\\d{5}(-\\d{4})?$",
+        "example": "94105"
+      },
+      "tax": {
+        "label": "Sales Tax",
+        "rate": 0,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "city",
+        "state",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "stripe",
+        "paypal",
+        "googlepay"
+      ],
+      "shipping": [
+        "usps",
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "01-01"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "currency": "GBP",
+      "locale": "en-GB",
+      "timezone": "Europe/London",
+      "phonePrefix": "+44",
+      "postalCode": {
+        "pattern": "^[A-Z]{1,2}\\d[A-Z\\d]?\\s?\\d[A-Z]{2}$",
+        "example": "SW1A 1AA"
+      },
+      "tax": {
+        "label": "VAT",
+        "rate": 0.2,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "city",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "stripe",
+        "paypal",
+        "googlepay"
+      ],
+      "shipping": [
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "04-06"
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "flag": "🇦🇪",
+      "currency": "AED",
+      "locale": "ar-AE",
+      "timezone": "Asia/Dubai",
+      "phonePrefix": "+971",
+      "postalCode": {
+        "pattern": "^\\d{4,6}$",
+        "example": "12345"
+      },
+      "tax": {
+        "label": "VAT",
+        "rate": 0.05,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "area",
+        "city",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "stripe",
+        "paypal"
+      ],
+      "shipping": [
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "01-01"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "flag": "🇮🇳",
+      "currency": "INR",
+      "locale": "en-IN",
+      "timezone": "Asia/Kolkata",
+      "phonePrefix": "+91",
+      "postalCode": {
+        "pattern": "^\\d{6}$",
+        "example": "560001"
+      },
+      "tax": {
+        "label": "GST",
+        "rate": 0.18,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "area",
+        "city",
+        "state",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "stripe",
+        "googlepay"
+      ],
+      "shipping": [
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "04-01"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "flag": "🇸🇬",
+      "currency": "SGD",
+      "locale": "en-SG",
+      "timezone": "Asia/Singapore",
+      "phonePrefix": "+65",
+      "postalCode": {
+        "pattern": "^\\d{6}$",
+        "example": "018956"
+      },
+      "tax": {
+        "label": "GST",
+        "rate": 0.09,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "city",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "stripe",
+        "paypal",
+        "googlepay"
+      ],
+      "shipping": [
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "04-01"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "flag": "🇨🇦",
+      "currency": "CAD",
+      "locale": "en-CA",
+      "timezone": "America/Toronto",
+      "phonePrefix": "+1",
+      "postalCode": {
+        "pattern": "^[A-Z]\\d[A-Z]\\s?\\d[A-Z]\\d$",
+        "example": "M5V 2T6"
+      },
+      "tax": {
+        "label": "GST",
+        "rate": 0.05,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "city",
+        "province",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "stripe",
+        "paypal",
+        "googlepay"
+      ],
+      "shipping": [
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "04-01"
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "flag": "🇸🇦",
+      "currency": "SAR",
+      "locale": "ar-SA",
+      "timezone": "Asia/Riyadh",
+      "phonePrefix": "+966",
+      "postalCode": {
+        "pattern": "^\\d{5}(-\\d{4})?$",
+        "example": "11564"
+      },
+      "tax": {
+        "label": "VAT",
+        "rate": 0.15,
+        "inclusive": false
+      },
+      "addressFormat": [
+        "address",
+        "district",
+        "city",
+        "postalCode",
+        "country"
+      ],
+      "payments": [
+        "paypal"
+      ],
+      "shipping": [
+        "ups",
+        "fedex"
+      ],
+      "sms": [
+        "twilio"
+      ],
+      "fiscalYearStart": "01-01"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@naba/payment-googlepay",
+  "version": "0.1.0",
+  "description": "Google Pay sandbox payment adapter.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "payment-management",
+    "capability": "payment",
+    "countries": [
+      "US",
+      "GB",
+      "CA",
+      "IN",
+      "SG"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "payment.googlepay"
+    ]
+  }
+}

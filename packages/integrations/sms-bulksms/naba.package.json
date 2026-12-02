@@ -1,0 +1,22 @@
+{
+  "name": "@naba/sms-bulksms",
+  "version": "0.1.0",
+  "description": "BulkSMS sandbox adapter for Bangladesh.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "customer-experience",
+    "capability": "sms",
+    "countries": [
+      "BD"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "sms.bulksms"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@naba/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "test:all": "node run.mjs --project=chromium --project=firefox --project=webkit",
+    "test:chromium": "node run.mjs --project=chromium",
+    "test:firefox": "node run.mjs --project=firefox",
+    "test:webkit": "node run.mjs --project=webkit",
+    "test:headed": "node run.mjs --headed",
+    "test:ui": "node run.mjs --ui",
+    "install:browsers": "playwright install chromium firefox webkit",
+    "install:chromium": "playwright install chromium",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@naba/country-us",
+  "version": "0.1.0",
+  "description": "United States country pack: USD, en-US, state sales tax, US carriers.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "country",
+    "domain": "localization",
+    "countries": [
+      "US"
+    ],
+    "maturity": "stable",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "country.US",
+      "tax.sales-tax.US",
+      "locale.en-US"
+    ]
+  }
+}

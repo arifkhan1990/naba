@@ -1,0 +1,23 @@
+{
+  "name": "@naba/country-sa",
+  "version": "0.1.0",
+  "description": "Saudi Arabia country pack: SAR, ar-SA, VAT 15%.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "country",
+    "domain": "localization",
+    "countries": [
+      "SA"
+    ],
+    "maturity": "stable",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "country.SA",
+      "tax.vat.SA",
+      "locale.ar-SA"
+    ]
+  }
+}

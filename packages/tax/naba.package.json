@@ -1,0 +1,23 @@
+{
+  "name": "@naba/tax",
+  "version": "0.1.0",
+  "description": "Country and region tax engine with inclusive/exclusive rates.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "business-capability",
+    "domain": "tax",
+    "maturity": "beta",
+    "implemented": true,
+    "countries": [
+      "*"
+    ],
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "tax.rates",
+      "tax.calculate",
+      "tax.jurisdiction"
+    ]
+  }
+}

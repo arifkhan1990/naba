@@ -1,0 +1,23 @@
+{
+  "name": "@naba/database-postgres",
+  "version": "0.1.0",
+  "description": "Embedded PGlite and server PostgreSQL StateStore with migrations.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "backend",
+    "maturity": "beta",
+    "implemented": true,
+    "countries": [
+      "*"
+    ],
+    "dependencies": {
+      "@naba/core": "^0.1.0",
+      "@naba/persistence": "^0.1.0"
+    },
+    "provides": [
+      "database.postgres",
+      "database.pglite",
+      "database.migrations"
+    ]
+  }
+}

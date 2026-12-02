@@ -1,0 +1,52 @@
+{
+  "name": "@naba/country-ae",
+  "version": "0.1.0",
+  "description": "United Arab Emirates country pack: AED, ar-AE, VAT 5%.",
+  "keywords": [
+    "naba",
+    "framework",
+    "full-stack",
+    "country",
+    "localization"
+  ],
+  "license": "MIT",
+  "author": "NABA Contributors",
+  "homepage": "https://github.com/arifkhan1990/naba#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifkhan1990/naba.git",
+    "directory": "packages/countries/country-ae"
+  },
+  "bugs": {
+    "url": "https://github.com/arifkhan1990/naba/issues"
+  },
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "naba.package.json"
+  ],
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@naba/core": "workspace:*"
+  },
+  "devDependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,19 @@
+NABA {{ .Chart.AppVersion }} deployed as {{ include "naba.fullname" . }}.
+
+The API is available inside the cluster at:
+  http://{{ include "naba.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+
+Health:   /api/health
+Metrics:  /metrics          (not exposed by the ingress by default)
+Data:     /data             ({{ if .Values.persistence.enabled }}PVC {{ .Values.persistence.existingClaim | default (include "naba.fullname" .) }}{{ else }}emptyDir - data is lost on restart{{ end }})
+
+{{- if .Values.ingress.enabled }}
+Ingress hosts:
+{{- range .Values.ingress.hosts }}
+  - {{ .host }}
+{{- end }}
+{{- end }}
+
+Reminder: NABA_AUTH_SECRET is supplied from a Secret and must be rotated by
+updating that Secret (or re-running the release with a new auth.secret value)
+and restarting the Deployment.

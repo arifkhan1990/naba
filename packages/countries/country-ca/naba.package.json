@@ -1,0 +1,23 @@
+{
+  "name": "@naba/country-ca",
+  "version": "0.1.0",
+  "description": "Canada country pack: CAD, en-CA, GST 5%.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "country",
+    "domain": "localization",
+    "countries": [
+      "CA"
+    ],
+    "maturity": "stable",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "country.CA",
+      "tax.gst.CA",
+      "locale.en-CA"
+    ]
+  }
+}

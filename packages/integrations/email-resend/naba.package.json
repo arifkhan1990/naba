@@ -1,0 +1,22 @@
+{
+  "name": "@naba/email-resend",
+  "version": "0.1.0",
+  "description": "Resend sandbox transactional email adapter.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "customer-experience",
+    "capability": "email",
+    "countries": [
+      "*"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "email.resend"
+    ]
+  }
+}

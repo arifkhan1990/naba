@@ -1,0 +1,22 @@
+{
+  "name": "@naba/shipping-pathao",
+  "version": "0.1.0",
+  "description": "Pathao sandbox shipping adapter for Bangladesh.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "logistics",
+    "capability": "shipping",
+    "countries": [
+      "BD"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "shipping.pathao"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@naba/payment-bkash",
+  "version": "0.1.0",
+  "description": "bKash sandbox payment adapter for Bangladesh.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "payment-management",
+    "capability": "payment",
+    "countries": [
+      "BD"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "payment.bkash"
+    ]
+  }
+}

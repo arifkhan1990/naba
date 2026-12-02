@@ -1,0 +1,22 @@
+{
+  "name": "@naba/shipping-usps",
+  "version": "0.1.0",
+  "description": "USPS sandbox shipping adapter.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "integration",
+    "domain": "logistics",
+    "capability": "shipping",
+    "countries": [
+      "US"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@naba/core": "^0.1.0"
+    },
+    "provides": [
+      "shipping.usps"
+    ]
+  }
+}

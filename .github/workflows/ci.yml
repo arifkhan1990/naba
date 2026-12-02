@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build, unit tests, acceptance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871 # v4.2.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@c336a2788d9774dccfdeb4823a5058ccc9f07453 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Acceptance (BD + US stores)
+        run: pnpm acceptance
+
+      - name: Release checks
+        run: pnpm release:check
+
+  frontend:
+    name: Storefront unit tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo-store/apps/web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871 # v4.2.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/demo-store/apps/web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Test storefront
+        run: npm test
+
+      - name: Build storefront
+        run: npm run build
+
+  e2e:
+    name: Browser E2E (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871 # v4.2.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@c336a2788d9774dccfdeb4823a5058ccc9f07453 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace
+        run: pnpm build
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @naba/e2e exec playwright install --with-deps chromium firefox webkit
+
+      - name: Run Chromium E2E
+        run: pnpm --filter @naba/e2e exec playwright test --project=chromium --output=test-results/chromium
+
+      - name: Run Firefox E2E
+        if: always()
+        run: pnpm --filter @naba/e2e exec playwright test --project=firefox --output=test-results/firefox
+
+      - name: Run WebKit E2E
+        if: always()
+        run: pnpm --filter @naba/e2e exec playwright test --project=webkit --output=test-results/webkit
+
+      - name: Upload Playwright artifacts
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: playwright-artifacts
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  image-sbom:
+    name: Image build + CycloneDX SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871 # v4.2.1
+
+      - name: Build slim image
+        run: docker build -t naba-api:slim .
+
+      - name: Prepare SBOM directory
+        run: mkdir -p artifacts/sbom
+
+      - name: Generate CycloneDX SBOM
+        uses: anchore/sbom-action@fffec3d851af758d56fee099cf3fbf8aa8779843 # v0.24.3
+        with:
+          image: naba-api:slim
+          format: cyclonedx-json
+          output-file: artifacts/sbom/naba-api.cdx.json
+          upload-artifact: false
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-naba-api
+          path: artifacts/sbom/naba-api.cdx.json
+          if-no-files-found: error
+          retention-days: 14

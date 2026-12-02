@@ -1,0 +1,95 @@
+# NABA local deployment: API + storefront.
+#
+#   docker compose up --build
+#   open http://localhost:8080
+#
+# API:  http://localhost:3000 (direct)  ->  /api/health, /metrics
+# Web:  http://localhost:8080 (nginx SPA, /api proxied to the api service)
+#
+# Secrets: NABA_AUTH_SECRET is required. Set it for every environment:
+#   NABA_AUTH_SECRET="$(openssl rand -hex 32)" docker compose up --build
+#
+# The generated demo-store uses embedded PostgreSQL (PGlite) under /data.
+# To use an external PostgreSQL server, set DATABASE_URL on the api service.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: naba-api:local
+    environment:
+      NODE_ENV: production
+      NABA_ENV: production
+      PORT: "3000"
+      NABA_DATA_DIR: /data
+      # Audit state-changing requests to the data volume.
+      NABA_AUDIT_LOG: /data/audit.jsonl
+      # Required: the API refuses weak/placeholder secrets in production.
+      NABA_AUTH_SECRET: ${NABA_AUTH_SECRET:?Set NABA_AUTH_SECRET to a 32+ char random value}
+      # OIDC (non-secret) when the generated server supports admin guards.
+      # Leave unset to keep HMAC token auth.
+      # NABA_OIDC_ISSUER: ${NABA_OIDC_ISSUER:-}
+      # NABA_OIDC_AUDIENCE: ${NABA_OIDC_AUDIENCE:-}
+      # NABA_OIDC_JWKS_URI: ${NABA_OIDC_JWKS_URI:-}
+      # NABA_OIDC_TENANT_CLAIM: ${NABA_OIDC_TENANT_CLAIM:-}
+      # NABA_REQUIRE_ADMIN_AUTH: "0"
+      # Real database (requires the postgres profile or an external server):
+      # DATABASE_URL: ${DATABASE_URL:-postgresql://naba:naba@postgres:5432/naba}
+    ports:
+      - "3000:3000"
+    volumes:
+      - naba-data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    image: naba-web:local
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Optional database. Not started by default:
+  #   docker compose --profile postgres up --build
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: naba
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-naba}
+      POSTGRES_DB: naba
+    volumes:
+      - naba-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naba -d naba"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  naba-data:
+  naba-pg:

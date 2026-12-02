@@ -1,0 +1,55 @@
+{
+  "name": "@naba/commerce",
+  "version": "0.1.0",
+  "description": "Catalog, cart, checkout, orders and tax-aware quotes for NABA.",
+  "keywords": [
+    "naba",
+    "framework",
+    "full-stack"
+  ],
+  "license": "MIT",
+  "author": "NABA Contributors",
+  "homepage": "https://github.com/arifkhan1990/naba#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifkhan1990/naba.git",
+    "directory": "packages/commerce"
+  },
+  "bugs": {
+    "url": "https://github.com/arifkhan1990/naba/issues"
+  },
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "naba.package.json"
+  ],
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@naba/core": "workspace:*",
+    "@naba/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@naba/accounting": "workspace:*",
+    "@naba/inventory": "workspace:*",
+    "@naba/payment": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
