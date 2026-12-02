@@ -1,5 +1,5 @@
 {
-  "name": "@naba/country-sa",
+  "name": "@nabasolution/country-sa",
   "version": "0.1.0",
   "description": "Saudi Arabia country pack: SAR, ar-SA, VAT 15%.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

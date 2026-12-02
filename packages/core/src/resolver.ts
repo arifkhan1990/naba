@@ -100,8 +100,8 @@ export function resolveInstallPlan(
   };
 
   /* Rules 3-4: base + preset. */
-  addRequired("@naba/core", "base");
-  addRequired("@naba/runtime", "base");
+  addRequired("@nabasolution/core", "base");
+  addRequired("@nabasolution/runtime", "base");
   for (const name of effectivePreset.modules) addRequired(name, `preset:${effectivePreset.id}`);
 
   /* Rule 5: explicit modules. */
@@ -116,7 +116,7 @@ export function resolveInstallPlan(
       registry
         .listPackages({ type: "country" })
         .find((entry) => (entry.naba.countries ?? []).includes(countryCode)) ??
-      registry.getPackage(`@naba/country-${countryCode.toLowerCase()}`);
+      registry.getPackage(`@nabasolution/country-${countryCode.toLowerCase()}`);
     if (countryPackage) {
       addRequired(countryPackage.name, `country:${countryCode}`);
     } else {
@@ -127,7 +127,7 @@ export function resolveInstallPlan(
   /* Rule 7: database adapter. */
   const database: DatabaseProvider = input.database ?? "postgresql";
   const databasePackage =
-    database === "postgresql" ? "@naba/database-postgres" : `@naba/database-${database}`;
+    database === "postgresql" ? "@nabasolution/database-postgres" : `@nabasolution/database-${database}`;
   if (registry.hasPackage(databasePackage)) {
     addRequired(databasePackage, `database:${database}`);
   } else if (database !== "memory") {
@@ -139,7 +139,7 @@ export function resolveInstallPlan(
   /* Rule 8: frontend adapter package when one exists (templates are separate). */
   const frontend: FrontendFramework = input.frontend ?? "none";
   if (frontend !== "none") {
-    const frontendPackage = `@naba/frontend-${frontend}`;
+    const frontendPackage = `@nabasolution/frontend-${frontend}`;
     if (registry.hasPackage(frontendPackage)) addRequired(frontendPackage, `frontend:${frontend}`);
   }
 

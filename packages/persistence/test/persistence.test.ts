@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { NabaError } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
 import { createFileStateStore, createMemoryStateStore } from "../src/index.js";
 
 const BASE = existsSync("/tmp/opencode") ? "/tmp/opencode" : tmpdir();

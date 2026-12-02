@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NabaError } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
 import provider, {
   createResendLiveProvider,
   providerMode,

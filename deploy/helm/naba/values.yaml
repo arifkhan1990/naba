@@ -60,7 +60,7 @@ oidc:
   requireAdminAuth: false
 
 auth:
-  # HMAC secret for @naba/auth. Required unless auth.existingSecret is set.
+  # HMAC secret for @nabasolution/auth. Required unless auth.existingSecret is set.
   # Never commit a real value here; pass it with --set or a sealed/external secret.
   secret: ""
   existingSecret: ""

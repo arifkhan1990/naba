@@ -1,5 +1,5 @@
 {
-  "name": "@naba/persistence",
+  "name": "@nabasolution/persistence",
   "version": "0.1.0",
   "description": "StateStore implementations: in-memory and atomic JSON files.",
   "naba": {
@@ -11,7 +11,7 @@
       "*"
     ],
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "persistence.state-store",

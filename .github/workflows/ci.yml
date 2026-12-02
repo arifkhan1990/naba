@@ -101,18 +101,18 @@ jobs:
         run: pnpm build
 
       - name: Install Playwright browsers
-        run: pnpm --filter @naba/e2e exec playwright install --with-deps chromium firefox webkit
+        run: pnpm --filter @nabasolution/e2e exec playwright install --with-deps chromium firefox webkit
 
       - name: Run Chromium E2E
-        run: pnpm --filter @naba/e2e exec playwright test --project=chromium --output=test-results/chromium
+        run: pnpm --filter @nabasolution/e2e exec playwright test --project=chromium --output=test-results/chromium
 
       - name: Run Firefox E2E
         if: always()
-        run: pnpm --filter @naba/e2e exec playwright test --project=firefox --output=test-results/firefox
+        run: pnpm --filter @nabasolution/e2e exec playwright test --project=firefox --output=test-results/firefox
 
       - name: Run WebKit E2E
         if: always()
-        run: pnpm --filter @naba/e2e exec playwright test --project=webkit --output=test-results/webkit
+        run: pnpm --filter @nabasolution/e2e exec playwright test --project=webkit --output=test-results/webkit
 
       - name: Upload Playwright artifacts
         if: failure()

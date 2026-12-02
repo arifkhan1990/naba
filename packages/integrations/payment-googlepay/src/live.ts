@@ -10,7 +10,7 @@
  * Required env: GOOGLE_PAY_MERCHANT_ID, GOOGLE_PAY_GATEWAY.
  */
 
-import { NabaError, type PaymentProvider } from "@naba/core";
+import { NabaError, type PaymentProvider } from "@nabasolution/core";
 
 const PROVIDER = "Google Pay";
 const REDACTED = "[redacted]";
@@ -92,16 +92,16 @@ export function createGooglePayLiveProvider(
       let module: PaymentProviderModule;
       try {
         // Indirect specifier keeps the adapter optional: only a Stripe deployment
-        // needs @naba/payment-stripe installed.
-        const specifier = "@naba/payment-stripe";
+        // needs @nabasolution/payment-stripe installed.
+        const specifier = "@nabasolution/payment-stripe";
         module = (await import(specifier)) as PaymentProviderModule;
       } catch {
         throw configError(
-          "Google Pay defaults to Stripe but @naba/payment-stripe is not installed."
+          "Google Pay defaults to Stripe but @nabasolution/payment-stripe is not installed."
         );
       }
       if (typeof module.createStripeLiveProvider !== "function") {
-        throw configError("@naba/payment-stripe does not export createStripeLiveProvider.");
+        throw configError("@nabasolution/payment-stripe does not export createStripeLiveProvider.");
       }
       return module.createStripeLiveProvider({
         fetchImpl: options.fetchImpl,

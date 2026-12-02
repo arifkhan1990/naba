@@ -1,4 +1,4 @@
-import { money, NabaError, roundHalfUp } from "@naba/core";
+import { money, NabaError, roundHalfUp } from "@nabasolution/core";
 import type {
   CountryDefinition,
   Money,
@@ -6,7 +6,7 @@ import type {
   TaxEngine,
   TaxInput,
   TaxResult
-} from "@naba/core";
+} from "@nabasolution/core";
 
 /**
  * Country/region tax engine.

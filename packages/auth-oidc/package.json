@@ -1,5 +1,5 @@
 {
-  "name": "@naba/auth-oidc",
+  "name": "@nabasolution/auth-oidc",
   "version": "0.1.0",
   "description": "OIDC/JWKS SSO verifier and runtime authorizer for NABA.",
   "keywords": [
@@ -42,7 +42,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
+    "@nabasolution/core": "workspace:*",
     "jose": "^6.1.0"
   },
   "devDependencies": {},

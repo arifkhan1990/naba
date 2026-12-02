@@ -1,6 +1,6 @@
 /** Registry-derived vocabulary used to validate AI proposals and scaffold metadata. */
 
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 
 export function registryCapabilities(registry: NabaRegistry): string[] {
   const values = new Set<string>();

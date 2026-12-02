@@ -29,15 +29,15 @@ test("business search matches name, description and capabilities", () => {
 });
 
 test("business graph prints dependency tree and detects cycles", () => {
-  const graph = dependencyTree(registry, "@naba/commerce");
+  const graph = dependencyTree(registry, "@nabasolution/commerce");
   assert.equal(graph.ok, true);
   const text = graph.lines.join("\n");
-  assert.match(text, /@naba\/commerce/);
-  assert.match(text, /@naba\/inventory/);
-  assert.match(text, /@naba\/payment/);
-  assert.match(text, /@naba\/core/);
+  assert.match(text, /@nabasolution\/commerce/);
+  assert.match(text, /@nabasolution\/inventory/);
+  assert.match(text, /@nabasolution\/payment/);
+  assert.match(text, /@nabasolution\/core/);
 
-  const missing = dependencyTree(registry, "@naba/nope");
+  const missing = dependencyTree(registry, "@nabasolution/nope");
   assert.equal(missing.ok, false);
   assert.match(missing.errors.join(" "), /Unknown package/);
 });

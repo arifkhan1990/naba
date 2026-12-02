@@ -1,5 +1,5 @@
 {
-  "name": "@naba/database-postgres",
+  "name": "@nabasolution/database-postgres",
   "version": "0.1.0",
   "description": "Embedded PGlite and server PostgreSQL StateStore with migrations.",
   "keywords": [
@@ -42,8 +42,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
-    "@naba/persistence": "workspace:*",
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/persistence": "workspace:*",
     "@electric-sql/pglite": "^0.6.1",
     "pg": "^8.23.1"
   },

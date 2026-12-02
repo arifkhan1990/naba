@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { NabaError } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
 import {
   createPostgresRuntime,
   hashAuditEntry,

@@ -1,5 +1,5 @@
 {
-  "name": "@naba/shipping-steadfast",
+  "name": "@nabasolution/shipping-steadfast",
   "version": "0.1.0",
   "description": "Steadfast sandbox shipping adapter for Bangladesh.",
   "keywords": [
@@ -44,7 +44,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

@@ -1,5 +1,5 @@
 // SANDBOX — deterministic, offline shipping adapter. No real network calls.
-import { money, type ShippingProvider } from "@naba/core";
+import { money, type ShippingProvider } from "@nabasolution/core";
 
 export const uspsProvider: ShippingProvider = {
   id: "usps",

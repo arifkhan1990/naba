@@ -1,5 +1,5 @@
 {
-  "name": "@naba/country-gb",
+  "name": "@nabasolution/country-gb",
   "version": "0.1.0",
   "description": "United Kingdom country pack: GBP, en-GB, VAT 20%.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

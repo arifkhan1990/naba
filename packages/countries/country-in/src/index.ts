@@ -1,4 +1,4 @@
-import type { CountryDefinition } from "@naba/core";
+import type { CountryDefinition } from "@nabasolution/core";
 
 /**
  * India country pack (IN).

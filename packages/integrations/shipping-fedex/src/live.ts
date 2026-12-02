@@ -9,7 +9,7 @@
  * Required env: FEDEX_CLIENT_ID, FEDEX_CLIENT_SECRET, FEDEX_BASE_URL.
  */
 
-import { NabaError, money, type ShippingProvider } from "@naba/core";
+import { NabaError, money, type ShippingProvider } from "@nabasolution/core";
 
 const PROVIDER = "FedEx";
 const DEFAULT_BASE_URL = "https://apis.fedex.com";

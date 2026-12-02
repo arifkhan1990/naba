@@ -5,7 +5,7 @@
  * byte-identical output, which keeps `naba add/remove` diffs clean.
  */
 
-import type { InstallPlan, NabaRegistry } from "@naba/core";
+import type { InstallPlan, NabaRegistry } from "@nabasolution/core";
 import {
   findCountryPackage,
   moduleSelection,
@@ -142,7 +142,7 @@ function configObjectLines(ctx: RenderContext, providers: ProviderMap): string[]
 export function renderNabaConfig(ctx: RenderContext): string {
   const providers = providerMap(ctx.providers);
   const lines: string[] = [];
-  lines.push('import { defineConfig } from "@naba/core";');
+  lines.push('import { defineConfig } from "@nabasolution/core";');
   lines.push("");
   lines.push("export const config = defineConfig({");
   lines.push(...configObjectLines(ctx, providers));
@@ -162,7 +162,7 @@ function countryDeclaration(ctx: RenderContext): { imports: string[]; lines: str
   }
   const country = ctx.plan.country;
   return {
-    imports: ['import type { CountryDefinition } from "@naba/core";'],
+    imports: ['import type { CountryDefinition } from "@nabasolution/core";'],
     lines: [`const countryDefinition: CountryDefinition = ${JSON.stringify(country, null, 2)};`],
   };
 }
@@ -171,26 +171,26 @@ export function renderServer(ctx: RenderContext): string {
   const { plan } = ctx;
   const modules = moduleSelection(plan);
   const providers = ctx.providers;
-  const hasDatabase = plan.database === "postgresql" && planHas(plan, "@naba/database-postgres");
-  const hasTax = modules.commerce && planHas(plan, "@naba/tax");
-  const hasOidc = modules.auth && planHas(plan, "@naba/auth-oidc");
+  const hasDatabase = plan.database === "postgresql" && planHas(plan, "@nabasolution/database-postgres");
+  const hasTax = modules.commerce && planHas(plan, "@nabasolution/tax");
+  const hasOidc = modules.auth && planHas(plan, "@nabasolution/auth-oidc");
   const imports: string[] = [];
   const body: string[] = [];
 
   imports.push('import { pathToFileURL } from "node:url";');
-  imports.push('import { defineConfig } from "@naba/core";');
-  imports.push('import { createApp } from "@naba/runtime";');
+  imports.push('import { defineConfig } from "@nabasolution/core";');
+  imports.push('import { createApp } from "@nabasolution/runtime";');
   if (hasDatabase) {
-    imports.push('import { createPostgresRuntime } from "@naba/database-postgres";');
+    imports.push('import { createPostgresRuntime } from "@nabasolution/database-postgres";');
   }
-  if (hasTax) imports.push('import { createTaxEngine } from "@naba/tax";');
-  if (modules.inventory) imports.push('import { createInventoryModule } from "@naba/inventory";');
-  if (modules.payment) imports.push('import { createPaymentModule } from "@naba/payment";');
-  if (modules.accounting) imports.push('import { createAccountingModule } from "@naba/accounting";');
-  if (modules.commerce) imports.push('import { createCommerceModule } from "@naba/commerce";');
-  if (modules.auth) imports.push('import { createAuthGuard, createAuthModule } from "@naba/auth";');
+  if (hasTax) imports.push('import { createTaxEngine } from "@nabasolution/tax";');
+  if (modules.inventory) imports.push('import { createInventoryModule } from "@nabasolution/inventory";');
+  if (modules.payment) imports.push('import { createPaymentModule } from "@nabasolution/payment";');
+  if (modules.accounting) imports.push('import { createAccountingModule } from "@nabasolution/accounting";');
+  if (modules.commerce) imports.push('import { createCommerceModule } from "@nabasolution/commerce";');
+  if (modules.auth) imports.push('import { createAuthGuard, createAuthModule } from "@nabasolution/auth";');
   if (hasOidc) {
-    imports.push('import { createOidcAuthorize, createOidcVerifier } from "@naba/auth-oidc";');
+    imports.push('import { createOidcAuthorize, createOidcVerifier } from "@nabasolution/auth-oidc";');
   }
 
   const seedNames: string[] = [];
@@ -343,7 +343,7 @@ export function renderServer(ctx: RenderContext): string {
   if (!modules.auth) {
     instance.push('if (process.env.NABA_REQUIRE_ADMIN_AUTH === "1") {');
     instance.push(
-      '  throw new Error("NABA_REQUIRE_ADMIN_AUTH=1 requires the @naba/auth module in this project");'
+      '  throw new Error("NABA_REQUIRE_ADMIN_AUTH=1 requires the @nabasolution/auth module in this project");'
     );
     instance.push("}");
   }
@@ -354,7 +354,7 @@ export function renderServer(ctx: RenderContext): string {
     instance.push("  process.env.NABA_OIDC_JWKS_URI");
     instance.push(") {");
     instance.push(
-      '  throw new Error("OIDC is configured but @naba/auth-oidc is not installed; run `naba add @naba/auth-oidc`.");'
+      '  throw new Error("OIDC is configured but @nabasolution/auth-oidc is not installed; run `naba add @nabasolution/auth-oidc`.");'
     );
     instance.push("}");
   }
@@ -701,13 +701,13 @@ export function providerLinesFor(providers: SelectedProviders): string[] {
 
 /** Markdown block describing how generated modules persist state. */
 export function buildPersistenceSection(plan: InstallPlan): string {
-  const hasDatabase = plan.database === "postgresql" && planHas(plan, "@naba/database-postgres");
+  const hasDatabase = plan.database === "postgresql" && planHas(plan, "@nabasolution/database-postgres");
   if (hasDatabase) {
     return [
       "## Persistence",
       "",
       "Orders, stock, payments and journals are persisted through",
-      "`@naba/database-postgres` (embedded PGlite by default).",
+      "`@nabasolution/database-postgres` (embedded PGlite by default).",
       "",
       "- Data directory: `NABA_DATA_DIR` (default `.naba/data`).",
       "- External PostgreSQL: set",
@@ -723,7 +723,7 @@ export function buildPersistenceSection(plan: InstallPlan): string {
     return [
       "## Persistence",
       "",
-      "This plan requests PostgreSQL, but `@naba/database-postgres` is not available",
+      "This plan requests PostgreSQL, but `@nabasolution/database-postgres` is not available",
       "in the current registry build, so the generated server keeps state in memory.",
       "Re-run `naba create` after the package is registered.",
     ].join("\n");
@@ -755,7 +755,7 @@ export function buildProviderModeSection(providers: SelectedProviders): string {
     "same package instead of the sandbox export:",
     "",
     "```ts",
-    'import { createStripeLiveProvider } from "@naba/payment-stripe";',
+    'import { createStripeLiveProvider } from "@nabasolution/payment-stripe";',
     "const stripe = createStripeLiveProvider(); // reads STRIPE_* from the environment",
     "```",
     "",
@@ -779,16 +779,16 @@ export function buildProviderModeSection(providers: SelectedProviders): string {
 
 /** Markdown block describing auth and OIDC guard behavior. */
 export function buildAuthSection(plan: InstallPlan): string {
-  const hasAuth = planHas(plan, "@naba/auth");
+  const hasAuth = planHas(plan, "@nabasolution/auth");
   if (!hasAuth) {
     return [
       "## Auth",
       "",
-      "This plan does not include `@naba/auth`. Add it with",
-      "`naba add @naba/auth` to enable admin guards and HMAC development tokens.",
+      "This plan does not include `@nabasolution/auth`. Add it with",
+      "`naba add @nabasolution/auth` to enable admin guards and HMAC development tokens.",
     ].join("\n");
   }
-  const hasOidc = planHas(plan, "@naba/auth-oidc");
+  const hasOidc = planHas(plan, "@nabasolution/auth-oidc");
   const lines = [
     "## Auth and OIDC",
     "",
@@ -809,8 +809,8 @@ export function buildAuthSection(plan: InstallPlan): string {
   } else {
     lines.push(
       "",
-      "This plan does not include `@naba/auth-oidc`; only HMAC guards are generated.",
-      "Run `naba add @naba/auth-oidc` before setting `NABA_OIDC_*` variables."
+      "This plan does not include `@nabasolution/auth-oidc`; only HMAC guards are generated.",
+      "Run `naba add @nabasolution/auth-oidc` before setting `NABA_OIDC_*` variables."
     );
   }
   return lines.join("\n");
@@ -923,8 +923,8 @@ export function renderReadme(ctx: ReadmeContext): string {
     "",
     "```bash",
     "naba inspect",
-    "naba add @naba/auth --dry-run",
-    "naba remove @naba/accounting --yes",
+    "naba add @nabasolution/auth --dry-run",
+    "naba remove @nabasolution/accounting --yes",
     "naba ask \"add subscriptions and SMS notifications\"",
     "naba business list",
     "naba doctor",

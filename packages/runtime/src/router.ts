@@ -1,4 +1,4 @@
-import type { RouteDefinition } from "@naba/core";
+import type { RouteDefinition } from "@nabasolution/core";
 
 export interface CompiledRoute {
   method: RouteDefinition["method"];

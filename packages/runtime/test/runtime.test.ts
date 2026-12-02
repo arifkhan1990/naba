@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { NabaError, defineConfig } from "@naba/core";
-import type { NabaModule } from "@naba/core";
+import { NabaError, defineConfig } from "@nabasolution/core";
+import type { NabaModule } from "@nabasolution/core";
 import { createApp, json } from "../src/index.js";
 
 function testConfig() {

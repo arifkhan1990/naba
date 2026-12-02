@@ -1,5 +1,5 @@
 {
-  "name": "@naba/payment",
+  "name": "@nabasolution/payment",
   "version": "0.1.0",
   "description": "Payment orchestration, verification, refunds and signed webhooks.",
   "keywords": [
@@ -41,8 +41,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
-    "@naba/runtime": "workspace:*"
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/runtime": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

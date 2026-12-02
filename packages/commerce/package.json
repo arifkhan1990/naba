@@ -1,5 +1,5 @@
 {
-  "name": "@naba/commerce",
+  "name": "@nabasolution/commerce",
   "version": "0.1.0",
   "description": "Catalog, cart, checkout, orders and tax-aware quotes for NABA.",
   "keywords": [
@@ -41,13 +41,13 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
-    "@naba/runtime": "workspace:*"
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@naba/accounting": "workspace:*",
-    "@naba/inventory": "workspace:*",
-    "@naba/payment": "workspace:*"
+    "@nabasolution/accounting": "workspace:*",
+    "@nabasolution/inventory": "workspace:*",
+    "@nabasolution/payment": "workspace:*"
   },
   "publishConfig": {
     "access": "public"

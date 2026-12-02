@@ -4,9 +4,9 @@
  * Deterministic in-memory scaffold. Replace the Map with a database-backed
  * service when the domain is ready; keep the routes and service shape.
  */
-import { createId, NabaError } from "@naba/core";
-import type { ModuleContext, NabaModule, NabaRequest } from "@naba/core";
-import { json, problem } from "@naba/runtime";
+import { createId, NabaError } from "@nabasolution/core";
+import type { ModuleContext, NabaModule, NabaRequest } from "@nabasolution/core";
+import { json, problem } from "@nabasolution/runtime";
 
 export interface {{ENTITY}}Record {
   id: string;

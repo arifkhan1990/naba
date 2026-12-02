@@ -2,7 +2,7 @@
  * Types mirror the NABA v0.1 HTTP contract (docs/CONTRACTS.md §5, §6.3) plus
  * the additive v0.2 tax fields (docs/V0.2-CLOSURE.md, "Tax engine contract").
  * Extra fields returned by future versions are tolerated through index
- * signatures; nothing here depends on @naba/* packages.
+ * signatures; nothing here depends on @nabasolution/* packages.
  */
 
 export interface Money {

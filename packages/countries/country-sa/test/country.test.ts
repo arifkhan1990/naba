@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getRegistry, validatePostalCode } from "@naba/core";
+import { getRegistry, validatePostalCode } from "@nabasolution/core";
 import countryDefinition, { countryDefinition as named } from "../src/index.js";
 
 test("SA country pack exposes SAR and is registered", () => {
@@ -13,8 +13,8 @@ test("SA country pack exposes SAR and is registered", () => {
 
   const registry = getRegistry();
   assert.deepEqual(registry.getCountry("SA"), countryDefinition);
-  assert.equal(registry.hasPackage("@naba/country-sa"), true);
-  const manifest = registry.getPackage("@naba/country-sa");
+  assert.equal(registry.hasPackage("@nabasolution/country-sa"), true);
+  const manifest = registry.getPackage("@nabasolution/country-sa");
   assert.equal(manifest?.naba.implemented, true);
   assert.deepEqual(manifest?.naba.countries, ["SA"]);
 });

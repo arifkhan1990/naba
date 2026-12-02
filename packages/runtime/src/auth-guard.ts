@@ -1,4 +1,4 @@
-import { NabaError } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
 
 export interface AuthRequirement {
   role?: string;
@@ -6,7 +6,7 @@ export interface AuthRequirement {
 }
 
 /**
- * Structural subset of `@naba/auth`'s `AuthService`. Declared locally so the
+ * Structural subset of `@nabasolution/auth`'s `AuthService`. Declared locally so the
  * runtime does not depend on the auth package (auth already depends on runtime).
  */
 export interface AuthorizationService {

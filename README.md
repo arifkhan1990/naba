@@ -40,7 +40,7 @@ and so on.
 > **Distribution.** The source tree is public and usable today — see
 > [Use it](#use-it). npm packages are release-ready: `pnpm release:check`
 > validates all 34 packages and `pnpm release:pack` builds installable tarballs.
-> The first publish is a maintainer step, after which `npx @naba/cli` needs no
+> The first publish is a maintainer step, after which `npx @nabasolution/cli` needs no
 > checkout. See [docs/RELEASING.md](docs/RELEASING.md).
 
 ---
@@ -68,7 +68,7 @@ Open <http://localhost:3000/api/health> and
 **From npm (after the first publish).** No clone or build step:
 
 ```bash
-npx @naba/cli create my-store --country BD --preset ecommerce --yes
+npx @nabasolution/cli create my-store --country BD --preset ecommerce --yes
 cd my-store
 npm install
 npm run build
@@ -144,7 +144,7 @@ runtime — and both pass the same acceptance probe.
   - **OIDC (preferred when configured).** Set `NABA_OIDC_ISSUER`,
     `NABA_OIDC_AUDIENCE` and `NABA_OIDC_JWKS_URI` (plus optional
     `NABA_OIDC_TENANT_CLAIM`) and admin guards verify IdP-issued JWTs with
-    `@naba/auth-oidc` (jose, JWKS cache, RS256/ES256 only, issuer/audience/exp
+    `@nabasolution/auth-oidc` (jose, JWKS cache, RS256/ES256 only, issuer/audience/exp
     enforced, roles/permissions/tenant claim mapping). In OIDC mode the HMAC
     `/api/auth/token` route **is not registered at all**, and a *partial* OIDC
     configuration (1–2 of the 3 vars) **fails at boot** instead of silently
@@ -251,22 +251,22 @@ rewrites existing files.
 
 | Package | Purpose |
 | --- | --- |
-| `@naba/core` | Registry, resolver, country engine, money, events, errors, tenancy |
-| `@naba/runtime` | HTTP, router, services, event bus, module lifecycle, rate limit, metrics, audit, security headers; injectable `rateLimiter`/`auditSink` |
-| `@naba/cli` | Conversational setup, planning, generation, audit/optimize reports, AI module proposals |
-| `@naba/persistence` | `StateStore` adapters: memory and file |
-| `@naba/database-postgres` | PostgreSQL `StateStore` + runtime: PGlite default / `pg` via `DATABASE_URL`, shared rate limiter, SHA-256 chained audit with retention + verification, single-writer lease |
-| `@naba/tax` | Country/US-state tax engine (rules v2), economic-nexus evaluation, formula-injection-safe filing CSV |
-| `@naba/commerce` | Catalog, cart, checkout, orders, cancellation, region/category-aware tax quote, webhook-driven confirmation |
-| `@naba/inventory` | Atomic reservations, commits, releases, restocking (tenant-scoped) |
-| `@naba/payment` | Payment orchestration, verification, refunds, signature-verified webhooks (tenant-scoped) |
-| `@naba/accounting` | Double-entry journals and trial balance (tenant-scoped) |
-| `@naba/auth` | HMAC-signed tokens, `authorize` RBAC helper |
-| `@naba/auth-oidc` | OIDC/JWT verification (jose, JWKS, RS256/ES256) for admin guards |
-| `@naba/country-*` | BD, US, GB, AE, IN, SG, CA, SA country data |
-| `@naba/payment-*` | bKash, Nagad, SSLCommerz, Stripe, PayPal, Google Pay (sandbox default; 6 live-capable factories, Google Pay via gateway) |
-| `@naba/shipping-*` | Pathao, Steadfast, USPS, UPS, FedEx (sandbox default; 5 live-capable factories) |
-| `@naba/sms-*`, `@naba/email-*` | BulkSMS, Twilio, Resend (sandbox default; 3 live-capable factories) |
+| `@nabasolution/core` | Registry, resolver, country engine, money, events, errors, tenancy |
+| `@nabasolution/runtime` | HTTP, router, services, event bus, module lifecycle, rate limit, metrics, audit, security headers; injectable `rateLimiter`/`auditSink` |
+| `@nabasolution/cli` | Conversational setup, planning, generation, audit/optimize reports, AI module proposals |
+| `@nabasolution/persistence` | `StateStore` adapters: memory and file |
+| `@nabasolution/database-postgres` | PostgreSQL `StateStore` + runtime: PGlite default / `pg` via `DATABASE_URL`, shared rate limiter, SHA-256 chained audit with retention + verification, single-writer lease |
+| `@nabasolution/tax` | Country/US-state tax engine (rules v2), economic-nexus evaluation, formula-injection-safe filing CSV |
+| `@nabasolution/commerce` | Catalog, cart, checkout, orders, cancellation, region/category-aware tax quote, webhook-driven confirmation |
+| `@nabasolution/inventory` | Atomic reservations, commits, releases, restocking (tenant-scoped) |
+| `@nabasolution/payment` | Payment orchestration, verification, refunds, signature-verified webhooks (tenant-scoped) |
+| `@nabasolution/accounting` | Double-entry journals and trial balance (tenant-scoped) |
+| `@nabasolution/auth` | HMAC-signed tokens, `authorize` RBAC helper |
+| `@nabasolution/auth-oidc` | OIDC/JWT verification (jose, JWKS, RS256/ES256) for admin guards |
+| `@nabasolution/country-*` | BD, US, GB, AE, IN, SG, CA, SA country data |
+| `@nabasolution/payment-*` | bKash, Nagad, SSLCommerz, Stripe, PayPal, Google Pay (sandbox default; 6 live-capable factories, Google Pay via gateway) |
+| `@nabasolution/shipping-*` | Pathao, Steadfast, USPS, UPS, FedEx (sandbox default; 5 live-capable factories) |
+| `@nabasolution/sms-*`, `@nabasolution/email-*` | BulkSMS, Twilio, Resend (sandbox default; 3 live-capable factories) |
 
 Generated project:
 
@@ -294,8 +294,8 @@ pnpm --filter demo-store build
 pnpm --filter demo-store test
 
 cd templates/apps/web && npm test && npm run build   # storefront suite (~57 tests)
-pnpm --filter @naba/e2e test:all # Chromium + Firefox + WebKit (15 tests)
-pnpm --filter @naba/e2e report   # HTML report after a run
+pnpm --filter @nabasolution/e2e test:all # Chromium + Firefox + WebKit (15 tests)
+pnpm --filter @nabasolution/e2e report   # HTML report after a run
 
 docker build -t naba-api .       # digest-pinned bases, ~154.8 MB, healthcheck
 node scripts/sbom.mjs             # CycloneDX SBOM for the image (needs syft or `docker sbom`)
@@ -310,7 +310,7 @@ balance — 14 checks for BD and 15 for US (including `US-CA` 7.25% state tax),
 against a temporary data directory. The workspace test count changes as code
 lands: the last full run reported **353 tests — 351 passed, 0 failed and 2
 optional PostgreSQL-server skips** (the skips need `DATABASE_URL`). Unit tests
-exclude browser E2E; run `pnpm --filter @naba/e2e test:all` for the same five
+exclude browser E2E; run `pnpm --filter @nabasolution/e2e test:all` for the same five
 tests across Chromium, Firefox and WebKit (15/15). Rerun for the current
 numbers.
 

@@ -172,43 +172,43 @@ Local invoice rules
 
 উদাহরণ:
 
-@naba/core
-@naba/cli
-@naba/ai-engine
+@nabasolution/core
+@nabasolution/cli
+@nabasolution/ai-engine
 
-@naba/frontend-react
-@naba/frontend-vue
+@nabasolution/frontend-react
+@nabasolution/frontend-vue
 
-@naba/backend-node
-@naba/backend-rust
+@nabasolution/backend-node
+@nabasolution/backend-rust
 
-@naba/database-postgres
-@naba/database-mysql
+@nabasolution/database-postgres
+@nabasolution/database-mysql
 
-@naba/country-bd
-@naba/country-us
-@naba/country-uk
-@naba/country-ae
+@nabasolution/country-bd
+@nabasolution/country-us
+@nabasolution/country-uk
+@nabasolution/country-ae
 
-@naba/payment-bkash
-@naba/payment-nagad
-@naba/payment-stripe
-@naba/payment-paypal
+@nabasolution/payment-bkash
+@nabasolution/payment-nagad
+@nabasolution/payment-stripe
+@nabasolution/payment-paypal
 
-@naba/shipping-pathao
-@naba/shipping-steadfast
+@nabasolution/shipping-pathao
+@nabasolution/shipping-steadfast
 
-@naba/auth
-@naba/cache
-@naba/queue
-@naba/storage
-@naba/search
-@naba/notification
+@nabasolution/auth
+@nabasolution/cache
+@nabasolution/queue
+@nabasolution/storage
+@nabasolution/search
+@nabasolution/notification
 এখানে country pack অন্যান্য প্রয়োজনীয় package-এর dependency হিসেবে কাজ করবে।
 
 যেমন:
 
-@naba/country-bd
+@nabasolution/country-bd
     |
     |-- payment-bkash
     |-- payment-nagad
@@ -674,41 +674,41 @@ Rust প্রথম দিন থেকেই বাধ্যতামূলক
 আমি package ecosystem-কে ৭টি category-তে ভাগ করব।
 
 A. Core Packages
-@naba/core
-@naba/runtime
-@naba/cli
-@naba/config
-@naba/container
-@naba/events
-@naba/logger
-@naba/errors
-@naba/validation
-@naba/security
-@naba/plugin-system
-@naba/module-resolver
+@nabasolution/core
+@nabasolution/runtime
+@nabasolution/cli
+@nabasolution/config
+@nabasolution/container
+@nabasolution/events
+@nabasolution/logger
+@nabasolution/errors
+@nabasolution/validation
+@nabasolution/security
+@nabasolution/plugin-system
+@nabasolution/module-resolver
 এই packages ছাড়া NABA project চালানো যাবে না।
 
 Core ছোট ও stable রাখতে হবে। Business-specific functionality এখানে রাখা যাবে না।
 
 B. Frontend Packages
-@naba/frontend-core
-@naba/frontend-react
-@naba/frontend-vue
-@naba/frontend-svelte
+@nabasolution/frontend-core
+@nabasolution/frontend-react
+@nabasolution/frontend-vue
+@nabasolution/frontend-svelte
 
-@naba/ui
-@naba/ui-components
-@naba/ui-theme
-@naba/ui-form
-@naba/ui-table
-@naba/ui-dashboard
+@nabasolution/ui
+@nabasolution/ui-components
+@nabasolution/ui-theme
+@nabasolution/ui-form
+@nabasolution/ui-table
+@nabasolution/ui-dashboard
 
-@naba/router
-@naba/state
-@naba/query
-@naba/ssr
-@naba/hydration
-@naba/i18n
+@nabasolution/router
+@nabasolution/state
+@nabasolution/query
+@nabasolution/ssr
+@nabasolution/hydration
+@nabasolution/i18n
 এখানে একটি গুরুত্বপূর্ণ feature থাকবে:
 
 Developer চাইলে একই backend-এর সঙ্গে React frontend ব্যবহার করবে, আবার চাইলে Vue বা Svelte ব্যবহার করতে পারবে।
@@ -716,30 +716,30 @@ Developer চাইলে একই backend-এর সঙ্গে React fronten
 Frontend framework-কে backend runtime থেকে independent রাখতে হবে।
 
 C. Backend Packages
-@naba/http
-@naba/api
-@naba/rest
-@naba/graphql
-@naba/rpc
-@naba/websocket
+@nabasolution/http
+@nabasolution/api
+@nabasolution/rest
+@nabasolution/graphql
+@nabasolution/rpc
+@nabasolution/websocket
 
-@naba/auth
-@naba/authorization
-@naba/rbac
-@naba/permissions
-@naba/session
+@nabasolution/auth
+@nabasolution/authorization
+@nabasolution/rbac
+@nabasolution/permissions
+@nabasolution/session
 
-@naba/database
-@naba/orm
-@naba/migrations
-@naba/query-builder
+@nabasolution/database
+@nabasolution/orm
+@nabasolution/migrations
+@nabasolution/query-builder
 
-@naba/cache
-@naba/queue
-@naba/scheduler
-@naba/storage
-@naba/search
-@naba/notifications
+@nabasolution/cache
+@nabasolution/queue
+@nabasolution/scheduler
+@nabasolution/storage
+@nabasolution/search
+@nabasolution/notifications
 D. Business Modules
 এখানে তোমার requirement অনুযায়ী অধিকাংশ common business functionality optional packages হিসেবে থাকবে।
 
@@ -794,31 +794,31 @@ Tickets, knowledge base, SLA
 
 প্রস্তাবিত package naming:
 
-@naba/business-commerce
-@naba/business-crm
-@naba/business-erp
-@naba/business-hrm
-@naba/business-inventory
-@naba/business-accounting
-@naba/business-booking
-@naba/business-lms
-@naba/business-marketplace
-@naba/business-subscription
-@naba/business-support
-@naba/business-marketing
+@nabasolution/business-commerce
+@nabasolution/business-crm
+@nabasolution/business-erp
+@nabasolution/business-hrm
+@nabasolution/business-inventory
+@nabasolution/business-accounting
+@nabasolution/business-booking
+@nabasolution/business-lms
+@nabasolution/business-marketplace
+@nabasolution/business-subscription
+@nabasolution/business-support
+@nabasolution/business-marketing
 প্রতিটি module নিজস্ব schema, migrations, APIs, permissions, events, tests এবং documentation নিয়ে আসবে।
 
 যেমন Commerce install করলে শুধু product ও order table তৈরি হবে না; প্রয়োজনীয় domain services, API routes, validation এবং event definitions-ও পাওয়া যাবে।
 
 E. Country Packages
-@naba/country-bd
-@naba/country-us
-@naba/country-uk
-@naba/country-ae
-@naba/country-sa
-@naba/country-in
-@naba/country-ca
-@naba/country-sg
+@nabasolution/country-bd
+@nabasolution/country-us
+@nabasolution/country-uk
+@nabasolution/country-ae
+@nabasolution/country-sa
+@nabasolution/country-in
+@nabasolution/country-ca
+@nabasolution/country-sg
 প্রতিটি country package-এর ভিতরে আলাদা করে থাকবে:
 
 country-bd/
@@ -841,52 +841,52 @@ Country pack হলো regional configuration ও compatibility bundle। Provid
 
 উদাহরণ:
 
-@naba/country-bd
-    ├── @naba/payment-bkash
-    ├── @naba/payment-nagad
-    ├── @naba/payment-sslcommerz
-    ├── @naba/shipping-pathao
-    ├── @naba/shipping-steadfast
-    └── @naba/sms-bulksms
+@nabasolution/country-bd
+    ├── @nabasolution/payment-bkash
+    ├── @nabasolution/payment-nagad
+    ├── @nabasolution/payment-sslcommerz
+    ├── @nabasolution/shipping-pathao
+    ├── @nabasolution/shipping-steadfast
+    └── @nabasolution/sms-bulksms
 Country pack-এর manifest-এ এসব package recommend বা dependency হিসেবে declare করা যাবে।
 
 তবে কোনো provider-এর API access, commercial permission বা credentials country pack install করলেই পাওয়া যাবে না।
 
 F. Integration Packages
-@naba/payment-bkash
-@naba/payment-nagad
-@naba/payment-sslcommerz
-@naba/payment-stripe
-@naba/payment-paypal
+@nabasolution/payment-bkash
+@nabasolution/payment-nagad
+@nabasolution/payment-sslcommerz
+@nabasolution/payment-stripe
+@nabasolution/payment-paypal
 
-@naba/shipping-pathao
-@naba/shipping-steadfast
-@naba/shipping-fedex
-@naba/shipping-ups
+@nabasolution/shipping-pathao
+@nabasolution/shipping-steadfast
+@nabasolution/shipping-fedex
+@nabasolution/shipping-ups
 
-@naba/sms-bulksms
-@naba/sms-twilio
-@naba/email-resend
-@naba/email-sendgrid
+@nabasolution/sms-bulksms
+@nabasolution/sms-twilio
+@nabasolution/email-resend
+@nabasolution/email-sendgrid
 
-@naba/storage-s3
-@naba/storage-cloudflare
-@naba/auth-google
-@naba/auth-github
+@nabasolution/storage-s3
+@nabasolution/storage-cloudflare
+@nabasolution/auth-google
+@nabasolution/auth-github
 G. AI & Developer Tools
-@naba/ai-engine
-@naba/ai-planner
-@naba/ai-generator
-@naba/ai-reviewer
-@naba/ai-optimizer
-@naba/ai-docs
+@nabasolution/ai-engine
+@nabasolution/ai-planner
+@nabasolution/ai-generator
+@nabasolution/ai-reviewer
+@nabasolution/ai-optimizer
+@nabasolution/ai-docs
 
-@naba/testing
-@naba/test-generator
-@naba/performance-profiler
-@naba/security-audit
-@naba/deployment
-@naba/monitoring
+@nabasolution/testing
+@nabasolution/test-generator
+@nabasolution/performance-profiler
+@nabasolution/security-audit
+@nabasolution/deployment
+@nabasolution/monitoring
 4. Package Manager & Dependency Resolution Engine
 এখানে আমি NABA-এর জন্য একটি নিজস্ব package management abstraction তৈরি করব।
 
@@ -898,7 +898,7 @@ Package manifest design
 উদাহরণ:
 
 {
-  "name": "@naba/payment-bkash",
+  "name": "@nabasolution/payment-bkash",
   "version": "1.0.0",
   "naba": {
     "apiVersion": "^1.0.0",
@@ -907,7 +907,7 @@ Package manifest design
     "countries": ["BD"],
     "runtime": ["node"],
     "dependencies": {
-      "@naba/payment-core": "^1.0.0"
+      "@nabasolution/payment-core": "^1.0.0"
     },
     "capabilities": [
       "payment.create",
@@ -1124,7 +1124,7 @@ NABA-এর CLI-কে আমি একটি conversational interface হিস
 
 Main commands
 # Install NABA CLI
-npm install -g @naba/cli
+npm install -g @nabasolution/cli
 
 # Create project
 naba create
@@ -1142,8 +1142,8 @@ naba build
 naba test
 
 # Package management
-naba add @naba/business-commerce
-naba remove @naba/business-crm
+naba add @nabasolution/business-commerce
+naba remove @nabasolution/business-crm
 naba update
 
 # AI assistant
@@ -1248,7 +1248,7 @@ NABA country configuration, payment compatibility, currency, shipping এবং 
 Layer 1: Kernel
 Kernel হবে application runtime-এর foundation।
 
-@naba/kernel
+@nabasolution/kernel
     |
     |-- Application Lifecycle
     |-- Dependency Injection
@@ -1277,13 +1277,13 @@ Error isolation
 Kernel-এ business logic থাকবে না।
 
 Layer 2: Runtime Services
-@naba/runtime-http
-@naba/runtime-database
-@naba/runtime-cache
-@naba/runtime-queue
-@naba/runtime-storage
-@naba/runtime-realtime
-@naba/runtime-security
+@nabasolution/runtime-http
+@nabasolution/runtime-database
+@nabasolution/runtime-cache
+@nabasolution/runtime-queue
+@nabasolution/runtime-storage
+@nabasolution/runtime-realtime
+@nabasolution/runtime-security
 প্রতিটি runtime service একটি well-defined interface expose করবে।
 
 যেমন:
@@ -1359,7 +1359,7 @@ Start HTTP Server
 
 // naba.config.ts
 
-import { defineConfig } from "@naba/core";
+import { defineConfig } from "@nabasolution/core";
 
 export default defineConfig({
 
@@ -1531,15 +1531,15 @@ Security-কে আলাদা optional business package বানানো য
 তবে advanced security capabilities optional packages হিসেবে পাওয়া যাবে।
 
 Core security
-@naba/security
-@naba/auth
-@naba/authorization
-@naba/crypto
-@naba/secrets
-@naba/rate-limit
-@naba/cors
-@naba/csrf
-@naba/audit
+@nabasolution/security
+@nabasolution/auth
+@nabasolution/authorization
+@nabasolution/crypto
+@nabasolution/secrets
+@nabasolution/rate-limit
+@nabasolution/cors
+@nabasolution/csrf
+@nabasolution/audit
 Security features
 Authentication and session management
 
@@ -3584,13 +3584,13 @@ Membership, groups, moderation, discussions, reputation, community analytics
 2. শুধু Domain নয় — প্রতিটি Domain-এর ভিতরে Deep Module Hierarchy
 আমার কাছে এটি সবচেয়ে গুরুত্বপূর্ণ architectural requirement।
 
-ধরো, তুমি শুধু @naba/business-commerce install করলে।
+ধরো, তুমি শুধু @nabasolution/business-commerce install করলে।
 
 এতে সব Commerce functionality একসঙ্গে বাধ্যতামূলকভাবে install হওয়া উচিত নয়।
 
 বরং:
 
-@naba/commerce
+@nabasolution/commerce
 │
 ├── catalog
 │   ├── products
@@ -3642,21 +3642,21 @@ Package granularity-এর তিনটি level
 Level 1
 Domain Package
 
-@naba/commerce
+@nabasolution/commerce
 
 একটি সম্পূর্ণ business domain-এর package collection।
 
 Level 2
 Capability Package
 
-@naba/commerce-catalog
+@nabasolution/commerce-catalog
 
 একটি নির্দিষ্ট capability-এর পূর্ণ implementation।
 
 Level 3
 Feature Package
 
-@naba/commerce-product-variants
+@nabasolution/commerce-product-variants
 
 একটি নির্দিষ্ট functionality।
 
@@ -3693,7 +3693,7 @@ Reporting
 
 তাই আমি একটি Shared Business Capability Layer তৈরি করব।
 
-@naba/business-foundation
+@nabasolution/business-foundation
 │
 ├── organization
 ├── people
@@ -3800,15 +3800,15 @@ Financial Settlement
 এখানে distributed business workflows-এর জন্য durable execution এবং Saga pattern ব্যবহার করা যেতে পারে।
 
 Workflow capabilities
-@naba/workflow
-@naba/workflow-builder
-@naba/workflow-scheduler
-@naba/workflow-approvals
-@naba/workflow-conditions
-@naba/workflow-escalation
-@naba/workflow-history
-@naba/workflow-versioning
-@naba/workflow-automation
+@nabasolution/workflow
+@nabasolution/workflow-builder
+@nabasolution/workflow-scheduler
+@nabasolution/workflow-approvals
+@nabasolution/workflow-conditions
+@nabasolution/workflow-escalation
+@nabasolution/workflow-history
+@nabasolution/workflow-versioning
+@nabasolution/workflow-automation
 Developer চাইলে conversationally বলবে:
 
 When an order is above $5,000,
@@ -3879,7 +3879,7 @@ shipment.delivered
 উদাহরণ:
 
 {
-  "name": "@naba/commerce-orders",
+  "name": "@nabasolution/commerce-orders",
   "version": "1.0.0",
 
   "naba": {
@@ -3890,14 +3890,14 @@ shipment.delivered
     "apiVersion": "^1.0.0",
 
     "dependencies": [
-      "@naba/business-party",
-      "@naba/business-money",
-      "@naba/inventory-core"
+      "@nabasolution/business-party",
+      "@nabasolution/business-money",
+      "@nabasolution/inventory-core"
     ],
 
     "optionalDependencies": [
-      "@naba/notifications",
-      "@naba/shipping-core"
+      "@nabasolution/notifications",
+      "@nabasolution/shipping-core"
     ],
 
     "provides": [
@@ -4030,7 +4030,7 @@ Industry-specific modules শুধু existing modules-এর নাম পর�
 কিছু উদাহরণ:
 
 A. Healthcare Management Pack
-@naba/industry-healthcare
+@nabasolution/industry-healthcare
 │
 ├── patient-administration
 ├── patient-registration
@@ -4052,7 +4052,7 @@ A. Healthcare Management Pack
 এটি মূলত administrative ও operational infrastructure। Clinical decision-making বা medical diagnosis-এর জন্য আলাদা validated systems এবং regulatory controls প্রয়োজন হবে।
 
 B. Education Management Pack
-@naba/industry-education
+@nabasolution/industry-education
 │
 ├── institution-management
 ├── campus-management
@@ -4073,7 +4073,7 @@ B. Education Management Pack
 ├── alumni-management
 └── parent-portal
 C. Manufacturing Pack
-@naba/industry-manufacturing
+@nabasolution/industry-manufacturing
 │
 ├── engineering
 ├── bill-of-materials
@@ -4092,7 +4092,7 @@ C. Manufacturing Pack
 ├── capacity-planning
 └── production-analytics
 D. Real Estate Pack
-@naba/industry-real-estate
+@nabasolution/industry-real-estate
 │
 ├── property-registry
 ├── property-listings
@@ -4110,7 +4110,7 @@ D. Real Estate Pack
 ├── property-accounting
 └── portfolio-analytics
 E. Restaurant & Hospitality Pack
-@naba/industry-hospitality
+@nabasolution/industry-hospitality
 │
 ├── restaurant-pos
 ├── menu-management
@@ -4236,25 +4236,25 @@ Requested:
 HR & Payroll
 
 Required:
-  @naba/hrm-core
-  @naba/employee
-  @naba/organization
-  @naba/attendance
-  @naba/payroll-core
-  @naba/compensation
+  @nabasolution/hrm-core
+  @nabasolution/employee
+  @nabasolution/organization
+  @nabasolution/attendance
+  @nabasolution/payroll-core
+  @nabasolution/compensation
 
 Optional:
-  @naba/recruitment
-  @naba/performance
-  @naba/learning
-  @naba/benefits
+  @nabasolution/recruitment
+  @nabasolution/performance
+  @nabasolution/learning
+  @nabasolution/benefits
 
 Country:
   BD
 
 Regional recommendations:
-  @naba/payroll-bd
-  @naba/tax-bd
+  @nabasolution/payroll-bd
+  @nabasolution/tax-bd
 
 Dependency validation:
   Passed
@@ -4320,7 +4320,7 @@ Dependency graph-এ circular dependency থাকবে না।
 
 উদাহরণ:
 
-import { defineBusinessModule } from "@naba/business";
+import { defineBusinessModule } from "@nabasolution/business";
 
 export default defineBusinessModule({
 
@@ -4373,15 +4373,15 @@ Production data
 
 প্রস্তাবিত packages:
 
-@naba/bi-core
-@naba/bi-dashboard
-@naba/bi-reporting
-@naba/bi-data-connectors
-@naba/bi-semantic-model
-@naba/bi-kpi
-@naba/bi-forecasting
-@naba/bi-anomaly-detection
-@naba/bi-natural-language
+@nabasolution/bi-core
+@nabasolution/bi-dashboard
+@nabasolution/bi-reporting
+@nabasolution/bi-data-connectors
+@nabasolution/bi-semantic-model
+@nabasolution/bi-kpi
+@nabasolution/bi-forecasting
+@nabasolution/bi-anomaly-detection
+@nabasolution/bi-natural-language
 Developer বলতে পারবে:
 
 Show me:
@@ -4405,43 +4405,43 @@ Example
 
 Domain
 
-@naba/commerce
+@nabasolution/commerce
 
 Capability
 
-@naba/commerce-catalog
+@nabasolution/commerce-catalog
 
 Feature
 
-@naba/commerce-product-variants
+@nabasolution/commerce-product-variants
 
 Industry
 
-@naba/industry-manufacturing
+@nabasolution/industry-manufacturing
 
 Shared foundation
 
-@naba/business-party
+@nabasolution/business-party
 
 Workflow
 
-@naba/workflow-approvals
+@nabasolution/workflow-approvals
 
 Integration
 
-@naba/payment-bkash
+@nabasolution/payment-bkash
 
 Country
 
-@naba/country-bd
+@nabasolution/country-bd
 
 Solution preset
 
-@naba/solution-ecommerce
+@nabasolution/solution-ecommerce
 
 Analytics
 
-@naba/bi-reporting
+@nabasolution/bi-reporting
 
 সব package-এর naming, API contracts, versioning, dependency এবং lifecycle একই standard অনুসরণ করবে।
 
@@ -4669,97 +4669,97 @@ Database ownership
 
 Main API contracts
 
-@naba/business-organization
+@nabasolution/business-organization
 
 organization.*
 
 Organization, Branch, Department
 
-@naba/business-party
+@nabasolution/business-party
 
 party.*
 
 Person, Company, Customer, Supplier
 
-@naba/business-identity
+@nabasolution/business-identity
 
 identity.*
 
 User, Role, Permission, Membership
 
-@naba/business-address
+@nabasolution/business-address
 
 address.*
 
 Address, Location, ContactPoint
 
-@naba/business-product
+@nabasolution/business-product
 
 product.*
 
 Product, SKU, Variant, Category
 
-@naba/business-money
+@nabasolution/business-money
 
 money.*
 
 Money, Currency, ExchangeRate
 
-@naba/business-pricing
+@nabasolution/business-pricing
 
 pricing.*
 
 PriceList, PriceRule, Discount
 
-@naba/business-document
+@nabasolution/business-document
 
 document.*
 
 Document, Attachment, Version
 
-@naba/business-workflow
+@nabasolution/business-workflow
 
 workflow.*
 
 Workflow, Task, Transition
 
-@naba/business-approval
+@nabasolution/business-approval
 
 approval.*
 
 ApprovalRequest, ApprovalPolicy
 
-@naba/business-notification
+@nabasolution/business-notification
 
 notification.*
 
 Notification, Template, Delivery
 
-@naba/business-communication
+@nabasolution/business-communication
 
 communication.*
 
 Email, SMS, Chat, Conversation
 
-@naba/business-audit
+@nabasolution/business-audit
 
 audit.*
 
 AuditEvent, ChangeHistory
 
-@naba/business-scheduling
+@nabasolution/business-scheduling
 
 scheduling.*
 
 Calendar, Schedule, Resource
 
-@naba/business-entitlement
+@nabasolution/business-entitlement
 
 entitlement.*
 
 Plan, FeatureAccess, UsageLimit
 
-@naba/business-geography
+@nabasolution/business-geography
 
 geography.*
 
@@ -4783,7 +4783,7 @@ Core dependencies
 
 E-commerce
 
-@naba/commerce
+@nabasolution/commerce
 
 commerce.*
 
@@ -4793,7 +4793,7 @@ Product, Pricing, Party
 
 Retail / POS
 
-@naba/retail
+@nabasolution/retail
 
 retail.*
 
@@ -4803,7 +4803,7 @@ Commerce, Inventory, Money
 
 Marketplace
 
-@naba/marketplace
+@nabasolution/marketplace
 
 marketplace.*
 
@@ -4813,7 +4813,7 @@ Commerce, Party, Payment
 
 Wholesale / B2B
 
-@naba/wholesale
+@nabasolution/wholesale
 
 wholesale.*
 
@@ -4823,7 +4823,7 @@ Commerce, Pricing, Party
 
 Franchise / Chain
 
-@naba/franchise
+@nabasolution/franchise
 
 franchise.*
 
@@ -4844,7 +4844,7 @@ Core dependencies
 
 CRM
 
-@naba/crm
+@nabasolution/crm
 
 crm.*
 
@@ -4854,7 +4854,7 @@ Party, Communication
 
 Sales Automation
 
-@naba/sales
+@nabasolution/sales
 
 sales.*
 
@@ -4864,7 +4864,7 @@ CRM, Organization
 
 Marketing Automation
 
-@naba/marketing
+@nabasolution/marketing
 
 marketing.*
 
@@ -4874,7 +4874,7 @@ Party, Communication
 
 Advertising / Affiliate
 
-@naba/advertising
+@nabasolution/advertising
 
 advertising.*
 
@@ -4884,7 +4884,7 @@ Marketing, Commerce
 
 Customer Experience / Loyalty
 
-@naba/customer-experience
+@nabasolution/customer-experience
 
 cx.*
 
@@ -4905,7 +4905,7 @@ Core dependencies
 
 Financial Management
 
-@naba/financial-management
+@nabasolution/financial-management
 
 financial.*
 
@@ -4915,7 +4915,7 @@ Money, Organization
 
 Accounting
 
-@naba/accounting
+@nabasolution/accounting
 
 accounting.*
 
@@ -4925,7 +4925,7 @@ Money, Organization
 
 Payment Management
 
-@naba/payment
+@nabasolution/payment
 
 payment.*
 
@@ -4935,7 +4935,7 @@ Money, Party
 
 Billing / Subscription
 
-@naba/billing
+@nabasolution/billing
 
 billing.*
 
@@ -4945,7 +4945,7 @@ Money, Entitlement
 
 Treasury
 
-@naba/treasury
+@nabasolution/treasury
 
 treasury.*
 
@@ -4955,7 +4955,7 @@ Accounting, Money
 
 Tax / Regulatory Finance
 
-@naba/tax
+@nabasolution/tax
 
 tax.*
 
@@ -4976,7 +4976,7 @@ Core dependencies
 
 Procurement
 
-@naba/procurement
+@nabasolution/procurement
 
 procurement.*
 
@@ -4986,7 +4986,7 @@ Party, Product, Approval
 
 Supplier / Vendor
 
-@naba/supplier
+@nabasolution/supplier
 
 supplier.*
 
@@ -4996,7 +4996,7 @@ Party, Document
 
 Inventory / Warehouse
 
-@naba/inventory
+@nabasolution/inventory
 
 inventory.*
 
@@ -5006,7 +5006,7 @@ Product, Organization
 
 Supply Chain
 
-@naba/supply-chain
+@nabasolution/supply-chain
 
 supply_chain.*
 
@@ -5016,7 +5016,7 @@ Inventory, Procurement
 
 Logistics / Transportation
 
-@naba/logistics
+@nabasolution/logistics
 
 logistics.*
 
@@ -5037,7 +5037,7 @@ Core dependencies
 
 Manufacturing Execution
 
-@naba/manufacturing
+@nabasolution/manufacturing
 
 manufacturing.*
 
@@ -5047,7 +5047,7 @@ Inventory, Product
 
 Product Lifecycle Management
 
-@naba/plm
+@nabasolution/plm
 
 plm.*
 
@@ -5057,7 +5057,7 @@ Product, Document
 
 Quality Management
 
-@naba/qms
+@nabasolution/qms
 
 qms.*
 
@@ -5067,7 +5067,7 @@ Manufacturing, Supplier
 
 Asset / Maintenance
 
-@naba/asset-management
+@nabasolution/asset-management
 
 asset.*
 
@@ -5077,7 +5077,7 @@ Organization, Scheduling
 
 Project / Engineering Operations
 
-@naba/engineering-operations
+@nabasolution/engineering-operations
 
 engineering.*
 
@@ -5098,7 +5098,7 @@ Core dependencies
 
 HR Management
 
-@naba/hrm
+@nabasolution/hrm
 
 hr.*
 
@@ -5108,7 +5108,7 @@ Party, Organization
 
 Workforce / Attendance
 
-@naba/workforce
+@nabasolution/workforce
 
 workforce.*
 
@@ -5118,7 +5118,7 @@ HRM, Scheduling
 
 Payroll / Compensation
 
-@naba/payroll
+@nabasolution/payroll
 
 payroll.*
 
@@ -5128,7 +5128,7 @@ HRM, Money, Tax
 
 Talent / Performance
 
-@naba/talent
+@nabasolution/talent
 
 talent.*
 
@@ -5138,7 +5138,7 @@ HRM, Organization
 
 Learning / Development
 
-@naba/learning
+@nabasolution/learning
 
 learning.*
 
@@ -5159,7 +5159,7 @@ Core dependencies
 
 Customer Support
 
-@naba/support
+@nabasolution/support
 
 support.*
 
@@ -5169,7 +5169,7 @@ Party, Communication
 
 Field Service
 
-@naba/field-service
+@nabasolution/field-service
 
 field_service.*
 
@@ -5179,7 +5179,7 @@ Scheduling, Asset
 
 IT Service Management
 
-@naba/itsm
+@nabasolution/itsm
 
 itsm.*
 
@@ -5189,7 +5189,7 @@ Organization, Workflow
 
 Workflow / BPM
 
-@naba/bpm
+@nabasolution/bpm
 
 bpm.*
 
@@ -5199,7 +5199,7 @@ Workflow, Approval
 
 Document / Records Management
 
-@naba/records
+@nabasolution/records
 
 records.*
 
@@ -5220,7 +5220,7 @@ Core dependencies
 
 Legal / Contract Management
 
-@naba/legal
+@nabasolution/legal
 
 legal.*
 
@@ -5230,7 +5230,7 @@ Party, Document
 
 Governance / Risk / Compliance
 
-@naba/grc
+@nabasolution/grc
 
 grc.*
 
@@ -5240,7 +5240,7 @@ Audit, Organization
 
 Privacy / Data Governance
 
-@naba/privacy
+@nabasolution/privacy
 
 privacy.*
 
@@ -5250,7 +5250,7 @@ Identity, Audit
 
 Enterprise Audit / Governance
 
-@naba/enterprise-audit
+@nabasolution/enterprise-audit
 
 enterprise_audit.*
 
@@ -5260,7 +5260,7 @@ Audit, Document
 
 Fraud / Financial Risk
 
-@naba/fraud-risk
+@nabasolution/fraud-risk
 
 fraud.*
 
@@ -5283,7 +5283,7 @@ Core dependencies
 
 Real Estate
 
-@naba/real-estate
+@nabasolution/real-estate
 
 real_estate.*
 
@@ -5293,7 +5293,7 @@ Party, Document, Money
 
 Construction
 
-@naba/construction
+@nabasolution/construction
 
 construction.*
 
@@ -5303,7 +5303,7 @@ Project, Procurement
 
 Healthcare Administration
 
-@naba/healthcare-admin
+@nabasolution/healthcare-admin
 
 healthcare.*
 
@@ -5313,7 +5313,7 @@ Party, Scheduling, Billing
 
 Education Management
 
-@naba/education
+@nabasolution/education
 
 education.*
 
@@ -5323,7 +5323,7 @@ Party, Scheduling, Billing
 
 Hospitality / Hotels
 
-@naba/hospitality
+@nabasolution/hospitality
 
 hospitality.*
 
@@ -5333,7 +5333,7 @@ Party, Scheduling, Billing
 
 Restaurant / Food Service
 
-@naba/restaurant
+@nabasolution/restaurant
 
 restaurant.*
 
@@ -5343,7 +5343,7 @@ Retail, Inventory
 
 Agriculture / Farming
 
-@naba/agriculture
+@nabasolution/agriculture
 
 agriculture.*
 
@@ -5353,7 +5353,7 @@ Inventory, Scheduling
 
 Automotive
 
-@naba/automotive
+@nabasolution/automotive
 
 automotive.*
 
@@ -5363,7 +5363,7 @@ Inventory, Service
 
 Travel / Tourism
 
-@naba/travel
+@nabasolution/travel
 
 travel.*
 
@@ -5373,7 +5373,7 @@ Party, Payment
 
 Insurance Operations
 
-@naba/insurance
+@nabasolution/insurance
 
 insurance.*
 
@@ -5383,7 +5383,7 @@ Party, Document, Payment
 
 Banking Operations
 
-@naba/banking-operations
+@nabasolution/banking-operations
 
 banking.*
 
@@ -5393,7 +5393,7 @@ Money, Identity, Audit
 
 Fleet / Transport
 
-@naba/fleet
+@nabasolution/fleet
 
 fleet.*
 
@@ -5403,7 +5403,7 @@ Asset, Scheduling
 
 Media / Publishing
 
-@naba/media
+@nabasolution/media
 
 media.*
 
@@ -5413,7 +5413,7 @@ Document, Billing
 
 Events / Ticketing
 
-@naba/events
+@nabasolution/events
 
 events.*
 
@@ -5423,7 +5423,7 @@ Party, Payment
 
 Nonprofit
 
-@naba/nonprofit
+@nabasolution/nonprofit
 
 nonprofit.*
 
@@ -5433,7 +5433,7 @@ Party, Accounting
 
 Professional Services
 
-@naba/professional-services
+@nabasolution/professional-services
 
 professional_services.*
 
@@ -5443,7 +5443,7 @@ CRM, Billing
 
 Telecom
 
-@naba/telecom
+@nabasolution/telecom
 
 telecom.*
 
@@ -5453,7 +5453,7 @@ Party, Billing
 
 Energy / Utilities
 
-@naba/utilities
+@nabasolution/utilities
 
 utilities.*
 
@@ -5463,7 +5463,7 @@ Asset, Billing
 
 Freight / Cargo
 
-@naba/freight
+@nabasolution/freight
 
 freight.*
 
@@ -5473,7 +5473,7 @@ Logistics, Document
 
 Social / Community
 
-@naba/community
+@nabasolution/community
 
 community.*
 
@@ -5489,40 +5489,40 @@ Healthcare Administration package-টি administrative operations-এর জন
 উদাহরণ: Commerce
 
 
-@naba/commerce
+@nabasolution/commerce
 │
-├── @naba/commerce-catalog
-├── @naba/commerce-product-variants
-├── @naba/commerce-pricing
-├── @naba/commerce-discounts
-├── @naba/commerce-cart
-├── @naba/commerce-checkout
-├── @naba/commerce-orders
-├── @naba/commerce-returns
-├── @naba/commerce-refunds
-├── @naba/commerce-wishlist
-├── @naba/commerce-reviews
-├── @naba/commerce-gift-cards
-├── @naba/commerce-digital-products
-├── @naba/commerce-preorders
-├── @naba/commerce-recommendations
-└── @naba/commerce-analytics
+├── @nabasolution/commerce-catalog
+├── @nabasolution/commerce-product-variants
+├── @nabasolution/commerce-pricing
+├── @nabasolution/commerce-discounts
+├── @nabasolution/commerce-cart
+├── @nabasolution/commerce-checkout
+├── @nabasolution/commerce-orders
+├── @nabasolution/commerce-returns
+├── @nabasolution/commerce-refunds
+├── @nabasolution/commerce-wishlist
+├── @nabasolution/commerce-reviews
+├── @nabasolution/commerce-gift-cards
+├── @nabasolution/commerce-digital-products
+├── @nabasolution/commerce-preorders
+├── @nabasolution/commerce-recommendations
+└── @nabasolution/commerce-analytics
 একইভাবে HRM:
 
 
-@naba/hrm
+@nabasolution/hrm
 │
-├── @naba/hrm-employee
-├── @naba/hrm-department
-├── @naba/hrm-recruitment
-├── @naba/hrm-onboarding
-├── @naba/hrm-offboarding
-├── @naba/hrm-employee-self-service
-├── @naba/hrm-document
-├── @naba/hrm-benefits
-├── @naba/hrm-transfer
-├── @naba/hrm-promotion
-└── @naba/hrm-analytics
+├── @nabasolution/hrm-employee
+├── @nabasolution/hrm-department
+├── @nabasolution/hrm-recruitment
+├── @nabasolution/hrm-onboarding
+├── @nabasolution/hrm-offboarding
+├── @nabasolution/hrm-employee-self-service
+├── @nabasolution/hrm-document
+├── @nabasolution/hrm-benefits
+├── @nabasolution/hrm-transfer
+├── @nabasolution/hrm-promotion
+└── @nabasolution/hrm-analytics
 এখানে parent package একটি convenient bundle হতে পারে; developer চাইলে শুধু hrm-employee বা commerce-orders install করতে পারবেন।
 
 5. API Contract Standard
@@ -5771,7 +5771,7 @@ High-scale deployment: প্রয়োজন হলে নির্দিষ্�
 
 
 {
-  "name": "@naba/commerce-orders",
+  "name": "@nabasolution/commerce-orders",
   "version": "1.0.0",
   "naba": {
     "apiVersion": "1",
@@ -5785,14 +5785,14 @@ High-scale deployment: প্রয়োজন হলে নির্দিষ্�
     "migrations": "./migrations"
   },
   "dependencies": {
-    "@naba/business-party": "^1.0.0",
-    "@naba/business-money": "^1.0.0",
-    "@naba/business-workflow": "^1.0.0"
+    "@nabasolution/business-party": "^1.0.0",
+    "@nabasolution/business-money": "^1.0.0",
+    "@nabasolution/business-workflow": "^1.0.0"
   },
   "optionalDependencies": {
-    "@naba/inventory": "^1.0.0",
-    "@naba/payment": "^1.0.0",
-    "@naba/business-notification": "^1.0.0"
+    "@nabasolution/inventory": "^1.0.0",
+    "@nabasolution/payment": "^1.0.0",
+    "@nabasolution/business-notification": "^1.0.0"
   },
   "provides": [
     "commerce.orders",
@@ -5828,16 +5828,16 @@ naba business list
 naba business search manufacturing
 
 # Inspect package architecture
-naba business inspect @naba/commerce
+naba business inspect @nabasolution/commerce
 
 # View dependency graph
-naba business graph @naba/commerce
+naba business graph @nabasolution/commerce
 
 # Install individual capability
-naba add @naba/commerce-orders
+naba add @nabasolution/commerce-orders
 
 # Install complete business domain
-naba add @naba/hrm
+naba add @nabasolution/hrm
 
 # Install a complete solution preset
 naba create --preset ecommerce
@@ -6060,7 +6060,7 @@ SaaS & eCommerce Admin Dashboard UI by Naasmind on Dribbble
 NAMI / ecommerce / Web and Mobile / Product Page by Florencia Ezcurra on Dribbble
 Stord - Commerce enablement platform for seamless checkout & delivery | Shopify App Store
 A. Product Information Management
-Parent: @naba/commerce-product
+Parent: @nabasolution/commerce-product
 
 Sub-package
 
@@ -6147,7 +6147,7 @@ Product Intelligence
 Product performance, quality and catalog insights
 
 B. Pricing & Promotion Engine
-Parent: @naba/commerce-pricing
+Parent: @nabasolution/commerce-pricing
 
 Base pricing
 
@@ -6214,7 +6214,7 @@ Price simulation
 Price optimization analytics
 
 C. Cart & Checkout Engine
-Parent: @naba/commerce-checkout
+Parent: @nabasolution/commerce-checkout
 
 Persistent shopping carts
 
@@ -6269,7 +6269,7 @@ Express checkout
 B2B purchase order checkout
 
 D. Order Management System (OMS)
-Parent: @naba/commerce-orders
+Parent: @nabasolution/commerce-orders
 
 Order creation
 
@@ -6330,7 +6330,7 @@ Order SLA monitoring
 Order analytics
 
 E. Customer Commerce
-Parent: @naba/commerce-customer
+Parent: @nabasolution/commerce-customer
 
 Customer profiles
 
@@ -6375,7 +6375,7 @@ Customer activity history
 Customer behavior analytics
 
 F. Returns & After-Sales
-Parent: @naba/commerce-returns
+Parent: @nabasolution/commerce-returns
 
 Return requests
 
@@ -6416,7 +6416,7 @@ Return fraud monitoring
 Return analytics
 
 G. Commerce Analytics
-Parent: @naba/commerce-analytics
+Parent: @nabasolution/commerce-analytics
 
 Gross merchandise value
 
@@ -6458,7 +6458,7 @@ Product recommendation performance
 Metal manufacturing ERPNext solution
 Manufacturing Execution System (MES) | Smart Factory Production Management
 Manufacturing Management Software | Acumatica
-Parent: @naba/manufacturing
+Parent: @nabasolution/manufacturing
 
 Subsystem
 
@@ -6545,35 +6545,35 @@ Production AI
 Demand prediction, anomaly identification, scheduling assistance
 
 Garment manufacturing-এর জন্য আরও বিশেষায়িত sub-packages
-@naba/garment-style-management
+@nabasolution/garment-style-management
 
-@naba/garment-techpack
+@nabasolution/garment-techpack
 
-@naba/garment-bom
+@nabasolution/garment-bom
 
-@naba/garment-fabric-management
+@nabasolution/garment-fabric-management
 
-@naba/garment-accessories
+@nabasolution/garment-accessories
 
-@naba/garment-dyeing
+@nabasolution/garment-dyeing
 
-@naba/garment-cutting
+@nabasolution/garment-cutting
 
-@naba/garment-sewing
+@nabasolution/garment-sewing
 
-@naba/garment-finishing
+@nabasolution/garment-finishing
 
-@naba/garment-washing
+@nabasolution/garment-washing
 
-@naba/garment-quality
+@nabasolution/garment-quality
 
-@naba/garment-sampling
+@nabasolution/garment-sampling
 
-@naba/garment-merchandising
+@nabasolution/garment-merchandising
 
-@naba/garment-export
+@nabasolution/garment-export
 
-@naba/garment-production-costing
+@nabasolution/garment-production-costing
 
 প্রতিটি garment sub-package-এরও নিজস্ব entities, workflows, API ও reports থাকবে।
 
@@ -6657,7 +6657,7 @@ P&L, balance sheet, cash flow, ratios
 HRMS Dashboard Design by Md. Imran Hasan on Dribbble
 HR Payroll Management Dashboard UI Design by Opedia Studio on Dribbble
 Applicant Tracking System (ATS) Dashboard by Riasul Islam on Dribbble
-Parent: @naba/hrm
+Parent: @nabasolution/hrm
 
 Organization Structure
 
@@ -6721,21 +6721,21 @@ HR Automation
 
 এগুলোর পাশাপাশি আলাদা packages:
 
-@naba/recruitment
+@nabasolution/recruitment
 
-@naba/attendance
+@nabasolution/attendance
 
-@naba/workforce-planning
+@nabasolution/workforce-planning
 
-@naba/payroll
+@nabasolution/payroll
 
-@naba/compensation
+@nabasolution/compensation
 
-@naba/employee-performance
+@nabasolution/employee-performance
 
-@naba/learning
+@nabasolution/learning
 
-@naba/employee-self-service
+@nabasolution/employee-self-service
 
 6. আরও ১৫টি Domain-এর Deep Capability Expansion
 এখানে বাকি ecosystem-এর জন্য minimum capability expectations দিচ্ছি। এগুলোই প্রতিটি domain-এর নিজস্ব deep specification তৈরির ভিত্তি হবে।
@@ -6947,21 +6947,21 @@ NABA Business Ecosystem — Enterprise Specification v3
 B2B-Marktplätze: 4 Arten und die 6 besten Marketplaces (2025) - Shopify Deutschland
 Alignify - Order Management Dashboard UI by Wolfpixel UI/UX  for Wolfpixel Agency on Dribbble
 PulseOps | SaaS E-commerce Analytics & Operations Platform by Yuliya Lebedeva on Dribbble
-Root package: @naba/commerce
+Root package: @nabasolution/commerce
 
 Commerce-কে ১৬টি subsystem-এ ভাগ করার প্রস্তাব করছি।
 
 1.1 Product Information Management (PIM)
 Packages:
 
-@naba/commerce-product
-@naba/commerce-catalog
-@naba/commerce-attributes
-@naba/commerce-variants
-@naba/commerce-media
-@naba/commerce-product-import
-@naba/commerce-product-export
-@naba/commerce-product-enrichment
+@nabasolution/commerce-product
+@nabasolution/commerce-catalog
+@nabasolution/commerce-attributes
+@nabasolution/commerce-variants
+@nabasolution/commerce-media
+@nabasolution/commerce-product-import
+@nabasolution/commerce-product-export
+@nabasolution/commerce-product-enrichment
 Capabilities:
 
 Simple, configurable, grouped and bundle products
@@ -7003,11 +7003,11 @@ Product data quality rules
 Product lifecycle and archival
 
 1.2 Inventory-Aware Commerce
-@naba/commerce-availability
-@naba/commerce-stock-display
-@naba/commerce-backorders
-@naba/commerce-preorders
-@naba/commerce-reservations
+@nabasolution/commerce-availability
+@nabasolution/commerce-stock-display
+@nabasolution/commerce-backorders
+@nabasolution/commerce-preorders
+@nabasolution/commerce-reservations
 Real-time stock availability
 
 Multi-warehouse availability
@@ -7029,12 +7029,12 @@ Regional stock visibility
 Inventory synchronization
 
 1.3 Pricing & Promotion
-@naba/commerce-pricing
-@naba/commerce-discounts
-@naba/commerce-coupons
-@naba/commerce-promotions
-@naba/commerce-gift-cards
-@naba/commerce-dynamic-pricing
+@nabasolution/commerce-pricing
+@nabasolution/commerce-discounts
+@nabasolution/commerce-coupons
+@nabasolution/commerce-promotions
+@nabasolution/commerce-gift-cards
+@nabasolution/commerce-dynamic-pricing
 Base, cost and margin-based pricing
 
 Customer-group pricing
@@ -7072,10 +7072,10 @@ Price simulation and history
 Margin protection rules
 
 1.4 Cart & Checkout
-@naba/commerce-cart
-@naba/commerce-checkout
-@naba/commerce-checkout-rules
-@naba/commerce-cart-recovery
+@nabasolution/commerce-cart
+@nabasolution/commerce-checkout
+@nabasolution/commerce-checkout-rules
+@nabasolution/commerce-cart-recovery
 Guest and registered carts
 
 Persistent carts
@@ -7111,12 +7111,12 @@ Cart recovery campaigns
 Checkout experiments
 
 1.5 Order Management System
-@naba/commerce-orders
-@naba/commerce-order-routing
-@naba/commerce-order-splitting
-@naba/commerce-order-fulfillment
-@naba/commerce-order-exceptions
-@naba/commerce-order-history
+@nabasolution/commerce-orders
+@nabasolution/commerce-order-routing
+@nabasolution/commerce-order-splitting
+@nabasolution/commerce-order-fulfillment
+@nabasolution/commerce-order-exceptions
+@nabasolution/commerce-order-history
 Manual and automatic order creation
 
 Web, POS, marketplace and B2B orders
@@ -7148,12 +7148,12 @@ Order reconciliation
 Order lifecycle automation
 
 1.6 Customer Commerce
-@naba/commerce-customer
-@naba/commerce-wishlist
-@naba/commerce-reviews
-@naba/commerce-loyalty
-@naba/commerce-membership
-@naba/commerce-referrals
+@nabasolution/commerce-customer
+@nabasolution/commerce-wishlist
+@nabasolution/commerce-reviews
+@nabasolution/commerce-loyalty
+@nabasolution/commerce-membership
+@nabasolution/commerce-referrals
 Customer accounts
 
 Address books
@@ -7185,11 +7185,11 @@ Customer preferences and consent
 Customer activity history
 
 1.7 Returns & After-Sales
-@naba/commerce-returns
-@naba/commerce-exchanges
-@naba/commerce-refunds
-@naba/commerce-warranty
-@naba/commerce-repairs
+@nabasolution/commerce-returns
+@nabasolution/commerce-exchanges
+@nabasolution/commerce-refunds
+@nabasolution/commerce-warranty
+@nabasolution/commerce-repairs
 Return merchandise authorization
 
 Return eligibility rules
@@ -7293,9 +7293,9 @@ Pronto Xi ERP Reviews 2026: Details, Pricing, & Features | G2
 Software FP&A de planificación financiera empresarial | Workday MX
 Root packages:
 
-@naba/finance
-@naba/accounting
-@naba/financial-operations
+@nabasolution/finance
+@nabasolution/accounting
+@nabasolution/financial-operations
 Finance-এর জন্য ১৮টি subsystem প্রস্তাব করছি।
 
 Subsystem
@@ -7563,7 +7563,7 @@ KPIs: Operating margin, gross margin, cash conversion, DSO, DPO, budget variance
 SAP EWM | Beratung und Entwicklung | Priotic GmbH
 Non-Ferrous ERP Software | Sigzen Technologies
 WMS for 3PL Fulfillment in France | Warehouse Management System
-Root packages: @naba/inventory, @naba/warehouse
+Root packages: @nabasolution/inventory, @nabasolution/warehouse
 
 এটিকে ১৬টি subsystem-এ ভাগ করব।
 
@@ -7795,7 +7795,7 @@ KPIs: Inventory turnover, stock accuracy, carrying cost, stockout rate, fulfillm
 Purchase Order Dashboard KPIs and Analytics
 SoftExpert Suite
 Open Source ERP Software for Procurement
-Root packages: @naba/procurement, @naba/supplier
+Root packages: @nabasolution/procurement, @nabasolution/supplier
 
 4.1 Procurement Planning
 Purchase demand registration
@@ -7969,7 +7969,7 @@ KPIs: Purchase price variance, supplier on-time delivery, procurement cycle time
 Informatica DMR - Digital Factory | MES, AI, Industria 4.0 & 5.0
 
 Sentinex – Predictive Maintenance & Quality AI for Factories - Case Study | GroveTech | GroveTech Solutions
-Root package: @naba/manufacturing
+Root package: @nabasolution/manufacturing
 
 এখানে ২০টি subsystem থাকবে।
 
@@ -8202,21 +8202,21 @@ Quality certificates
 Batch quality release
 
 5.5 Garment & Textile Extension
-@naba/garment-merchandising
-@naba/garment-techpack
-@naba/garment-sampling
-@naba/garment-bom
-@naba/garment-fabric
-@naba/garment-accessories
-@naba/garment-lab-dip
-@naba/garment-dyeing
-@naba/garment-cutting
-@naba/garment-sewing
-@naba/garment-finishing
-@naba/garment-washing
-@naba/garment-quality
-@naba/garment-costing
-@naba/garment-export
+@nabasolution/garment-merchandising
+@nabasolution/garment-techpack
+@nabasolution/garment-sampling
+@nabasolution/garment-bom
+@nabasolution/garment-fabric
+@nabasolution/garment-accessories
+@nabasolution/garment-lab-dip
+@nabasolution/garment-dyeing
+@nabasolution/garment-cutting
+@nabasolution/garment-sewing
+@nabasolution/garment-finishing
+@nabasolution/garment-washing
+@nabasolution/garment-quality
+@nabasolution/garment-costing
+@nabasolution/garment-export
 এগুলোর মধ্যে থাকবে buyer order, style, color-size ratio, consumption calculation, fabric roll, marker planning, cutting bundle, sewing line, operation tracking, finishing inspection, shipment documentation এবং export costing।
 
 Core entities: ProductRevision, BOM, BOMLine, Routing, WorkCenter, Machine, ProductionPlan, MaterialRequirement, WorkOrder, Operation, ProductionBatch, QualityInspection, ScrapRecord.
@@ -8227,7 +8227,7 @@ KPIs: OEE, production yield, throughput, schedule adherence, machine utilization
 Innowise - HR Management dashboard / HR Web app by Gurvinder Singh on Dribbble
 HR Attendance Dashboard for HR Teams | Bold BI
 Best Compensation Analytics for Smarter Pay Decisions | Keka
-Root packages: @naba/hrm, @naba/workforce, @naba/payroll
+Root packages: @nabasolution/hrm, @nabasolution/workforce, @nabasolution/payroll
 
 6.1 Organization & Employee Master
 Legal entity and company structure
@@ -8425,7 +8425,7 @@ KPIs: Time to hire, employee turnover, absenteeism, overtime, payroll variance, 
 FERNCOT BizOS Pro - Sales CRM
 Resources - Treasure Data
 4 must-have SMS automation templates | Dotdigital
-Root packages: @naba/crm, @naba/sales, @naba/customer-intelligence
+Root packages: @nabasolution/crm, @nabasolution/sales, @nabasolution/customer-intelligence
 
 7.1 Lead Management
 Lead capture forms
@@ -8599,7 +8599,7 @@ KPIs: Lead conversion, pipeline velocity, win rate, sales cycle length, customer
 Dynamic Map and List-Based Shipment Tracking Dashboard by Ksenia for Glow - UI/UX Design Agency on Dribbble
 Bridges - Logistics Fleet & Delivery Control Tower Dashboard by Bima Ary on Dribbble
 NVISION
-Root packages: @naba/logistics, @naba/transportation, @naba/freight
+Root packages: @nabasolution/logistics, @nabasolution/transportation, @nabasolution/freight
 
 8.1 Shipment Management
 Shipment creation

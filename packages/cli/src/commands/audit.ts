@@ -229,13 +229,13 @@ export function buildAuditReport(projectDir: string, env: NodeJS.ProcessEnv = pr
     ? readJsonFile<{ dependencies?: Record<string, string> }>(packageJsonPath)
     : {};
   const dependencies = Object.keys(packageJson.dependencies ?? {});
-  if (metadata.database === "postgresql" && !dependencies.includes("@naba/database-postgres")) {
+  if (metadata.database === "postgresql" && !dependencies.includes("@nabasolution/database-postgres")) {
     findings.push({
       id: "database-package",
       severity: "high",
-      title: "PostgreSQL configured without @naba/database-postgres",
+      title: "PostgreSQL configured without @nabasolution/database-postgres",
       detail: "The generated server will fall back to in-memory state.",
-      hint: "Regenerate the project or add @naba/database-postgres to package.json.",
+      hint: "Regenerate the project or add @nabasolution/database-postgres to package.json.",
     });
   } else if (metadata.database !== "postgresql" && dependencies.length > 0) {
     findings.push({

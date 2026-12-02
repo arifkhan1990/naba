@@ -1,22 +1,22 @@
 import { pathToFileURL } from "node:url";
-import { defineConfig } from "@naba/core";
-import { createApp } from "@naba/runtime";
-import { createPostgresRuntime } from "@naba/database-postgres";
-import { createTaxEngine } from "@naba/tax";
-import { createInventoryModule } from "@naba/inventory";
-import { createPaymentModule } from "@naba/payment";
-import { createAccountingModule } from "@naba/accounting";
-import { createCommerceModule } from "@naba/commerce";
-import { createAuthGuard, createAuthModule } from "@naba/auth";
-import { createOidcAuthorize, createOidcVerifier } from "@naba/auth-oidc";
+import { defineConfig } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
+import { createPostgresRuntime } from "@nabasolution/database-postgres";
+import { createTaxEngine } from "@nabasolution/tax";
+import { createInventoryModule } from "@nabasolution/inventory";
+import { createPaymentModule } from "@nabasolution/payment";
+import { createAccountingModule } from "@nabasolution/accounting";
+import { createCommerceModule } from "@nabasolution/commerce";
+import { createAuthGuard, createAuthModule } from "@nabasolution/auth";
+import { createOidcAuthorize, createOidcVerifier } from "@nabasolution/auth-oidc";
 import { seedProducts, seedStock } from "./seed.js";
-import { countryDefinition } from "@naba/country-bd";
-import { bkashProvider } from "@naba/payment-bkash";
-import { nagadProvider } from "@naba/payment-nagad";
-import { sslcommerzProvider } from "@naba/payment-sslcommerz";
-import { pathaoProvider } from "@naba/shipping-pathao";
-import { steadfastProvider } from "@naba/shipping-steadfast";
-import { bulksmsProvider } from "@naba/sms-bulksms";
+import { countryDefinition } from "@nabasolution/country-bd";
+import { bkashProvider } from "@nabasolution/payment-bkash";
+import { nagadProvider } from "@nabasolution/payment-nagad";
+import { sslcommerzProvider } from "@nabasolution/payment-sslcommerz";
+import { pathaoProvider } from "@nabasolution/shipping-pathao";
+import { steadfastProvider } from "@nabasolution/shipping-steadfast";
+import { bulksmsProvider } from "@nabasolution/sms-bulksms";
 
 const config = defineConfig({
   app: {
@@ -31,7 +31,7 @@ const config = defineConfig({
   frontend: { framework: "react" },
   database: { provider: "postgresql" },
   architecture: "modular-monolith",
-  modules: ["@naba/core","@naba/accounting","@naba/auth-oidc","@naba/auth","@naba/inventory","@naba/payment","@naba/tax","@naba/commerce","@naba/country-bd","@naba/persistence","@naba/database-postgres","@naba/payment-bkash","@naba/payment-nagad","@naba/payment-sslcommerz","@naba/runtime","@naba/shipping-pathao","@naba/shipping-steadfast","@naba/sms-bulksms"],
+  modules: ["@nabasolution/core","@nabasolution/accounting","@nabasolution/auth-oidc","@nabasolution/auth","@nabasolution/inventory","@nabasolution/payment","@nabasolution/tax","@nabasolution/commerce","@nabasolution/country-bd","@nabasolution/persistence","@nabasolution/database-postgres","@nabasolution/payment-bkash","@nabasolution/payment-nagad","@nabasolution/payment-sslcommerz","@nabasolution/runtime","@nabasolution/shipping-pathao","@nabasolution/shipping-steadfast","@nabasolution/sms-bulksms"],
   integrations: {
     payments: ["bkash","nagad","sslcommerz"],
     shipping: ["pathao","steadfast"],

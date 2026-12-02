@@ -11,7 +11,7 @@
  */
 
 import { createHmac, createSign, timingSafeEqual } from "node:crypto";
-import { NabaError, type PaymentProvider } from "@naba/core";
+import { NabaError, type PaymentProvider } from "@nabasolution/core";
 
 const PROVIDER = "Nagad";
 const DEFAULT_TIMEOUT_MS = 10_000;

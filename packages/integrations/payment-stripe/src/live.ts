@@ -10,7 +10,7 @@
  */
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { NabaError, type PaymentProvider } from "@naba/core";
+import { NabaError, type PaymentProvider } from "@nabasolution/core";
 
 const PROVIDER = "Stripe";
 const DEFAULT_BASE_URL = "https://api.stripe.com";

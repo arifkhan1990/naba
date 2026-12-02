@@ -8,7 +8,7 @@
  * Optional env: TWILIO_BASE_URL (default https://api.twilio.com).
  */
 
-import { NabaError, type SmsProvider } from "@naba/core";
+import { NabaError, type SmsProvider } from "@nabasolution/core";
 
 const PROVIDER = "Twilio";
 const DEFAULT_BASE_URL = "https://api.twilio.com";

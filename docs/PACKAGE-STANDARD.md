@@ -7,12 +7,12 @@ A package that only exposes CRUD endpoints is not a NABA capability package.
 
 | Level | Example | Meaning |
 | --- | --- | --- |
-| Domain | `@naba/commerce` | Owns a business domain and its public contracts |
-| Capability | `@naba/commerce-orders` (roadmap) | Owns one lifecycle inside a domain |
-| Feature | `@naba/commerce-order-splitting` (roadmap) | One independently useful behavior |
-| Country | `@naba/country-bd` | Regional data, rules and provider defaults |
-| Integration | `@naba/payment-bkash` | One external provider adapter |
-| Preset | `@naba/solution-ecommerce` (roadmap) | Curated bundle, never a monolith |
+| Domain | `@nabasolution/commerce` | Owns a business domain and its public contracts |
+| Capability | `@nabasolution/commerce-orders` (roadmap) | Owns one lifecycle inside a domain |
+| Feature | `@nabasolution/commerce-order-splitting` (roadmap) | One independently useful behavior |
+| Country | `@nabasolution/country-bd` | Regional data, rules and provider defaults |
+| Integration | `@nabasolution/payment-bkash` | One external provider adapter |
+| Preset | `@nabasolution/solution-ecommerce` (roadmap) | Curated bundle, never a monolith |
 
 A package boundary is justified only by independent lifecycle, data ownership,
 public contract or reuse. Do not split for optics.
@@ -21,7 +21,7 @@ public contract or reuse. Do not split for optics.
 
 ```json
 {
-  "name": "@naba/commerce-orders",
+  "name": "@nabasolution/commerce-orders",
   "version": "0.1.0",
   "naba": {
     "apiVersion": "1",
@@ -31,8 +31,8 @@ public contract or reuse. Do not split for optics.
     "countries": ["*"],
     "maturity": "stable",
     "implemented": true,
-    "dependencies": { "@naba/core": "^0.1.0" },
-    "optionalDependencies": { "@naba/payment": "^0.1.0" },
+    "dependencies": { "@nabasolution/core": "^0.1.0" },
+    "optionalDependencies": { "@nabasolution/payment": "^0.1.0" },
     "provides": ["commerce.orders", "commerce.order-lifecycle"],
     "consumes": ["inventory.reservation", "payment.status"],
     "permissions": ["orders.read", "orders.create", "orders.cancel"],

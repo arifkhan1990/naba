@@ -1,15 +1,15 @@
 # Releasing NABA to npm
 
-All `@naba/*` packages ship together with **one version**. The registry scope
-`@naba` is public; the first publish claims it, so it must be run by the npm
-account that owns (or creates) the `naba` organization.
+All `@nabasolution/*` packages ship together with **one version**. The scope is
+owned by the `nabasolution` npm org (`nabatech` is an owner); publishing needs a
+token with package write access to that scope.
 
 ## Prerequisites
 
 - npm account with 2FA, logged in locally (`npm login`) or an `NPM_TOKEN`
   automation token stored as the `npm` environment secret in GitHub.
-- Rights to the `@naba` scope. Check with
-  `npm access list packages @naba` after logging in.
+- Rights to the `@nabasolution` scope. Check with
+  `npm access list packages @nabasolution` after logging in.
 - A clean working tree on `main`.
 
 ## 1. Bump the version
@@ -50,7 +50,7 @@ git push origin main --tags
 
 Preferred path — GitHub Actions trusted publishing:
 
-1. In npm, open **Access → Trusted publishing** for the `@naba` scope and add
+1. In npm, open **Access → Trusted publishing** for the `@nabasolution` scope and add
    the repository `arifkhan1990/naba` with workflow `release.yml` and
    environment `npm`.
 2. In GitHub, create an environment named `npm` (optionally with required
@@ -76,16 +76,16 @@ directly: npm leaves `workspace:*` untouched.
 ## 5. Verify the public install
 
 ```bash
-npx @naba/cli --version
-npx @naba/cli create /tmp/my-store --country BD --preset ecommerce --yes
+npx @nabasolution/cli --version
+npx @nabasolution/cli create /tmp/my-store --country BD --preset ecommerce --yes
 cd /tmp/my-store && npm install && npm run build && npm test && npm start
 ```
 
 ## Notes
 
-- `@naba/cli` ships `templates/` inside the tarball; `pnpm release:check`
+- `@nabasolution/cli` ships `templates/` inside the tarball; `pnpm release:check`
   fails if the copy is missing.
-- Generated projects pin `@naba/*` to the CLI version, so bumping the framework
+- Generated projects pin `@nabasolution/*` to the CLI version, so bumping the framework
   does not silently produce mixed-version projects.
 - Never commit `.env`, `~/.npmrc`, or tokens. Publishing uses 2FA/trusted
   publishing only.

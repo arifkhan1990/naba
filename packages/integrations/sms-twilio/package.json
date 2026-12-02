@@ -1,5 +1,5 @@
 {
-  "name": "@naba/sms-twilio",
+  "name": "@nabasolution/sms-twilio",
   "version": "0.1.0",
   "description": "Twilio sandbox SMS adapter.",
   "keywords": [
@@ -45,7 +45,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

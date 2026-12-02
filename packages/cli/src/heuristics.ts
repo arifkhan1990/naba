@@ -6,7 +6,7 @@
  * domains only produce a warning.
  */
 
-import type { NabaRegistry, ProviderCatalogEntry } from "@naba/core";
+import type { NabaRegistry, ProviderCatalogEntry } from "@nabasolution/core";
 
 export interface ProviderIntent {
   id: string;
@@ -245,7 +245,7 @@ export function planIntent(text: string, registry: NabaRegistry): Intent {
 
   // Direct package mentions.
   for (const token of tokens) {
-    if (!token.startsWith("@naba/")) continue;
+    if (!token.startsWith("@nabasolution/")) continue;
     const manifest = registry.getPackage(token);
     if (!manifest) {
       notes.push(`${token} is not in the registry.`);
@@ -288,7 +288,7 @@ export function planIntent(text: string, registry: NabaRegistry): Intent {
   // domain entry, but the package advertises the capability.
   const PACKAGE_TYPES = new Set(["business-domain", "business-capability", "security", "backend"]);
   for (const token of expanded) {
-    if (token.startsWith("@naba/") || token.length < 3) continue;
+    if (token.startsWith("@nabasolution/") || token.length < 3) continue;
     for (const manifest of registry.searchPackages(token)) {
       if (!manifest.naba.implemented || manifest.naba.maturity === "planned") continue;
       if (!PACKAGE_TYPES.has(manifest.naba.type)) continue;

@@ -1,5 +1,5 @@
 {
-  "name": "@naba/payment-googlepay",
+  "name": "@nabasolution/payment-googlepay",
   "version": "0.1.0",
   "description": "Google Pay sandbox payment adapter.",
   "naba": {
@@ -17,7 +17,7 @@
     "maturity": "beta",
     "implemented": true,
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "payment.googlepay"

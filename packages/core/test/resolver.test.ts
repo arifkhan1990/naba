@@ -30,7 +30,7 @@ function customManifest(name: string, dependencies: string[] = []): PackageManif
       implemented: true,
       countries: ["*"],
       dependencies: Object.fromEntries(dependencies.map((dep) => [dep, "^0.1.0"])),
-      provides: [`test.${name.replace("@naba/", "")}`]
+      provides: [`test.${name.replace("@nabasolution/", "")}`]
     }
   };
 }
@@ -45,35 +45,35 @@ test("BD ecommerce plan selects country pack and local providers", () => {
 
   const required = names(plan);
   for (const expected of [
-    "@naba/core",
-    "@naba/runtime",
-    "@naba/auth",
-    "@naba/commerce",
-    "@naba/inventory",
-    "@naba/payment",
-    "@naba/accounting",
-    "@naba/country-bd",
-    "@naba/payment-bkash",
-    "@naba/payment-nagad",
-    "@naba/payment-sslcommerz",
-    "@naba/shipping-pathao",
-    "@naba/shipping-steadfast",
-    "@naba/sms-bulksms"
+    "@nabasolution/core",
+    "@nabasolution/runtime",
+    "@nabasolution/auth",
+    "@nabasolution/commerce",
+    "@nabasolution/inventory",
+    "@nabasolution/payment",
+    "@nabasolution/accounting",
+    "@nabasolution/country-bd",
+    "@nabasolution/payment-bkash",
+    "@nabasolution/payment-nagad",
+    "@nabasolution/payment-sslcommerz",
+    "@nabasolution/shipping-pathao",
+    "@nabasolution/shipping-steadfast",
+    "@nabasolution/sms-bulksms"
   ]) {
     assert.ok(required.includes(expected), `missing ${expected}`);
   }
   assert.equal(new Set(required).size, required.length, "duplicate required packages");
-  assert.ok(plan.optional.some((entry) => entry.name === "@naba/email-resend"));
+  assert.ok(plan.optional.some((entry) => entry.name === "@nabasolution/email-resend"));
   assert.ok(plan.capabilities.includes("commerce.checkout"));
   assert.ok(plan.capabilities.includes("payment.bkash"));
   assert.ok(plan.capabilities.includes("country.BD"));
 
-  assert.ok(required.indexOf("@naba/core") < required.indexOf("@naba/commerce"));
-  assert.ok(required.indexOf("@naba/inventory") < required.indexOf("@naba/commerce"));
-  assert.ok(required.indexOf("@naba/payment") < required.indexOf("@naba/commerce"));
-  assert.ok(required.includes("@naba/database-postgres"), "postgres database adapter is installed");
+  assert.ok(required.indexOf("@nabasolution/core") < required.indexOf("@nabasolution/commerce"));
+  assert.ok(required.indexOf("@nabasolution/inventory") < required.indexOf("@nabasolution/commerce"));
+  assert.ok(required.indexOf("@nabasolution/payment") < required.indexOf("@nabasolution/commerce"));
+  assert.ok(required.includes("@nabasolution/database-postgres"), "postgres database adapter is installed");
   assert.equal(
-    plan.warnings.some((warning) => warning.includes("@naba/database-")),
+    plan.warnings.some((warning) => warning.includes("@nabasolution/database-")),
     false,
     "no database adapter warning when the adapter exists"
   );
@@ -85,25 +85,25 @@ test("US ecommerce plan selects US providers and no BD providers", () => {
   assert.equal(plan.country.currency, "USD");
   const required = names(plan);
   for (const expected of [
-    "@naba/country-us",
-    "@naba/payment-stripe",
-    "@naba/payment-paypal",
-    "@naba/payment-googlepay",
-    "@naba/shipping-usps",
-    "@naba/shipping-ups",
-    "@naba/shipping-fedex",
-    "@naba/sms-twilio"
+    "@nabasolution/country-us",
+    "@nabasolution/payment-stripe",
+    "@nabasolution/payment-paypal",
+    "@nabasolution/payment-googlepay",
+    "@nabasolution/shipping-usps",
+    "@nabasolution/shipping-ups",
+    "@nabasolution/shipping-fedex",
+    "@nabasolution/sms-twilio"
   ]) {
     assert.ok(required.includes(expected), `missing ${expected}`);
   }
   for (const forbidden of [
-    "@naba/country-bd",
-    "@naba/payment-bkash",
-    "@naba/payment-nagad",
-    "@naba/payment-sslcommerz",
-    "@naba/shipping-pathao",
-    "@naba/shipping-steadfast",
-    "@naba/sms-bulksms"
+    "@nabasolution/country-bd",
+    "@nabasolution/payment-bkash",
+    "@nabasolution/payment-nagad",
+    "@nabasolution/payment-sslcommerz",
+    "@nabasolution/shipping-pathao",
+    "@nabasolution/shipping-steadfast",
+    "@nabasolution/sms-bulksms"
   ]) {
     assert.ok(!required.includes(forbidden), `unexpected ${forbidden}`);
   }
@@ -119,7 +119,7 @@ test("unknown country and preset produce errors but a usable fallback", () => {
   const badCountry = resolveInstallPlan({ country: "ZZ", preset: "ecommerce" });
   assert.equal(badCountry.ok, false);
   assert.ok(badCountry.errors.some((error) => error.includes("Unknown country")));
-  assert.ok(names(badCountry).includes("@naba/core"));
+  assert.ok(names(badCountry).includes("@nabasolution/core"));
 
   const badPreset = resolveInstallPlan({ country: "BD", preset: "does-not-exist" });
   assert.equal(badPreset.ok, false);
@@ -138,20 +138,20 @@ test("explicit provider that does not support the country is rejected", () => {
       (error) => error.includes("bkash") && error.includes("does not support country US")
     )
   );
-  assert.ok(!names(plan).includes("@naba/payment-bkash"));
+  assert.ok(!names(plan).includes("@nabasolution/payment-bkash"));
 });
 
 test("unknown and planned modules are warnings, never required entries", () => {
   const plan = resolveInstallPlan({
     country: "BD",
     preset: "ecommerce",
-    modules: ["@naba/marketplace", "@naba/does-not-exist"]
+    modules: ["@nabasolution/marketplace", "@nabasolution/does-not-exist"]
   });
   assert.equal(plan.ok, true);
-  assert.ok(!names(plan).includes("@naba/marketplace"));
-  assert.ok(!names(plan).includes("@naba/does-not-exist"));
-  assert.ok(plan.warnings.some((warning) => warning.includes("@naba/marketplace")));
-  assert.ok(plan.warnings.some((warning) => warning.includes("@naba/does-not-exist")));
+  assert.ok(!names(plan).includes("@nabasolution/marketplace"));
+  assert.ok(!names(plan).includes("@nabasolution/does-not-exist"));
+  assert.ok(plan.warnings.some((warning) => warning.includes("@nabasolution/marketplace")));
+  assert.ok(plan.warnings.some((warning) => warning.includes("@nabasolution/does-not-exist")));
 });
 
 test("deselected country SMS providers become optional recommendations", () => {
@@ -161,8 +161,8 @@ test("deselected country SMS providers become optional recommendations", () => {
     sms: []
   });
   assert.equal(plan.ok, true);
-  assert.ok(!names(plan).includes("@naba/sms-bulksms"));
-  assert.ok(plan.optional.some((entry) => entry.name === "@naba/sms-bulksms"));
+  assert.ok(!names(plan).includes("@nabasolution/sms-bulksms"));
+  assert.ok(plan.optional.some((entry) => entry.name === "@nabasolution/sms-bulksms"));
 });
 
 test("dependencies are topologically ordered with alphabetical tie-breaks", () => {
@@ -170,9 +170,9 @@ test("dependencies are topologically ordered with alphabetical tie-breaks", () =
     schemaVersion: 1,
     generatedAt: "2026-12-02T00:00:00.000Z",
     packages: [
-      customManifest("@naba/a", ["@naba/b"]),
-      customManifest("@naba/b"),
-      customManifest("@naba/c")
+      customManifest("@nabasolution/a", ["@nabasolution/b"]),
+      customManifest("@nabasolution/b"),
+      customManifest("@nabasolution/c")
     ],
     domains: [],
     presets: [],
@@ -180,18 +180,18 @@ test("dependencies are topologically ordered with alphabetical tie-breaks", () =
     countries: []
   };
   const registry = createRegistry(data);
-  const result = topologicalOrder(["@naba/c", "@naba/a", "@naba/b"], registry);
-  assert.deepEqual(result.order, ["@naba/b", "@naba/a", "@naba/c"]);
+  const result = topologicalOrder(["@nabasolution/c", "@nabasolution/a", "@nabasolution/b"], registry);
+  assert.deepEqual(result.order, ["@nabasolution/b", "@nabasolution/a", "@nabasolution/c"]);
   assert.deepEqual(result.cycles, []);
 
   const cycleData: Registry = {
     ...data,
-    packages: [customManifest("@naba/a", ["@naba/b"]), customManifest("@naba/b", ["@naba/a"])]
+    packages: [customManifest("@nabasolution/a", ["@nabasolution/b"]), customManifest("@nabasolution/b", ["@nabasolution/a"])]
   };
   const cycleRegistry = createRegistry(cycleData);
-  const cycles = topologicalOrder(["@naba/a", "@naba/b"], cycleRegistry);
+  const cycles = topologicalOrder(["@nabasolution/a", "@nabasolution/b"], cycleRegistry);
   assert.equal(cycles.cycles.length, 1);
-  assert.deepEqual(cycles.cycles[0], ["@naba/a", "@naba/b", "@naba/a"]);
+  assert.deepEqual(cycles.cycles[0], ["@nabasolution/a", "@nabasolution/b", "@nabasolution/a"]);
 });
 
 test("dependency cycles fail the plan", () => {
@@ -199,10 +199,10 @@ test("dependency cycles fail the plan", () => {
     schemaVersion: 1,
     generatedAt: "2026-12-02T00:00:00.000Z",
     packages: [
-      customManifest("@naba/core"),
-      customManifest("@naba/runtime"),
-      customManifest("@naba/a", ["@naba/b"]),
-      customManifest("@naba/b", ["@naba/a"])
+      customManifest("@nabasolution/core"),
+      customManifest("@nabasolution/runtime"),
+      customManifest("@nabasolution/a", ["@nabasolution/b"]),
+      customManifest("@nabasolution/b", ["@nabasolution/a"])
     ],
     domains: [],
     presets: [
@@ -210,7 +210,7 @@ test("dependency cycles fail the plan", () => {
         id: "cycle",
         name: "Cycle",
         description: "cycle",
-        modules: ["@naba/a"],
+        modules: ["@nabasolution/a"],
         optional: []
       }
     ],
@@ -221,8 +221,8 @@ test("dependency cycles fail the plan", () => {
   const plan = resolveInstallPlan({ country: "BD", preset: "cycle" }, registry);
   assert.equal(plan.ok, false);
   assert.ok(plan.errors.some((error) => error.includes("Dependency cycle detected")));
-  assert.ok(names(plan).includes("@naba/a"));
-  assert.ok(names(plan).includes("@naba/b"));
+  assert.ok(names(plan).includes("@nabasolution/a"));
+  assert.ok(names(plan).includes("@nabasolution/b"));
 });
 
 test("country presets do not leak planned capabilities into modules", () => {

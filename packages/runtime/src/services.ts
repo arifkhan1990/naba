@@ -1,4 +1,4 @@
-import type { ServiceRegistry } from "@naba/core";
+import type { ServiceRegistry } from "@nabasolution/core";
 
 export class ServiceContainer implements ServiceRegistry {
   private readonly values = new Map<string, unknown>();

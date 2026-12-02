@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NabaError, type PaymentProvider } from "@naba/core";
+import { NabaError, type PaymentProvider } from "@nabasolution/core";
 import provider, {
   createGooglePayLiveProvider,
   googlePayProvider,

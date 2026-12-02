@@ -145,10 +145,10 @@ export function buildOptimizeReport(projectDir: string): OptimizeReport {
     recommendations.push("Database provider is memory; use postgresql when state must survive restart.");
   } else if (
     metadata.database === "postgresql" &&
-    !dependencies.includes("@naba/database-postgres")
+    !dependencies.includes("@nabasolution/database-postgres")
   ) {
     recommendations.push(
-      "PostgreSQL is configured but @naba/database-postgres is not a dependency; regenerate the project or add the package."
+      "PostgreSQL is configured but @nabasolution/database-postgres is not a dependency; regenerate the project or add the package."
     );
   }
   const configPath = join(projectDir, "naba.config.ts");

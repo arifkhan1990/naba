@@ -1,6 +1,6 @@
 /** Shared command context so tests can inject a registry and capture output. */
 
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 import { createOutput, createStyle, type Output, type Style } from "./ui.js";
 import { loadRegistrySafe } from "./plan.js";
 

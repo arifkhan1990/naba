@@ -1,4 +1,4 @@
-import { defineConfig } from "@naba/core";
+import { defineConfig } from "@nabasolution/core";
 
 export const config = defineConfig({
   app: {
@@ -13,7 +13,7 @@ export const config = defineConfig({
   frontend: { framework: "react" },
   database: { provider: "postgresql" },
   architecture: "modular-monolith",
-  modules: ["@naba/core","@naba/accounting","@naba/auth-oidc","@naba/auth","@naba/inventory","@naba/payment","@naba/tax","@naba/commerce","@naba/country-bd","@naba/persistence","@naba/database-postgres","@naba/payment-bkash","@naba/payment-nagad","@naba/payment-sslcommerz","@naba/runtime","@naba/shipping-pathao","@naba/shipping-steadfast","@naba/sms-bulksms"],
+  modules: ["@nabasolution/core","@nabasolution/accounting","@nabasolution/auth-oidc","@nabasolution/auth","@nabasolution/inventory","@nabasolution/payment","@nabasolution/tax","@nabasolution/commerce","@nabasolution/country-bd","@nabasolution/persistence","@nabasolution/database-postgres","@nabasolution/payment-bkash","@nabasolution/payment-nagad","@nabasolution/payment-sslcommerz","@nabasolution/runtime","@nabasolution/shipping-pathao","@nabasolution/shipping-steadfast","@nabasolution/sms-bulksms"],
   integrations: {
     payments: ["bkash","nagad","sslcommerz"],
     shipping: ["pathao","steadfast"],

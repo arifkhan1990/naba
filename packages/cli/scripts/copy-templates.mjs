@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copy the repo-level templates into the CLI package so `npx @naba/cli` and
+ * Copy the repo-level templates into the CLI package so `npx @nabasolution/cli` and
  * tarball installs can generate projects without the monorepo checkout.
  */
 import { cpSync, existsSync, rmSync } from "node:fs";

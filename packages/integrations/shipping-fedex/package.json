@@ -1,5 +1,5 @@
 {
-  "name": "@naba/shipping-fedex",
+  "name": "@nabasolution/shipping-fedex",
   "version": "0.1.0",
   "description": "FedEx sandbox shipping adapter.",
   "keywords": [
@@ -44,7 +44,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

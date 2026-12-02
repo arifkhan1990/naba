@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: Type "publish" to build, verify and publish @naba/* packages
+        description: Type "publish" to build, verify and publish @nabasolution/* packages
         required: true
         type: string
 

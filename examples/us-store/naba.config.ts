@@ -1,4 +1,4 @@
-import { defineConfig } from "@naba/core";
+import { defineConfig } from "@nabasolution/core";
 
 export const config = defineConfig({
   app: {
@@ -13,7 +13,7 @@ export const config = defineConfig({
   frontend: { framework: "react" },
   database: { provider: "postgresql" },
   architecture: "modular-monolith",
-  modules: ["@naba/core","@naba/accounting","@naba/auth-oidc","@naba/auth","@naba/inventory","@naba/payment","@naba/tax","@naba/commerce","@naba/country-us","@naba/persistence","@naba/database-postgres","@naba/payment-googlepay","@naba/payment-paypal","@naba/payment-stripe","@naba/runtime","@naba/shipping-fedex","@naba/shipping-ups","@naba/shipping-usps","@naba/sms-twilio"],
+  modules: ["@nabasolution/core","@nabasolution/accounting","@nabasolution/auth-oidc","@nabasolution/auth","@nabasolution/inventory","@nabasolution/payment","@nabasolution/tax","@nabasolution/commerce","@nabasolution/country-us","@nabasolution/persistence","@nabasolution/database-postgres","@nabasolution/payment-googlepay","@nabasolution/payment-paypal","@nabasolution/payment-stripe","@nabasolution/runtime","@nabasolution/shipping-fedex","@nabasolution/shipping-ups","@nabasolution/shipping-usps","@nabasolution/sms-twilio"],
   integrations: {
     payments: ["stripe","paypal","googlepay"],
     shipping: ["usps","ups","fedex"],

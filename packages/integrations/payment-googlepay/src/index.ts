@@ -1,5 +1,5 @@
 // SANDBOX — deterministic, offline payment adapter. No real network calls.
-import type { PaymentProvider } from "@naba/core";
+import type { PaymentProvider } from "@nabasolution/core";
 
 export const googlePayProvider: PaymentProvider = {
   id: "googlepay",

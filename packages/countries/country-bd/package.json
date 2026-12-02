@@ -1,5 +1,5 @@
 {
-  "name": "@naba/country-bd",
+  "name": "@nabasolution/country-bd",
   "version": "0.1.0",
   "description": "Bangladesh country pack: BDT, bn-BD, VAT 15%, local providers.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

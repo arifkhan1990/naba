@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getRegistry, validatePostalCode } from "@naba/core";
+import { getRegistry, validatePostalCode } from "@nabasolution/core";
 import countryDefinition, { countryDefinition as named } from "../src/index.js";
 
 test("AE country pack exposes AED and is registered", () => {
@@ -13,8 +13,8 @@ test("AE country pack exposes AED and is registered", () => {
 
   const registry = getRegistry();
   assert.deepEqual(registry.getCountry("AE"), countryDefinition);
-  assert.equal(registry.hasPackage("@naba/country-ae"), true);
-  const manifest = registry.getPackage("@naba/country-ae");
+  assert.equal(registry.hasPackage("@nabasolution/country-ae"), true);
+  const manifest = registry.getPackage("@nabasolution/country-ae");
   assert.equal(manifest?.naba.implemented, true);
   assert.deepEqual(manifest?.naba.countries, ["AE"]);
 });

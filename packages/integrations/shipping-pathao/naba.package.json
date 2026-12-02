@@ -1,5 +1,5 @@
 {
-  "name": "@naba/shipping-pathao",
+  "name": "@nabasolution/shipping-pathao",
   "version": "0.1.0",
   "description": "Pathao sandbox shipping adapter for Bangladesh.",
   "naba": {
@@ -13,7 +13,7 @@
     "maturity": "beta",
     "implemented": true,
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "shipping.pathao"

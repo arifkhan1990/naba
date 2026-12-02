@@ -2,17 +2,20 @@
 
 ## Unreleased — NABA rebrand
 
-- Public distribution: `@naba/*` manifests now carry license, repository,
+- Public distribution: all `@nabasolution/*` manifests now carry license, repository,
   homepage, bug tracker, keywords and `publishConfig.access: public`; the CLI
-  ships its `templates/` so `npx @naba/cli` works outside the checkout, and the
+  ships its `templates/` so `npx @nabasolution/cli` works outside the checkout, and the
   npm bin entry now resolves through its symlink (previously `npx naba` exited
   silently). Generated projects pin the CLI version instead of a hardcoded
   range. Added `pnpm release:pack`, `scripts/bump-version.mjs`,
   `docs/RELEASING.md` and a provenance-enabled release workflow.
+- **npm scope is `@nabasolution/*`.** The `naba` org was unavailable on npm, so
+  every package, import, registry entry, template and example moved to the
+  `@nabasolution` scope. The CLI binary is still `naba`.
 - Fresh checkouts work: embedded PGlite now creates a missing nested data
   directory (`.naba/data`) instead of failing with `STORE_UNAVAILABLE`.
 - Renamed the framework from NEXUS to NABA (Naba Solution): all 34 publishable
-  packages are now `@naba/*`, including every import,
+  packages are now `@nabasolution/*`, including every import,
   `packages/core/src/catalog.ts`, `registry/catalog.json`, the
   `naba.package.json` manifests, the lockfile, example projects, CI/release
   workflows and docs. The private root package is `naba-framework`; project

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { defineConfig } from "@naba/core";
-import { createApp } from "@naba/runtime";
+import { defineConfig } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
 import { {{FACTORY}} } from "../src/modules/{{MODULE_NAME}}.js";
 
 function createTestApp() {

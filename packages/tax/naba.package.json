@@ -1,5 +1,5 @@
 {
-  "name": "@naba/tax",
+  "name": "@nabasolution/tax",
   "version": "0.1.0",
   "description": "Country and region tax engine with inclusive/exclusive rates.",
   "naba": {
@@ -12,7 +12,7 @@
       "*"
     ],
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "tax.rates",

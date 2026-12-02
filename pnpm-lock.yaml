@@ -29,58 +29,58 @@ importers:
 
   examples/demo-store:
     dependencies:
-      '@naba/accounting':
+      '@nabasolution/accounting':
         specifier: workspace:*
         version: link:../../packages/accounting
-      '@naba/auth':
+      '@nabasolution/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@naba/auth-oidc':
+      '@nabasolution/auth-oidc':
         specifier: workspace:*
         version: link:../../packages/auth-oidc
-      '@naba/commerce':
+      '@nabasolution/commerce':
         specifier: workspace:*
         version: link:../../packages/commerce
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@naba/country-bd':
+      '@nabasolution/country-bd':
         specifier: workspace:*
         version: link:../../packages/countries/country-bd
-      '@naba/database-postgres':
+      '@nabasolution/database-postgres':
         specifier: workspace:*
         version: link:../../packages/database-postgres
-      '@naba/inventory':
+      '@nabasolution/inventory':
         specifier: workspace:*
         version: link:../../packages/inventory
-      '@naba/payment':
+      '@nabasolution/payment':
         specifier: workspace:*
         version: link:../../packages/payment
-      '@naba/payment-bkash':
+      '@nabasolution/payment-bkash':
         specifier: workspace:*
         version: link:../../packages/integrations/payment-bkash
-      '@naba/payment-nagad':
+      '@nabasolution/payment-nagad':
         specifier: workspace:*
         version: link:../../packages/integrations/payment-nagad
-      '@naba/payment-sslcommerz':
+      '@nabasolution/payment-sslcommerz':
         specifier: workspace:*
         version: link:../../packages/integrations/payment-sslcommerz
-      '@naba/persistence':
+      '@nabasolution/persistence':
         specifier: workspace:*
         version: link:../../packages/persistence
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
-      '@naba/shipping-pathao':
+      '@nabasolution/shipping-pathao':
         specifier: workspace:*
         version: link:../../packages/integrations/shipping-pathao
-      '@naba/shipping-steadfast':
+      '@nabasolution/shipping-steadfast':
         specifier: workspace:*
         version: link:../../packages/integrations/shipping-steadfast
-      '@naba/sms-bulksms':
+      '@nabasolution/sms-bulksms':
         specifier: workspace:*
         version: link:../../packages/integrations/sms-bulksms
-      '@naba/tax':
+      '@nabasolution/tax':
         specifier: workspace:*
         version: link:../../packages/tax
     devDependencies:
@@ -96,61 +96,61 @@ importers:
 
   examples/us-store:
     dependencies:
-      '@naba/accounting':
+      '@nabasolution/accounting':
         specifier: workspace:*
         version: link:../../packages/accounting
-      '@naba/auth':
+      '@nabasolution/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@naba/auth-oidc':
+      '@nabasolution/auth-oidc':
         specifier: workspace:*
         version: link:../../packages/auth-oidc
-      '@naba/commerce':
+      '@nabasolution/commerce':
         specifier: workspace:*
         version: link:../../packages/commerce
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@naba/country-us':
+      '@nabasolution/country-us':
         specifier: workspace:*
         version: link:../../packages/countries/country-us
-      '@naba/database-postgres':
+      '@nabasolution/database-postgres':
         specifier: workspace:*
         version: link:../../packages/database-postgres
-      '@naba/inventory':
+      '@nabasolution/inventory':
         specifier: workspace:*
         version: link:../../packages/inventory
-      '@naba/payment':
+      '@nabasolution/payment':
         specifier: workspace:*
         version: link:../../packages/payment
-      '@naba/payment-googlepay':
+      '@nabasolution/payment-googlepay':
         specifier: workspace:*
         version: link:../../packages/integrations/payment-googlepay
-      '@naba/payment-paypal':
+      '@nabasolution/payment-paypal':
         specifier: workspace:*
         version: link:../../packages/integrations/payment-paypal
-      '@naba/payment-stripe':
+      '@nabasolution/payment-stripe':
         specifier: workspace:*
         version: link:../../packages/integrations/payment-stripe
-      '@naba/persistence':
+      '@nabasolution/persistence':
         specifier: workspace:*
         version: link:../../packages/persistence
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
-      '@naba/shipping-fedex':
+      '@nabasolution/shipping-fedex':
         specifier: workspace:*
         version: link:../../packages/integrations/shipping-fedex
-      '@naba/shipping-ups':
+      '@nabasolution/shipping-ups':
         specifier: workspace:*
         version: link:../../packages/integrations/shipping-ups
-      '@naba/shipping-usps':
+      '@nabasolution/shipping-usps':
         specifier: workspace:*
         version: link:../../packages/integrations/shipping-usps
-      '@naba/sms-twilio':
+      '@nabasolution/sms-twilio':
         specifier: workspace:*
         version: link:../../packages/integrations/sms-twilio
-      '@naba/tax':
+      '@nabasolution/tax':
         specifier: workspace:*
         version: link:../../packages/tax
     devDependencies:
@@ -166,28 +166,28 @@ importers:
 
   packages/accounting:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/auth:
     dependencies:
-      '@naba/auth-oidc':
+      '@nabasolution/auth-oidc':
         specifier: workspace:*
         version: link:../auth-oidc
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/auth-oidc:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
       jose:
@@ -196,26 +196,26 @@ importers:
 
   packages/cli:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
 
   packages/commerce:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../runtime
     devDependencies:
-      '@naba/accounting':
+      '@nabasolution/accounting':
         specifier: workspace:*
         version: link:../accounting
-      '@naba/inventory':
+      '@nabasolution/inventory':
         specifier: workspace:*
         version: link:../inventory
-      '@naba/payment':
+      '@nabasolution/payment':
         specifier: workspace:*
         version: link:../payment
 
@@ -223,49 +223,49 @@ importers:
 
   packages/countries/country-ae:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-bd:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-ca:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-gb:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-in:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-sa:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-sg:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/countries/country-us:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
@@ -274,10 +274,10 @@ importers:
       '@electric-sql/pglite':
         specifier: ^0.6.1
         version: 0.6.1
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
-      '@naba/persistence':
+      '@nabasolution/persistence':
         specifier: workspace:*
         version: link:../persistence
       pg:
@@ -290,121 +290,121 @@ importers:
 
   packages/integrations/email-resend:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/payment-bkash:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/payment-googlepay:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/payment-nagad:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/payment-paypal:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/payment-sslcommerz:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/payment-stripe:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/shipping-fedex:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/shipping-pathao:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/shipping-steadfast:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/shipping-ups:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/shipping-usps:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/sms-bulksms:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/integrations/sms-twilio:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../../core
 
   packages/inventory:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/payment:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
-      '@naba/runtime':
+      '@nabasolution/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/persistence:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
 
   packages/runtime:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
 
   packages/tax:
     dependencies:
-      '@naba/core':
+      '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
 

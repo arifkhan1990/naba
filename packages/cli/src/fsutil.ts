@@ -97,7 +97,7 @@ export function findRepoRoot(start: string = CLI_ROOT): string | undefined {
 
 let cachedVersion: string | undefined;
 
-/** Version of the installed `@naba/cli` package (also the framework version). */
+/** Version of the installed `@nabasolution/cli` package (also the framework version). */
 export function frameworkVersion(): string {
   if (cachedVersion) return cachedVersion;
   const pkg = readJsonFile<{ version?: string }>(join(CLI_ROOT, "package.json"));

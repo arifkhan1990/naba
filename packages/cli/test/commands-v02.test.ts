@@ -11,7 +11,7 @@ import { buildAuditReport } from "../src/commands/audit.js";
 import { buildIntegrationsReport } from "../src/commands/integrations.js";
 import { bdPlan, fixtureRegistry, withPersistence } from "./fixtures.js";
 import { createContext } from "../src/context.js";
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 
 const templatesRoot = findTemplatesRoot(process.cwd());
 const tempRoot = "/tmp/opencode";

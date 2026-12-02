@@ -10,25 +10,25 @@ test("provider keywords map to provider ids and their packages", () => {
   const providers = intent.addProviders.map((provider) => provider.id);
   assert.ok(providers.includes("bkash"));
   assert.ok(providers.includes("pathao"));
-  assert.ok(intent.addPackages.includes("@naba/payment"));
-  assert.ok(intent.addPackages.includes("@naba/commerce"));
+  assert.ok(intent.addPackages.includes("@nabasolution/payment"));
+  assert.ok(intent.addPackages.includes("@nabasolution/commerce"));
 });
 
 test("planned capabilities warn instead of inventing packages", () => {
   const intent = planIntent("we need payroll and salary runs", registry);
   assert.ok(intent.notes.some((note) => /Payroll is on the roadmap/.test(note)));
-  assert.ok(!intent.addPackages.includes("@naba/payroll"));
+  assert.ok(!intent.addPackages.includes("@nabasolution/payroll"));
 });
 
 test("subscription billing reports the planned domain", () => {
   const intent = planIntent("add subscription billing with recurring invoices", registry);
   assert.ok(intent.notes.some((note) => /Subscriptions is on the roadmap/.test(note)));
-  assert.ok(!intent.addPackages.includes("@naba/subscriptions"));
+  assert.ok(!intent.addPackages.includes("@nabasolution/subscriptions"));
 });
 
 test("implemented capability adds its package", () => {
   const intent = planIntent("we need login tokens and authentication", registry);
-  assert.ok(intent.addPackages.includes("@naba/auth"));
+  assert.ok(intent.addPackages.includes("@nabasolution/auth"));
 });
 
 test("country and multi-country intent", () => {
@@ -38,9 +38,9 @@ test("country and multi-country intent", () => {
 });
 
 test("explicit package names are validated against the registry", () => {
-  const intent = planIntent("install @naba/inventory and @naba/payroll", registry);
-  assert.ok(intent.addPackages.includes("@naba/inventory"));
-  assert.ok(intent.notes.some((note) => /@naba\/payroll is planned/.test(note)));
+  const intent = planIntent("install @nabasolution/inventory and @nabasolution/payroll", registry);
+  assert.ok(intent.addPackages.includes("@nabasolution/inventory"));
+  assert.ok(intent.notes.some((note) => /@nabasolution\/payroll is planned/.test(note)));
 });
 
 test("intent is deterministic", () => {

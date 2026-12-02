@@ -4,9 +4,9 @@ import {
   isValidTenantId,
   NabaError,
   normalizeTenantId
-} from "@naba/core";
-import type { Money, NabaModule, PaymentProvider, StateStore } from "@naba/core";
-import { json } from "@naba/runtime";
+} from "@nabasolution/core";
+import type { Money, NabaModule, PaymentProvider, StateStore } from "@nabasolution/core";
+import { json } from "@nabasolution/runtime";
 
 export interface PaymentRecord {
   id: string;

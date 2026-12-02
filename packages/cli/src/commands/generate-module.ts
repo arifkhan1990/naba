@@ -7,7 +7,7 @@
  */
 
 import { join } from "node:path";
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 import { type ParsedArgs, flagBool, flagString, splitList } from "../args.js";
 import { CliError } from "../errors.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";
@@ -117,9 +117,9 @@ function fallbackModuleSource(values: Record<string, string>): string {
  * Deterministic in-memory scaffold. Replace the Map with a persistent service
  * when the domain is ready; keep the routes and service shape.
  */
-import { createId, NabaError } from "@naba/core";
-import type { ModuleContext, NabaModule, NabaRequest } from "@naba/core";
-import { json, problem } from "@naba/runtime";
+import { createId, NabaError } from "@nabasolution/core";
+import type { ModuleContext, NabaModule, NabaRequest } from "@nabasolution/core";
+import { json, problem } from "@nabasolution/runtime";
 
 export interface ${values.ENTITY}Record {
   id: string;
@@ -223,8 +223,8 @@ export default ${values.FACTORY};
 function fallbackModuleTest(values: Record<string, string>): string {
   return `import test from "node:test";
 import assert from "node:assert/strict";
-import { defineConfig } from "@naba/core";
-import { createApp } from "@naba/runtime";
+import { defineConfig } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
 import { ${values.FACTORY} } from "../src/modules/${values.MODULE_NAME}.js";
 
 function createTestApp() {

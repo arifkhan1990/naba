@@ -1,5 +1,5 @@
 {
-  "name": "@naba/sms-twilio",
+  "name": "@nabasolution/sms-twilio",
   "version": "0.1.0",
   "description": "Twilio sandbox SMS adapter.",
   "naba": {
@@ -20,7 +20,7 @@
     "maturity": "beta",
     "implemented": true,
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "sms.twilio"

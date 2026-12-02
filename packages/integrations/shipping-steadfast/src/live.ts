@@ -8,7 +8,7 @@
  * Required env: STEADFAST_API_KEY, STEADFAST_SECRET_KEY, STEADFAST_BASE_URL.
  */
 
-import { NabaError, money, type ShippingProvider } from "@naba/core";
+import { NabaError, money, type ShippingProvider } from "@nabasolution/core";
 
 const PROVIDER = "Steadfast";
 const DEFAULT_BASE_URL = "https://portal.packzy.com/api/v1";

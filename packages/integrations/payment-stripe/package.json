@@ -1,5 +1,5 @@
 {
-  "name": "@naba/payment-stripe",
+  "name": "@nabasolution/payment-stripe",
   "version": "0.1.0",
   "description": "Stripe sandbox payment adapter.",
   "keywords": [
@@ -44,7 +44,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

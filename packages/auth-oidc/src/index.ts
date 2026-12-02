@@ -5,7 +5,7 @@ import {
   jwtVerify
 } from "jose";
 import type { JWTPayload } from "jose";
-import { isValidTenantId, NabaError } from "@naba/core";
+import { isValidTenantId, NabaError } from "@nabasolution/core";
 
 /**
  * OIDC / JWKS SSO for NABA.

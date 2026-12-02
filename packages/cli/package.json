@@ -1,5 +1,5 @@
 {
-  "name": "@naba/cli",
+  "name": "@nabasolution/cli",
   "version": "0.1.0",
   "description": "NABA command-line interface: create, add, ask, generate and inspect projects.",
   "keywords": [
@@ -45,7 +45,7 @@
     "clean": "rm -rf dist templates"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

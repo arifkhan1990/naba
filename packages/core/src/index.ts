@@ -1,5 +1,5 @@
 /**
- * @naba/core public API.
+ * @nabasolution/core public API.
  *
  * Implementations are split by concern (money, events, registry, resolver, ...)
  * and re-exported here so every consumer keeps a single stable import path.

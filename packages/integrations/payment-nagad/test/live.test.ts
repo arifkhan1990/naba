@@ -2,7 +2,7 @@ import test from "node:test";
 import { createHmac } from "node:crypto";
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
-import { NabaError } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
 import provider, {
   createNagadLiveProvider,
   nagadProvider,

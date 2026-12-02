@@ -10,7 +10,7 @@ import type {
   ProjectRequest,
   ProviderCatalogEntry,
   ResolvedPackage,
-} from "@naba/core";
+} from "@nabasolution/core";
 import { existsSync } from "node:fs";
 import { findUp, frameworkVersion, readJsonFile, writeJsonFile } from "./fsutil.js";
 import { CliError } from "./errors.js";

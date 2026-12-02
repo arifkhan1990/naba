@@ -51,7 +51,7 @@ pnpm --filter demo-store deploy --prod --legacy /opt/naba
 
 `--legacy` is required because this workspace does not set
 `inject-workspace-packages=true`. The deploy directory contains real copies of
-the `@naba/*` workspace packages and production-only dependencies. `dist` is
+the `@nabasolution/*` workspace packages and production-only dependencies. `dist` is
 gitignored, so the compiled demo server is copied in explicitly and the
 remaining `src/`, tests, web app and README are removed.
 
@@ -190,16 +190,16 @@ Leave it empty to deploy by tag.
 
 ## Browser E2E (Playwright)
 
-`e2e/` is a separate `@naba/e2e` package using Playwright with Chromium,
+`e2e/` is a separate `@nabasolution/e2e` package using Playwright with Chromium,
 Firefox and WebKit. CI installs all three engines and runs each project
 separately so one engine failure does not hide the others:
 
 ```bash
 pnpm build
-pnpm --filter @naba/e2e exec playwright install --with-deps chromium firefox webkit
-pnpm --filter @naba/e2e exec playwright test --project=chromium --output=test-results/chromium
-pnpm --filter @naba/e2e exec playwright test --project=firefox --output=test-results/firefox
-pnpm --filter @naba/e2e exec playwright test --project=webkit --output=test-results/webkit
+pnpm --filter @nabasolution/e2e exec playwright install --with-deps chromium firefox webkit
+pnpm --filter @nabasolution/e2e exec playwright test --project=chromium --output=test-results/chromium
+pnpm --filter @nabasolution/e2e exec playwright test --project=firefox --output=test-results/firefox
+pnpm --filter @nabasolution/e2e exec playwright test --project=webkit --output=test-results/webkit
 ```
 
 On failure, CI uploads `e2e/playwright-report` and `e2e/test-results` (per-engine

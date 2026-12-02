@@ -13,7 +13,7 @@ export function mergePackageJson(
   const generatedDeps = (generated.dependencies as Record<string, string> | undefined) ?? {};
   const deps: Record<string, string> = {};
   for (const [key, value] of Object.entries(existingDeps)) {
-    if (!key.startsWith("@naba/")) deps[key] = value;
+    if (!key.startsWith("@nabasolution/")) deps[key] = value;
   }
   Object.assign(deps, generatedDeps);
   merged.dependencies = deps;

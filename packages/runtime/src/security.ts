@@ -1,4 +1,4 @@
-import { createId } from "@naba/core";
+import { createId } from "@nabasolution/core";
 
 export const REQUEST_ID_HEADER = "x-request-id";
 export const REQUEST_ID_MIN_LENGTH = 8;

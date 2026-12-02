@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-02T00:00:00.000Z",
   "packages": [
     {
-      "name": "@naba/core",
+      "name": "@nabasolution/core",
       "version": "0.1.0",
       "description": "Registry, configuration, money, events, logging and country primitives.",
       "naba": {
@@ -24,7 +24,7 @@
       }
     },
     {
-      "name": "@naba/runtime",
+      "name": "@nabasolution/runtime",
       "version": "0.1.0",
       "description": "HTTP router, service container, module lifecycle and app host.",
       "naba": {
@@ -36,7 +36,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "runtime.http",
@@ -46,7 +46,7 @@
       }
     },
     {
-      "name": "@naba/cli",
+      "name": "@nabasolution/cli",
       "version": "0.1.0",
       "description": "Conversational scaffold CLI: create, add, remove, inspect, doctor.",
       "naba": {
@@ -58,7 +58,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "cli.create",
@@ -71,7 +71,7 @@
       }
     },
     {
-      "name": "@naba/auth",
+      "name": "@nabasolution/auth",
       "version": "0.1.0",
       "description": "HMAC token authentication module for generated applications.",
       "naba": {
@@ -84,8 +84,8 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0",
-          "@naba/auth-oidc": "^0.1.0"
+          "@nabasolution/core": "^0.1.0",
+          "@nabasolution/auth-oidc": "^0.1.0"
         },
         "provides": [
           "auth.token",
@@ -104,7 +104,7 @@
       }
     },
     {
-      "name": "@naba/auth-oidc",
+      "name": "@nabasolution/auth-oidc",
       "version": "0.1.0",
       "description": "OIDC/JWKS SSO verifier and runtime authorizer for NABA.",
       "naba": {
@@ -117,7 +117,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "auth.oidc",
@@ -130,7 +130,7 @@
       }
     },
     {
-      "name": "@naba/commerce",
+      "name": "@nabasolution/commerce",
       "version": "0.1.0",
       "description": "Catalog, cart, checkout, orders and storefront API routes.",
       "naba": {
@@ -143,10 +143,10 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0",
-          "@naba/inventory": "^0.1.0",
-          "@naba/payment": "^0.1.0",
-          "@naba/tax": "^0.1.0"
+          "@nabasolution/core": "^0.1.0",
+          "@nabasolution/inventory": "^0.1.0",
+          "@nabasolution/payment": "^0.1.0",
+          "@nabasolution/tax": "^0.1.0"
         },
         "provides": [
           "commerce.catalog",
@@ -177,7 +177,7 @@
       }
     },
     {
-      "name": "@naba/inventory",
+      "name": "@nabasolution/inventory",
       "version": "0.1.0",
       "description": "Atomic in-process stock, reservations and release/commit lifecycle.",
       "naba": {
@@ -190,7 +190,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "inventory.stock",
@@ -215,7 +215,7 @@
       }
     },
     {
-      "name": "@naba/payment",
+      "name": "@nabasolution/payment",
       "version": "0.1.0",
       "description": "Payment intents, verification and refunds over provider adapters.",
       "naba": {
@@ -228,7 +228,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.intents",
@@ -253,7 +253,7 @@
       }
     },
     {
-      "name": "@naba/accounting",
+      "name": "@nabasolution/accounting",
       "version": "0.1.0",
       "description": "Immutable journals, double-entry posting and trial balance.",
       "naba": {
@@ -266,7 +266,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "accounting.journals",
@@ -287,7 +287,7 @@
       }
     },
     {
-      "name": "@naba/tax",
+      "name": "@nabasolution/tax",
       "version": "0.1.0",
       "description": "Country and region tax engine with inclusive/exclusive rates.",
       "naba": {
@@ -300,7 +300,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "tax.rates",
@@ -310,7 +310,7 @@
       }
     },
     {
-      "name": "@naba/persistence",
+      "name": "@nabasolution/persistence",
       "version": "0.1.0",
       "description": "StateStore implementations: in-memory and atomic JSON files.",
       "naba": {
@@ -322,7 +322,7 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "persistence.state-store",
@@ -332,7 +332,7 @@
       }
     },
     {
-      "name": "@naba/database-postgres",
+      "name": "@nabasolution/database-postgres",
       "version": "0.1.0",
       "description": "Embedded PGlite and server PostgreSQL StateStore with migrations.",
       "naba": {
@@ -344,8 +344,8 @@
           "*"
         ],
         "dependencies": {
-          "@naba/core": "^0.1.0",
-          "@naba/persistence": "^0.1.0"
+          "@nabasolution/core": "^0.1.0",
+          "@nabasolution/persistence": "^0.1.0"
         },
         "provides": [
           "database.postgres",
@@ -355,7 +355,7 @@
       }
     },
     {
-      "name": "@naba/country-bd",
+      "name": "@nabasolution/country-bd",
       "version": "0.1.0",
       "description": "Bangladesh country pack: BDT, bn-BD, VAT 15%, local providers.",
       "naba": {
@@ -368,7 +368,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.BD",
@@ -378,7 +378,7 @@
       }
     },
     {
-      "name": "@naba/country-us",
+      "name": "@nabasolution/country-us",
       "version": "0.1.0",
       "description": "United States country pack: USD, en-US, state sales tax, US carriers.",
       "naba": {
@@ -391,7 +391,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.US",
@@ -401,7 +401,7 @@
       }
     },
     {
-      "name": "@naba/country-gb",
+      "name": "@nabasolution/country-gb",
       "version": "0.1.0",
       "description": "United Kingdom country pack: GBP, en-GB, VAT 20%.",
       "naba": {
@@ -414,7 +414,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.GB",
@@ -424,7 +424,7 @@
       }
     },
     {
-      "name": "@naba/country-ae",
+      "name": "@nabasolution/country-ae",
       "version": "0.1.0",
       "description": "United Arab Emirates country pack: AED, ar-AE, VAT 5%.",
       "naba": {
@@ -437,7 +437,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.AE",
@@ -447,7 +447,7 @@
       }
     },
     {
-      "name": "@naba/country-in",
+      "name": "@nabasolution/country-in",
       "version": "0.1.0",
       "description": "India country pack: INR, en-IN, GST 18%.",
       "naba": {
@@ -460,7 +460,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.IN",
@@ -470,7 +470,7 @@
       }
     },
     {
-      "name": "@naba/country-sg",
+      "name": "@nabasolution/country-sg",
       "version": "0.1.0",
       "description": "Singapore country pack: SGD, en-SG, GST 9%.",
       "naba": {
@@ -483,7 +483,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.SG",
@@ -493,7 +493,7 @@
       }
     },
     {
-      "name": "@naba/country-ca",
+      "name": "@nabasolution/country-ca",
       "version": "0.1.0",
       "description": "Canada country pack: CAD, en-CA, GST 5%.",
       "naba": {
@@ -506,7 +506,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.CA",
@@ -516,7 +516,7 @@
       }
     },
     {
-      "name": "@naba/country-sa",
+      "name": "@nabasolution/country-sa",
       "version": "0.1.0",
       "description": "Saudi Arabia country pack: SAR, ar-SA, VAT 15%.",
       "naba": {
@@ -529,7 +529,7 @@
         "maturity": "stable",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "country.SA",
@@ -539,7 +539,7 @@
       }
     },
     {
-      "name": "@naba/payment-bkash",
+      "name": "@nabasolution/payment-bkash",
       "version": "0.1.0",
       "description": "bKash sandbox payment adapter for Bangladesh.",
       "naba": {
@@ -553,7 +553,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.bkash"
@@ -561,7 +561,7 @@
       }
     },
     {
-      "name": "@naba/payment-nagad",
+      "name": "@nabasolution/payment-nagad",
       "version": "0.1.0",
       "description": "Nagad sandbox payment adapter for Bangladesh.",
       "naba": {
@@ -575,7 +575,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.nagad"
@@ -583,7 +583,7 @@
       }
     },
     {
-      "name": "@naba/payment-sslcommerz",
+      "name": "@nabasolution/payment-sslcommerz",
       "version": "0.1.0",
       "description": "SSLCommerz sandbox payment adapter for Bangladesh.",
       "naba": {
@@ -597,7 +597,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.sslcommerz"
@@ -605,7 +605,7 @@
       }
     },
     {
-      "name": "@naba/payment-stripe",
+      "name": "@nabasolution/payment-stripe",
       "version": "0.1.0",
       "description": "Stripe sandbox payment adapter.",
       "naba": {
@@ -624,7 +624,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.stripe"
@@ -632,7 +632,7 @@
       }
     },
     {
-      "name": "@naba/payment-paypal",
+      "name": "@nabasolution/payment-paypal",
       "version": "0.1.0",
       "description": "PayPal sandbox payment adapter.",
       "naba": {
@@ -650,7 +650,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.paypal"
@@ -658,7 +658,7 @@
       }
     },
     {
-      "name": "@naba/payment-googlepay",
+      "name": "@nabasolution/payment-googlepay",
       "version": "0.1.0",
       "description": "Google Pay sandbox payment adapter.",
       "naba": {
@@ -676,7 +676,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "payment.googlepay"
@@ -684,7 +684,7 @@
       }
     },
     {
-      "name": "@naba/shipping-pathao",
+      "name": "@nabasolution/shipping-pathao",
       "version": "0.1.0",
       "description": "Pathao sandbox shipping adapter for Bangladesh.",
       "naba": {
@@ -698,7 +698,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "shipping.pathao"
@@ -706,7 +706,7 @@
       }
     },
     {
-      "name": "@naba/shipping-steadfast",
+      "name": "@nabasolution/shipping-steadfast",
       "version": "0.1.0",
       "description": "Steadfast sandbox shipping adapter for Bangladesh.",
       "naba": {
@@ -720,7 +720,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "shipping.steadfast"
@@ -728,7 +728,7 @@
       }
     },
     {
-      "name": "@naba/shipping-usps",
+      "name": "@nabasolution/shipping-usps",
       "version": "0.1.0",
       "description": "USPS sandbox shipping adapter.",
       "naba": {
@@ -742,7 +742,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "shipping.usps"
@@ -750,7 +750,7 @@
       }
     },
     {
-      "name": "@naba/shipping-ups",
+      "name": "@nabasolution/shipping-ups",
       "version": "0.1.0",
       "description": "UPS sandbox shipping adapter.",
       "naba": {
@@ -767,7 +767,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "shipping.ups"
@@ -775,7 +775,7 @@
       }
     },
     {
-      "name": "@naba/shipping-fedex",
+      "name": "@nabasolution/shipping-fedex",
       "version": "0.1.0",
       "description": "FedEx sandbox shipping adapter.",
       "naba": {
@@ -792,7 +792,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "shipping.fedex"
@@ -800,7 +800,7 @@
       }
     },
     {
-      "name": "@naba/sms-bulksms",
+      "name": "@nabasolution/sms-bulksms",
       "version": "0.1.0",
       "description": "BulkSMS sandbox adapter for Bangladesh.",
       "naba": {
@@ -814,7 +814,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "sms.bulksms"
@@ -822,7 +822,7 @@
       }
     },
     {
-      "name": "@naba/sms-twilio",
+      "name": "@nabasolution/sms-twilio",
       "version": "0.1.0",
       "description": "Twilio sandbox SMS adapter.",
       "naba": {
@@ -840,7 +840,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "sms.twilio"
@@ -848,7 +848,7 @@
       }
     },
     {
-      "name": "@naba/email-resend",
+      "name": "@nabasolution/email-resend",
       "version": "0.1.0",
       "description": "Resend sandbox transactional email adapter.",
       "naba": {
@@ -862,7 +862,7 @@
         "maturity": "beta",
         "implemented": true,
         "dependencies": {
-          "@naba/core": "^0.1.0"
+          "@nabasolution/core": "^0.1.0"
         },
         "provides": [
           "email.resend"
@@ -878,7 +878,7 @@
       "description": "Product catalog, cart, checkout and order lifecycle APIs.",
       "status": "implemented",
       "packages": [
-        "@naba/commerce"
+        "@nabasolution/commerce"
       ],
       "capabilities": [
         "catalog",
@@ -901,8 +901,8 @@
       "description": "In-store point of sale, barcode scanning, returns and offline sales.",
       "status": "planned",
       "packages": [
-        "@naba/retail-pos",
-        "@naba/retail-pos-offline"
+        "@nabasolution/retail-pos",
+        "@nabasolution/retail-pos-offline"
       ],
       "capabilities": [
         "pos",
@@ -927,8 +927,8 @@
       "description": "Multi-vendor listings, commissions, seller payouts and settlements.",
       "status": "planned",
       "packages": [
-        "@naba/marketplace",
-        "@naba/marketplace-payouts"
+        "@nabasolution/marketplace",
+        "@nabasolution/marketplace-payouts"
       ],
       "capabilities": [
         "vendors",
@@ -952,7 +952,7 @@
       "description": "B2B price tiers, quotes, minimum order quantities and account pricing.",
       "status": "planned",
       "packages": [
-        "@naba/wholesale"
+        "@nabasolution/wholesale"
       ],
       "capabilities": [
         "b2b-pricing",
@@ -975,7 +975,7 @@
       "description": "Franchisee onboarding, territories, royalties and store-level reporting.",
       "status": "planned",
       "packages": [
-        "@naba/franchise"
+        "@nabasolution/franchise"
       ],
       "capabilities": [
         "franchisees",
@@ -998,7 +998,7 @@
       "description": "Contacts, accounts, deal pipelines and activity tracking.",
       "status": "planned",
       "packages": [
-        "@naba/crm"
+        "@nabasolution/crm"
       ],
       "capabilities": [
         "contacts",
@@ -1021,7 +1021,7 @@
       "description": "Lead scoring, outreach sequences, forecasting and territory rules.",
       "status": "planned",
       "packages": [
-        "@naba/sales-automation"
+        "@nabasolution/sales-automation"
       ],
       "capabilities": [
         "lead-scoring",
@@ -1043,7 +1043,7 @@
       "description": "Campaigns, audience segments and multi-step customer journeys.",
       "status": "planned",
       "packages": [
-        "@naba/marketing-automation"
+        "@nabasolution/marketing-automation"
       ],
       "capabilities": [
         "campaigns",
@@ -1065,7 +1065,7 @@
       "description": "Paid campaigns, affiliate programs, attribution and conversion tracking.",
       "status": "planned",
       "packages": [
-        "@naba/advertising-affiliate"
+        "@nabasolution/advertising-affiliate"
       ],
       "capabilities": [
         "ad-campaigns",
@@ -1087,7 +1087,7 @@
       "description": "Feedback, NPS, customer journeys and account health scoring.",
       "status": "planned",
       "packages": [
-        "@naba/customer-experience"
+        "@nabasolution/customer-experience"
       ],
       "capabilities": [
         "feedback",
@@ -1110,7 +1110,7 @@
       "description": "General ledger planning, budgets, financial reports and period close.",
       "status": "planned",
       "packages": [
-        "@naba/financial-management"
+        "@nabasolution/financial-management"
       ],
       "capabilities": [
         "gl",
@@ -1132,7 +1132,7 @@
       "description": "Immutable double-entry journals, trial balance and revenue posting.",
       "status": "implemented",
       "packages": [
-        "@naba/accounting"
+        "@nabasolution/accounting"
       ],
       "capabilities": [
         "journals",
@@ -1152,7 +1152,7 @@
       "description": "Payment intents, provider verification and refunds. Reconciliation is roadmap.",
       "status": "implemented",
       "packages": [
-        "@naba/payment"
+        "@nabasolution/payment"
       ],
       "capabilities": [
         "intents",
@@ -1174,7 +1174,7 @@
       "description": "Plans, recurring subscriptions, invoicing and dunning workflows.",
       "status": "planned",
       "packages": [
-        "@naba/billing-subscription"
+        "@nabasolution/billing-subscription"
       ],
       "capabilities": [
         "plans",
@@ -1197,7 +1197,7 @@
       "description": "Cash positions, bank accounts, liquidity forecasts and reconciliation.",
       "status": "planned",
       "packages": [
-        "@naba/treasury"
+        "@nabasolution/treasury"
       ],
       "capabilities": [
         "cash-position",
@@ -1219,7 +1219,7 @@
       "description": "Country tax rates, returns, withholding and exemption handling.",
       "status": "planned",
       "packages": [
-        "@naba/tax"
+        "@nabasolution/tax"
       ],
       "capabilities": [
         "tax-rates",
@@ -1241,7 +1241,7 @@
       "description": "Purchase orders, RFQs, approval chains and goods receiving.",
       "status": "planned",
       "packages": [
-        "@naba/procurement"
+        "@nabasolution/procurement"
       ],
       "capabilities": [
         "purchase-orders",
@@ -1264,7 +1264,7 @@
       "description": "Supplier records, onboarding, scorecards and commercial contracts.",
       "status": "planned",
       "packages": [
-        "@naba/supplier-management"
+        "@nabasolution/supplier-management"
       ],
       "capabilities": [
         "suppliers",
@@ -1284,7 +1284,7 @@
       "description": "In-process stock levels with atomic reservations, commits and releases. Warehouse transfers are roadmap.",
       "status": "implemented",
       "packages": [
-        "@naba/inventory"
+        "@nabasolution/inventory"
       ],
       "capabilities": [
         "stock",
@@ -1305,7 +1305,7 @@
       "description": "Demand planning, replenishment, allocation and chain visibility.",
       "status": "planned",
       "packages": [
-        "@naba/supply-chain"
+        "@nabasolution/supply-chain"
       ],
       "capabilities": [
         "demand-planning",
@@ -1329,7 +1329,7 @@
       "description": "Shipments, carrier selection, route planning and tracking.",
       "status": "planned",
       "packages": [
-        "@naba/logistics"
+        "@nabasolution/logistics"
       ],
       "capabilities": [
         "shipments",
@@ -1351,7 +1351,7 @@
       "description": "Bills of material, work orders, routings and shop-floor execution.",
       "status": "planned",
       "packages": [
-        "@naba/manufacturing"
+        "@nabasolution/manufacturing"
       ],
       "capabilities": [
         "bom",
@@ -1375,7 +1375,7 @@
       "description": "Item masters, revisions, BOM lifecycle and engineering change control.",
       "status": "planned",
       "packages": [
-        "@naba/plm"
+        "@nabasolution/plm"
       ],
       "capabilities": [
         "items",
@@ -1397,7 +1397,7 @@
       "description": "Inspections, non-conformance, CAPA and quality audits.",
       "status": "planned",
       "packages": [
-        "@naba/qms"
+        "@nabasolution/qms"
       ],
       "capabilities": [
         "inspections",
@@ -1419,7 +1419,7 @@
       "description": "Asset registers, maintenance work orders, schedules and downtime.",
       "status": "planned",
       "packages": [
-        "@naba/asset-maintenance"
+        "@nabasolution/asset-maintenance"
       ],
       "capabilities": [
         "assets",
@@ -1441,7 +1441,7 @@
       "description": "Engineering documents, CAD links, requirements and release records.",
       "status": "planned",
       "packages": [
-        "@naba/engineering-operations"
+        "@nabasolution/engineering-operations"
       ],
       "capabilities": [
         "documents",
@@ -1461,7 +1461,7 @@
       "description": "Employee records, org structure, leave and HR documents.",
       "status": "planned",
       "packages": [
-        "@naba/hrm"
+        "@nabasolution/hrm"
       ],
       "capabilities": [
         "employees",
@@ -1483,7 +1483,7 @@
       "description": "Shift planning, attendance, timesheets and workforce scheduling.",
       "status": "planned",
       "packages": [
-        "@naba/workforce"
+        "@nabasolution/workforce"
       ],
       "capabilities": [
         "shifts",
@@ -1505,7 +1505,7 @@
       "description": "Pay runs, deductions, benefits and payslip generation.",
       "status": "planned",
       "packages": [
-        "@naba/payroll"
+        "@nabasolution/payroll"
       ],
       "capabilities": [
         "pay-runs",
@@ -1528,7 +1528,7 @@
       "description": "Goals, performance reviews, succession planning and competencies.",
       "status": "planned",
       "packages": [
-        "@naba/talent-performance"
+        "@nabasolution/talent-performance"
       ],
       "capabilities": [
         "goals",
@@ -1550,7 +1550,7 @@
       "description": "Courses, enrollments, certifications and learning paths.",
       "status": "planned",
       "packages": [
-        "@naba/learning-development"
+        "@nabasolution/learning-development"
       ],
       "capabilities": [
         "courses",
@@ -1572,7 +1572,7 @@
       "description": "Tickets, SLAs, queues and a customer knowledge base.",
       "status": "planned",
       "packages": [
-        "@naba/support"
+        "@nabasolution/support"
       ],
       "capabilities": [
         "tickets",
@@ -1594,7 +1594,7 @@
       "description": "Job dispatch, technician scheduling and field service routing.",
       "status": "planned",
       "packages": [
-        "@naba/field-service"
+        "@nabasolution/field-service"
       ],
       "capabilities": [
         "dispatch",
@@ -1617,7 +1617,7 @@
       "description": "Incidents, changes, problems and an internal service catalog.",
       "status": "planned",
       "packages": [
-        "@naba/itsm"
+        "@nabasolution/itsm"
       ],
       "capabilities": [
         "incidents",
@@ -1640,7 +1640,7 @@
       "description": "Configurable workflows, approvals, human tasks and business rules.",
       "status": "planned",
       "packages": [
-        "@naba/workflow-bpm"
+        "@nabasolution/workflow-bpm"
       ],
       "capabilities": [
         "workflows",
@@ -1660,7 +1660,7 @@
       "description": "Retention schedules, archives, classifications and disposition.",
       "status": "planned",
       "packages": [
-        "@naba/records-management"
+        "@nabasolution/records-management"
       ],
       "capabilities": [
         "retention",
@@ -1682,7 +1682,7 @@
       "description": "Contract lifecycle, clause libraries, renewals and obligations.",
       "status": "planned",
       "packages": [
-        "@naba/legal-contracts"
+        "@nabasolution/legal-contracts"
       ],
       "capabilities": [
         "contracts",
@@ -1704,7 +1704,7 @@
       "description": "Governance controls, risk registers, policies and assessments.",
       "status": "planned",
       "packages": [
-        "@naba/grc"
+        "@nabasolution/grc"
       ],
       "capabilities": [
         "controls",
@@ -1727,7 +1727,7 @@
       "description": "Consent, data-subject requests, data maps and retention rules.",
       "status": "planned",
       "packages": [
-        "@naba/privacy-governance"
+        "@nabasolution/privacy-governance"
       ],
       "capabilities": [
         "consent",
@@ -1749,7 +1749,7 @@
       "description": "Audit plans, findings, evidence collection and remediation tracking.",
       "status": "planned",
       "packages": [
-        "@naba/enterprise-audit"
+        "@nabasolution/enterprise-audit"
       ],
       "capabilities": [
         "audit-plans",
@@ -1771,7 +1771,7 @@
       "description": "Fraud scoring, rules, alerts and investigation cases.",
       "status": "planned",
       "packages": [
-        "@naba/fraud-risk"
+        "@nabasolution/fraud-risk"
       ],
       "capabilities": [
         "scoring",
@@ -1794,7 +1794,7 @@
       "description": "Properties, leases, tenants and property maintenance.",
       "status": "planned",
       "packages": [
-        "@naba/real-estate"
+        "@nabasolution/real-estate"
       ],
       "capabilities": [
         "properties",
@@ -1817,7 +1817,7 @@
       "description": "Project deliveries, bills of quantities, subcontractors and progress.",
       "status": "planned",
       "packages": [
-        "@naba/construction"
+        "@nabasolution/construction"
       ],
       "capabilities": [
         "projects",
@@ -1840,7 +1840,7 @@
       "description": "Patient administration, appointments, billing and health records.",
       "status": "planned",
       "packages": [
-        "@naba/healthcare-admin"
+        "@nabasolution/healthcare-admin"
       ],
       "capabilities": [
         "patients",
@@ -1863,7 +1863,7 @@
       "description": "Students, courses, grading and enrollment administration.",
       "status": "planned",
       "packages": [
-        "@naba/education"
+        "@nabasolution/education"
       ],
       "capabilities": [
         "students",
@@ -1886,7 +1886,7 @@
       "description": "Rooms, reservations, housekeeping and dynamic rates.",
       "status": "planned",
       "packages": [
-        "@naba/hospitality"
+        "@nabasolution/hospitality"
       ],
       "capabilities": [
         "rooms",
@@ -1909,7 +1909,7 @@
       "description": "Menus, table orders, kitchen flow and ingredient inventory.",
       "status": "planned",
       "packages": [
-        "@naba/restaurant"
+        "@nabasolution/restaurant"
       ],
       "capabilities": [
         "menus",
@@ -1932,7 +1932,7 @@
       "description": "Farm records, crop cycles, harvests and input tracking.",
       "status": "planned",
       "packages": [
-        "@naba/agriculture"
+        "@nabasolution/agriculture"
       ],
       "capabilities": [
         "farms",
@@ -1955,7 +1955,7 @@
       "description": "Vehicle records, parts catalogs, service jobs and warranties.",
       "status": "planned",
       "packages": [
-        "@naba/automotive"
+        "@nabasolution/automotive"
       ],
       "capabilities": [
         "vehicles",
@@ -1978,7 +1978,7 @@
       "description": "Itineraries, bookings, supplier inventory and ticketing.",
       "status": "planned",
       "packages": [
-        "@naba/travel"
+        "@nabasolution/travel"
       ],
       "capabilities": [
         "itineraries",
@@ -2001,7 +2001,7 @@
       "description": "Policies, claims, underwriting and premium accounting.",
       "status": "planned",
       "packages": [
-        "@naba/insurance"
+        "@nabasolution/insurance"
       ],
       "capabilities": [
         "policies",
@@ -2025,7 +2025,7 @@
       "description": "Account operations, transactions, KYC and statements.",
       "status": "planned",
       "packages": [
-        "@naba/banking-operations"
+        "@nabasolution/banking-operations"
       ],
       "capabilities": [
         "accounts",
@@ -2048,7 +2048,7 @@
       "description": "Fleet vehicles, drivers, telematics and fuel management.",
       "status": "planned",
       "packages": [
-        "@naba/fleet"
+        "@nabasolution/fleet"
       ],
       "capabilities": [
         "vehicles",
@@ -2071,7 +2071,7 @@
       "description": "Media assets, rights, distribution and campaign delivery.",
       "status": "planned",
       "packages": [
-        "@naba/media"
+        "@nabasolution/media"
       ],
       "capabilities": [
         "assets",
@@ -2094,7 +2094,7 @@
       "description": "Events, venues, ticket sales and check-in.",
       "status": "planned",
       "packages": [
-        "@naba/events-ticketing"
+        "@nabasolution/events-ticketing"
       ],
       "capabilities": [
         "events",
@@ -2117,7 +2117,7 @@
       "description": "Donors, donations, grants and program reporting.",
       "status": "planned",
       "packages": [
-        "@naba/nonprofit"
+        "@nabasolution/nonprofit"
       ],
       "capabilities": [
         "donors",
@@ -2140,7 +2140,7 @@
       "description": "Client engagements, time capture, billing and utilization.",
       "status": "planned",
       "packages": [
-        "@naba/professional-services"
+        "@nabasolution/professional-services"
       ],
       "capabilities": [
         "engagements",
@@ -2163,7 +2163,7 @@
       "description": "Subscribers, plans, usage rating and service provisioning.",
       "status": "planned",
       "packages": [
-        "@naba/telecom"
+        "@nabasolution/telecom"
       ],
       "capabilities": [
         "subscribers",
@@ -2186,7 +2186,7 @@
       "description": "Meters, readings, utility billing and outage management.",
       "status": "planned",
       "packages": [
-        "@naba/utilities"
+        "@nabasolution/utilities"
       ],
       "capabilities": [
         "meters",
@@ -2209,7 +2209,7 @@
       "description": "Loads, carrier rates, dispatch and freight settlement.",
       "status": "planned",
       "packages": [
-        "@naba/freight"
+        "@nabasolution/freight"
       ],
       "capabilities": [
         "loads",
@@ -2232,7 +2232,7 @@
       "description": "Members, forums, moderation and community events.",
       "status": "planned",
       "packages": [
-        "@naba/community"
+        "@nabasolution/community"
       ],
       "capabilities": [
         "members",
@@ -2255,14 +2255,14 @@
       "name": "E-commerce",
       "description": "Country-aware storefront: catalog, cart, checkout, payments and accounting.",
       "modules": [
-        "@naba/auth",
-        "@naba/commerce",
-        "@naba/inventory",
-        "@naba/payment",
-        "@naba/accounting"
+        "@nabasolution/auth",
+        "@nabasolution/commerce",
+        "@nabasolution/inventory",
+        "@nabasolution/payment",
+        "@nabasolution/accounting"
       ],
       "optional": [
-        "@naba/email-resend"
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2270,14 +2270,14 @@
       "name": "Marketplace",
       "description": "Multi-seller commerce foundation with payments, inventory and auth.",
       "modules": [
-        "@naba/auth",
-        "@naba/commerce",
-        "@naba/inventory",
-        "@naba/payment",
-        "@naba/accounting"
+        "@nabasolution/auth",
+        "@nabasolution/commerce",
+        "@nabasolution/inventory",
+        "@nabasolution/payment",
+        "@nabasolution/accounting"
       ],
       "optional": [
-        "@naba/email-resend"
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2285,12 +2285,12 @@
       "name": "SaaS",
       "description": "Authenticated application shell with optional billing and accounting.",
       "modules": [
-        "@naba/auth"
+        "@nabasolution/auth"
       ],
       "optional": [
-        "@naba/payment",
-        "@naba/accounting",
-        "@naba/email-resend"
+        "@nabasolution/payment",
+        "@nabasolution/accounting",
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2298,10 +2298,10 @@
       "name": "CRM",
       "description": "Authenticated customer relationship management foundation.",
       "modules": [
-        "@naba/auth"
+        "@nabasolution/auth"
       ],
       "optional": [
-        "@naba/email-resend"
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2309,14 +2309,14 @@
       "name": "ERP",
       "description": "Integrated commerce, stock, payment and accounting operations.",
       "modules": [
-        "@naba/auth",
-        "@naba/commerce",
-        "@naba/inventory",
-        "@naba/payment",
-        "@naba/accounting"
+        "@nabasolution/auth",
+        "@nabasolution/commerce",
+        "@nabasolution/inventory",
+        "@nabasolution/payment",
+        "@nabasolution/accounting"
       ],
       "optional": [
-        "@naba/email-resend"
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2324,10 +2324,10 @@
       "name": "LMS",
       "description": "Authenticated learning platform foundation.",
       "modules": [
-        "@naba/auth"
+        "@nabasolution/auth"
       ],
       "optional": [
-        "@naba/email-resend"
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2335,13 +2335,13 @@
       "name": "Booking",
       "description": "Reservable inventory with checkout, payments and accounting.",
       "modules": [
-        "@naba/commerce",
-        "@naba/inventory",
-        "@naba/payment",
-        "@naba/accounting"
+        "@nabasolution/commerce",
+        "@nabasolution/inventory",
+        "@nabasolution/payment",
+        "@nabasolution/accounting"
       ],
       "optional": [
-        "@naba/email-resend"
+        "@nabasolution/email-resend"
       ]
     },
     {
@@ -2349,12 +2349,12 @@
       "name": "Logistics",
       "description": "Stock and fulfillment foundation with optional payments and accounting.",
       "modules": [
-        "@naba/inventory"
+        "@nabasolution/inventory"
       ],
       "optional": [
-        "@naba/payment",
-        "@naba/accounting",
-        "@naba/email-resend"
+        "@nabasolution/payment",
+        "@nabasolution/accounting",
+        "@nabasolution/email-resend"
       ]
     }
   ],
@@ -2363,7 +2363,7 @@
       "id": "bkash",
       "kind": "payment",
       "label": "bKash",
-      "package": "@naba/payment-bkash",
+      "package": "@nabasolution/payment-bkash",
       "exportName": "bkashProvider",
       "countries": [
         "BD"
@@ -2374,7 +2374,7 @@
       "id": "nagad",
       "kind": "payment",
       "label": "Nagad",
-      "package": "@naba/payment-nagad",
+      "package": "@nabasolution/payment-nagad",
       "exportName": "nagadProvider",
       "countries": [
         "BD"
@@ -2385,7 +2385,7 @@
       "id": "sslcommerz",
       "kind": "payment",
       "label": "SSLCommerz",
-      "package": "@naba/payment-sslcommerz",
+      "package": "@nabasolution/payment-sslcommerz",
       "exportName": "sslcommerzProvider",
       "countries": [
         "BD"
@@ -2396,7 +2396,7 @@
       "id": "stripe",
       "kind": "payment",
       "label": "Stripe",
-      "package": "@naba/payment-stripe",
+      "package": "@nabasolution/payment-stripe",
       "exportName": "stripeProvider",
       "countries": [
         "US",
@@ -2412,7 +2412,7 @@
       "id": "paypal",
       "kind": "payment",
       "label": "PayPal",
-      "package": "@naba/payment-paypal",
+      "package": "@nabasolution/payment-paypal",
       "exportName": "paypalProvider",
       "countries": [
         "US",
@@ -2428,7 +2428,7 @@
       "id": "googlepay",
       "kind": "payment",
       "label": "Google Pay",
-      "package": "@naba/payment-googlepay",
+      "package": "@nabasolution/payment-googlepay",
       "exportName": "googlePayProvider",
       "countries": [
         "US",
@@ -2443,7 +2443,7 @@
       "id": "pathao",
       "kind": "shipping",
       "label": "Pathao",
-      "package": "@naba/shipping-pathao",
+      "package": "@nabasolution/shipping-pathao",
       "exportName": "pathaoProvider",
       "countries": [
         "BD"
@@ -2454,7 +2454,7 @@
       "id": "steadfast",
       "kind": "shipping",
       "label": "Steadfast",
-      "package": "@naba/shipping-steadfast",
+      "package": "@nabasolution/shipping-steadfast",
       "exportName": "steadfastProvider",
       "countries": [
         "BD"
@@ -2465,7 +2465,7 @@
       "id": "usps",
       "kind": "shipping",
       "label": "USPS",
-      "package": "@naba/shipping-usps",
+      "package": "@nabasolution/shipping-usps",
       "exportName": "uspsProvider",
       "countries": [
         "US"
@@ -2476,7 +2476,7 @@
       "id": "ups",
       "kind": "shipping",
       "label": "UPS",
-      "package": "@naba/shipping-ups",
+      "package": "@nabasolution/shipping-ups",
       "exportName": "upsProvider",
       "countries": [
         "US",
@@ -2493,7 +2493,7 @@
       "id": "fedex",
       "kind": "shipping",
       "label": "FedEx",
-      "package": "@naba/shipping-fedex",
+      "package": "@nabasolution/shipping-fedex",
       "exportName": "fedexProvider",
       "countries": [
         "US",
@@ -2510,7 +2510,7 @@
       "id": "bulksms",
       "kind": "sms",
       "label": "BulkSMS",
-      "package": "@naba/sms-bulksms",
+      "package": "@nabasolution/sms-bulksms",
       "exportName": "bulksmsProvider",
       "countries": [
         "BD"
@@ -2521,7 +2521,7 @@
       "id": "twilio",
       "kind": "sms",
       "label": "Twilio",
-      "package": "@naba/sms-twilio",
+      "package": "@nabasolution/sms-twilio",
       "exportName": "twilioProvider",
       "countries": [
         "US",
@@ -2539,7 +2539,7 @@
       "id": "resend",
       "kind": "email",
       "label": "Resend",
-      "package": "@naba/email-resend",
+      "package": "@nabasolution/email-resend",
       "exportName": "resendProvider",
       "countries": [
         "*"

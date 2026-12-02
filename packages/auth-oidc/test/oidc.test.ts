@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
-import { NabaError } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
 import {
   createOidcAuthorize,
   createOidcVerifier,

@@ -37,7 +37,7 @@ test("AI intent is validated against the registry", async () => {
               content: JSON.stringify({
                 country: "US",
                 preset: "ecommerce",
-                addPackages: ["@naba/auth", "@naba/payroll", "@naba/does-not-exist"],
+                addPackages: ["@nabasolution/auth", "@nabasolution/payroll", "@nabasolution/does-not-exist"],
                 addProviders: ["stripe", "bkash", "nope"],
               }),
             },
@@ -59,10 +59,10 @@ test("AI intent is validated against the registry", async () => {
 
   assert.equal(result.ok, true);
   assert.equal(result.intent?.country, "US");
-  assert.deepEqual(result.intent?.addPackages, ["@naba/auth"]);
+  assert.deepEqual(result.intent?.addPackages, ["@nabasolution/auth"]);
   assert.deepEqual(result.intent?.addProviders, ["stripe"]);
-  assert.ok(result.intent?.warnings.some((warning) => warning.includes("@naba/payroll")));
-  assert.ok(result.intent?.warnings.some((warning) => warning.includes("@naba/does-not-exist")));
+  assert.ok(result.intent?.warnings.some((warning) => warning.includes("@nabasolution/payroll")));
+  assert.ok(result.intent?.warnings.some((warning) => warning.includes("@nabasolution/does-not-exist")));
   assert.ok(result.intent?.warnings.some((warning) => warning.includes("nope")));
 
   // Only the user's text plus public vocabulary may be sent.

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { EventBus } from "@naba/core";
-import type { Money, PaymentProvider } from "@naba/core";
-import { ServiceContainer } from "@naba/runtime";
+import { EventBus } from "@nabasolution/core";
+import type { Money, PaymentProvider } from "@nabasolution/core";
+import { ServiceContainer } from "@nabasolution/runtime";
 import { createPaymentModule } from "../src/index.js";
 
 function fakeProvider(): PaymentProvider {

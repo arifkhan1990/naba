@@ -1,5 +1,5 @@
 {
-  "name": "@naba/country-us",
+  "name": "@nabasolution/country-us",
   "version": "0.1.0",
   "description": "United States country pack: USD, en-US, state sales tax, US carriers.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

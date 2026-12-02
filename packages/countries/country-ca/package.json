@@ -1,5 +1,5 @@
 {
-  "name": "@naba/country-ca",
+  "name": "@nabasolution/country-ca",
   "version": "0.1.0",
   "description": "Canada country pack: CAD, en-CA, GST 5%.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

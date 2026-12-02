@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { defineConfig, EventBus, NabaError } from "@naba/core";
-import type { Money, PaymentProvider } from "@naba/core";
-import { createApp, ServiceContainer } from "@naba/runtime";
+import { defineConfig, EventBus, NabaError } from "@nabasolution/core";
+import type { Money, PaymentProvider } from "@nabasolution/core";
+import { createApp, ServiceContainer } from "@nabasolution/runtime";
 import { createPaymentModule } from "../src/index.js";
 
 const WEBHOOK_SECRET = "whsec_test_secret";

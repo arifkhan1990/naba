@@ -107,8 +107,8 @@ Manage this project from its root:
 
 ```bash
 naba inspect
-naba add @naba/auth --dry-run
-naba remove @naba/accounting --yes
+naba add @nabasolution/auth --dry-run
+naba remove @nabasolution/accounting --yes
 naba ask "add subscriptions and SMS notifications"
 naba business list
 naba doctor

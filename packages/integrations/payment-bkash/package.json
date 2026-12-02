@@ -1,5 +1,5 @@
 {
-  "name": "@naba/payment-bkash",
+  "name": "@nabasolution/payment-bkash",
   "version": "0.1.0",
   "description": "bKash sandbox payment adapter for Bangladesh.",
   "keywords": [
@@ -44,7 +44,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

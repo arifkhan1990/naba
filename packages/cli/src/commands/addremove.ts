@@ -1,7 +1,7 @@
 /** `naba add` / `naba remove` — plan-aware project mutation. */
 
 import { join } from "node:path";
-import type { NabaRegistry, ProjectRequest, ProviderCatalogEntry } from "@naba/core";
+import type { NabaRegistry, ProjectRequest, ProviderCatalogEntry } from "@nabasolution/core";
 import { type ParsedArgs, flagBool } from "../args.js";
 import { CliError } from "../errors.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";
@@ -33,7 +33,7 @@ interface MutationResult {
 
 function normalizePackageName(registry: NabaRegistry, raw: string): string {
   if (raw.startsWith("@")) return raw;
-  const candidate = `@naba/${raw}`;
+  const candidate = `@nabasolution/${raw}`;
   if (registry.hasPackage(candidate)) return candidate;
   return raw;
 }
@@ -107,7 +107,7 @@ function mutate(
       if (!manifest) {
         const plannedDomain = registry
           .listDomains()
-          .find((domain) => domain.packages.includes(name) || domain.id === name.replace(/^@naba\//, ""));
+          .find((domain) => domain.packages.includes(name) || domain.id === name.replace(/^@nabasolution\//, ""));
         if (plannedDomain) {
           throw new CliError(
             "PACKAGE_PLANNED",
@@ -124,7 +124,7 @@ function mutate(
           `${name} is catalogued but not implemented in this release, so it cannot be added.`
         );
       }
-      if (name === "@naba/core" || name === "@naba/runtime") continue;
+      if (name === "@nabasolution/core" || name === "@nabasolution/runtime") continue;
       if (!request.modules.includes(name)) {
         request.modules.push(name);
         addedPackages.push(name);
@@ -134,7 +134,7 @@ function mutate(
       if (!manifest) {
         throw new CliError("UNKNOWN_PACKAGE", `"${raw}" is not in the registry.`);
       }
-      if (name === "@naba/core" || name === "@naba/runtime") {
+      if (name === "@nabasolution/core" || name === "@nabasolution/runtime") {
         throw new CliError("REQUIRED_PACKAGE", `${name} is required by every NABA project.`);
       }
       const wasRequired = meta.modules.includes(name);
@@ -211,7 +211,7 @@ export async function runMutation(mode: Mode, args: ParsedArgs, ctx: CommandCont
   const names = args.positionals.map((value) => value.trim()).filter(Boolean);
   if (names.length === 0) {
     throw new CliError("USAGE", `naba ${mode} requires at least one package name.`, {
-      hint: `Example: naba ${mode} @naba/auth`,
+      hint: `Example: naba ${mode} @nabasolution/auth`,
     });
   }
 

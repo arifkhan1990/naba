@@ -29,7 +29,7 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present --workspace-concurrency=4 build",
-    "test": "pnpm -r --filter '!@naba/e2e' --if-present test",
+    "test": "pnpm -r --filter '!@nabasolution/e2e' --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "verify": "pnpm build && pnpm test && pnpm acceptance",
     "acceptance": "node scripts/acceptance.mjs examples/demo-store && node scripts/acceptance.mjs examples/us-store",

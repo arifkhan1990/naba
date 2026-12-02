@@ -19,15 +19,15 @@ From the repo root, the workspace install links `@playwright/test` into `e2e/`:
 
 ```bash
 pnpm install
-pnpm --filter @naba/e2e exec playwright install chromium firefox webkit
+pnpm --filter @nabasolution/e2e exec playwright install chromium firefox webkit
 ```
 
-`pnpm --filter @naba/e2e install:browsers` runs the same install. On Linux,
+`pnpm --filter @nabasolution/e2e install:browsers` runs the same install. On Linux,
 Firefox and WebKit also need OS libraries, which `playwright install` does not
 install on its own:
 
 ```bash
-pnpm --filter @naba/e2e exec playwright install --with-deps firefox webkit   # needs sudo
+pnpm --filter @nabasolution/e2e exec playwright install --with-deps firefox webkit   # needs sudo
 ```
 
 Without root, the packages Playwright reports as missing are enough
@@ -38,7 +38,7 @@ If a system Chrome/Chromium is already available, skip the Chromium download and
 point at it. This variable only affects the `chromium` project:
 
 ```bash
-PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome pnpm --filter @naba/e2e test
+PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome pnpm --filter @nabasolution/e2e test
 ```
 
 The global setup also runs `pnpm --filter "demo-store..." --filter "us-store..." build`
@@ -51,30 +51,30 @@ root install is required from inside `e2e/`.
 Chromium is the default `test` script; the other engines have their own script:
 
 ```bash
-pnpm --filter @naba/e2e test           # Chromium (default), headless
-pnpm --filter @naba/e2e test:firefox   # Firefox
-pnpm --filter @naba/e2e test:webkit    # WebKit
-pnpm --filter @naba/e2e test:all       # all three projects, serially
+pnpm --filter @nabasolution/e2e test           # Chromium (default), headless
+pnpm --filter @nabasolution/e2e test:firefox   # Firefox
+pnpm --filter @nabasolution/e2e test:webkit    # WebKit
+pnpm --filter @nabasolution/e2e test:all       # all three projects, serially
 
-pnpm --filter @naba/e2e test:headed    # Chromium, watch the browser
-pnpm --filter @naba/e2e test:ui        # Playwright UI mode
-pnpm --filter @naba/e2e report          # open the last HTML report
+pnpm --filter @nabasolution/e2e test:headed    # Chromium, watch the browser
+pnpm --filter @nabasolution/e2e test:ui        # Playwright UI mode
+pnpm --filter @nabasolution/e2e report          # open the last HTML report
 ```
 
 Equivalently, without the scripts:
 
 ```bash
-pnpm --filter @naba/e2e exec playwright test --project=firefox
-pnpm --filter @naba/e2e exec playwright test --project=webkit
-pnpm --filter @naba/e2e exec playwright test --project=chromium --project=firefox
+pnpm --filter @nabasolution/e2e exec playwright test --project=firefox
+pnpm --filter @nabasolution/e2e exec playwright test --project=webkit
+pnpm --filter @nabasolution/e2e exec playwright test --project=chromium --project=firefox
 ```
 
 `test` runs Chromium when you do not name a project, and only what you name when
 you do:
 
 ```bash
-pnpm --filter @naba/e2e test -- --project=firefox   # Firefox only
-pnpm --filter @naba/e2e test -- --project=webkit    # WebKit only
+pnpm --filter @nabasolution/e2e test -- --project=firefox   # Firefox only
+pnpm --filter @nabasolution/e2e test -- --project=webkit    # WebKit only
 ```
 
 That default lives in `run.mjs`, the small `playwright test` wrapper the scripts
@@ -143,10 +143,10 @@ Playwright CI jobs are owned by the workflow in `.github/workflows/`
 
 ```bash
 # once per job, for the engine that job runs
-pnpm --filter @naba/e2e exec playwright install --with-deps firefox
+pnpm --filter @nabasolution/e2e exec playwright install --with-deps firefox
 # then pick one:
-pnpm --filter @naba/e2e test:firefox
-pnpm --filter @naba/e2e test -- --project=firefox
+pnpm --filter @nabasolution/e2e test:firefox
+pnpm --filter @nabasolution/e2e test -- --project=firefox
 ```
 
 Suggested shape (devops owns the file):
@@ -157,8 +157,8 @@ strategy:
   matrix:
     project: [chromium, firefox, webkit]
 steps:
-  - run: pnpm --filter @naba/e2e exec playwright install --with-deps ${{ matrix.project }}
-  - run: pnpm --filter @naba/e2e test -- --project=${{ matrix.project }}
+  - run: pnpm --filter @nabasolution/e2e exec playwright install --with-deps ${{ matrix.project }}
+  - run: pnpm --filter @nabasolution/e2e test -- --project=${{ matrix.project }}
   - if: failure()
     uses: actions/upload-artifact@v4
     with:

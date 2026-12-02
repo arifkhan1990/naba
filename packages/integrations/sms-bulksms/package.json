@@ -1,5 +1,5 @@
 {
-  "name": "@naba/sms-bulksms",
+  "name": "@nabasolution/sms-bulksms",
   "version": "0.1.0",
   "description": "BulkSMS sandbox adapter for Bangladesh.",
   "keywords": [
@@ -45,7 +45,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

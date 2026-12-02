@@ -9,7 +9,7 @@
  */
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { NabaError, type PaymentProvider } from "@naba/core";
+import { NabaError, type PaymentProvider } from "@nabasolution/core";
 
 const PROVIDER = "PayPal";
 const DEFAULT_BASE_URL = "https://api-m.paypal.com";

@@ -9,7 +9,7 @@
  * Required env: UPS_CLIENT_ID, UPS_CLIENT_SECRET, UPS_BASE_URL.
  */
 
-import { NabaError, money, type ShippingProvider } from "@naba/core";
+import { NabaError, money, type ShippingProvider } from "@nabasolution/core";
 
 const PROVIDER = "UPS";
 const DEFAULT_BASE_URL = "https://onlinetools.ups.com";

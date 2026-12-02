@@ -7,7 +7,7 @@ import {
   roundHalfUp,
   validatePhone,
   validatePostalCode
-} from "@naba/core";
+} from "@nabasolution/core";
 import type {
   CountryDefinition,
   Money,
@@ -16,8 +16,8 @@ import type {
   StateStore,
   TaxEngine,
   TaxResult
-} from "@naba/core";
-import { json } from "@naba/runtime";
+} from "@nabasolution/core";
+import { json } from "@nabasolution/runtime";
 
 export interface ProductSeed {
   id: string;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defineConfig } from "@naba/core";
-import { createApp } from "@naba/runtime";
+import { defineConfig } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
 import { createAuthGuard, createAuthModule } from "../src/index.js";
 
 test("auth signs and verifies HMAC tokens", () => {

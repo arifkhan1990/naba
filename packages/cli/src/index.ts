@@ -3,7 +3,7 @@
  * NABA CLI entry point.
  *
  * Zero runtime dependencies: argument parsing, prompting and formatting are
- * implemented locally; all install decisions come from @naba/core.
+ * implemented locally; all install decisions come from @nabasolution/core.
  */
 
 import { realpathSync } from "node:fs";
@@ -59,7 +59,7 @@ Examples:
   naba ask "add subscriptions and SMS notifications" --dry-run
   naba ai generate "add a wishlist for customers" --dry-run
   naba business search payment
-  naba add @naba/auth --dry-run
+  naba add @nabasolution/auth --dry-run
 
 Run "naba <command> --help" for command-specific flags.`;
 
@@ -77,12 +77,12 @@ Flags:
   --architecture <kind>   modular-monolith | microservices | serverless | hybrid
   --yes                   Never prompt; accept defaults
   --dry-run               Print the resolved plan and write nothing
-  --local                 Use workspace:* versions for @naba/* dependencies
+  --local                 Use workspace:* versions for @nabasolution/* dependencies
   --skip-install          Accepted for CI parity; the CLI never runs installs
   --force                 Allow writing into a non-empty directory
   --json                  Print the plan (and result) as JSON
 
-The plan is produced by @naba/core resolveInstallPlan(); the CLI never
+The plan is produced by @nabasolution/core resolveInstallPlan(); the CLI never
 invents packages. Interactive prompts only appear on a TTY without --yes.`;
 
 const ADD_HELP = `naba add <package...> — add packages or providers
@@ -93,9 +93,9 @@ Flags:
   --json       Machine-readable output
 
 Examples:
-  naba add @naba/auth
-  naba add @naba/payment-stripe @naba/shipping-usps
-  naba add @naba/inventory --dry-run`;
+  naba add @nabasolution/auth
+  naba add @nabasolution/payment-stripe @nabasolution/shipping-usps
+  naba add @nabasolution/inventory --dry-run`;
 
 const REMOVE_HELP = `naba remove <package...> — remove modules or providers
 
@@ -135,7 +135,7 @@ whether each plan package is resolvable from node_modules. Flags: --json.`;
 
 const DOCTOR_HELP = `naba doctor — environment and project health
 
-Checks Node >= 22, registry loading, @naba/core and @naba/runtime
+Checks Node >= 22, registry loading, @nabasolution/core and @nabasolution/runtime
 resolution, naba.config validity, generated files and installed plan
 packages. Flags: --json. Exit code 1 when a required check fails.`;
 

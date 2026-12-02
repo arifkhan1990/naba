@@ -27,7 +27,7 @@ describe("normalizeMeta", () => {
         payments: ["bkash"],
         shipping: ["pathao"],
       },
-      modules: ["inventory", { name: "@naba/payment-nagad" }],
+      modules: ["inventory", { name: "@nabasolution/payment-nagad" }],
     };
 
     const result = normalizeMeta(meta, null);
@@ -123,7 +123,7 @@ describe("normalizeMeta", () => {
       country: { code: "BD", payments: ["bkash"], shipping: ["pathao"] },
       payments: ["bkash"],
       integrations: { payments: ["bkash"] },
-      modules: ["@naba/payment-bkash", "@naba/shipping-pathao"],
+      modules: ["@nabasolution/payment-bkash", "@nabasolution/shipping-pathao"],
     };
 
     const result = normalizeMeta(meta, null);

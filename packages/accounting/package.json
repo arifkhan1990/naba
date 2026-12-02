@@ -1,5 +1,5 @@
 {
-  "name": "@naba/accounting",
+  "name": "@nabasolution/accounting",
   "version": "0.1.0",
   "description": "Double-entry journals, trial balance and accounting periods for NABA.",
   "keywords": [
@@ -41,8 +41,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
-    "@naba/runtime": "workspace:*"
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/runtime": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

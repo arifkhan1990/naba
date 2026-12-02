@@ -4,9 +4,9 @@ import {
   isValidTenantId,
   NabaError,
   normalizeTenantId
-} from "@naba/core";
-import type { NabaModule, StateStore } from "@naba/core";
-import { json } from "@naba/runtime";
+} from "@nabasolution/core";
+import type { NabaModule, StateStore } from "@nabasolution/core";
+import { json } from "@nabasolution/runtime";
 
 export interface JournalLine {
   account: string;

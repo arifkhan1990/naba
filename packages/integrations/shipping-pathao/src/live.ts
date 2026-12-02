@@ -8,7 +8,7 @@
  * Required env: PATHAO_CLIENT_ID, PATHAO_CLIENT_SECRET, PATHAO_BASE_URL.
  */
 
-import { NabaError, money, type ShippingProvider } from "@naba/core";
+import { NabaError, money, type ShippingProvider } from "@nabasolution/core";
 
 const PROVIDER = "Pathao";
 const DEFAULT_TIMEOUT_MS = 10_000;

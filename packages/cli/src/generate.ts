@@ -1,7 +1,7 @@
 /** Project generation: template copy + deterministic file rendering. */
 
 import { join } from "node:path";
-import type { InstallPlan, NabaRegistry } from "@naba/core";
+import type { InstallPlan, NabaRegistry } from "@nabasolution/core";
 import { CliError } from "./errors.js";
 import {
   copyTree,
@@ -117,9 +117,9 @@ export function generateProject(options: GenerateOptions): GenerateResult {
       "React was selected but templates/apps/web is not available; generated the API server only."
     );
   }
-  if (plan.database === "postgresql" && !planHas(plan, "@naba/database-postgres")) {
+  if (plan.database === "postgresql" && !planHas(plan, "@nabasolution/database-postgres")) {
     warnings.push(
-      "PostgreSQL was selected but @naba/database-postgres is not in the install plan; the generated server runs with in-memory state."
+      "PostgreSQL was selected but @nabasolution/database-postgres is not in the install plan; the generated server runs with in-memory state."
     );
   }
 
@@ -154,7 +154,7 @@ export function generateProject(options: GenerateOptions): GenerateResult {
     WEB_SECTION: buildWebSection(webIncluded),
     LOCAL_NOTE: options.local
       ? "\n> Dependencies use `workspace:*` because this project lives inside the NABA monorepo.\n"
-      : `\n> Dependencies install \`@naba/*\` v${frameworkVersion()} from npm.\n`,
+      : `\n> Dependencies install \`@nabasolution/*\` v${frameworkVersion()} from npm.\n`,
   };
 
   const readmeTemplate = readTemplate(options.templatesRoot, "README.md.tpl");

@@ -53,20 +53,20 @@ test("generate BD project with local workspace deps", () => {
     assert.equal(pkg.scripts.build, "tsc -p tsconfig.json");
     assert.equal(pkg.scripts.start, "node --env-file-if-exists=.env dist/src/server.js");
     assert.equal(pkg.scripts.test, "node --test dist/test/*.test.js");
-    assert.equal(pkg.dependencies["@naba/core"], "workspace:*");
-    assert.equal(pkg.dependencies["@naba/payment-bkash"], "workspace:*");
+    assert.equal(pkg.dependencies["@nabasolution/core"], "workspace:*");
+    assert.equal(pkg.dependencies["@nabasolution/payment-bkash"], "workspace:*");
     assert.equal(pkg.devDependencies["typescript"], "^5.9.2");
     assert.equal(pkg.devDependencies["@types/node"], "^22.15.0");
     assert.equal(pkg.devDependencies["tsx"], "^4.19.0");
 
     const server = read(join(dir, "src", "server.ts"));
-    assert.match(server, /import \{ createInventoryModule \} from "@naba\/inventory";/);
-    assert.match(server, /import \{ createPaymentModule \} from "@naba\/payment";/);
-    assert.match(server, /import \{ createAccountingModule \} from "@naba\/accounting";/);
-    assert.match(server, /import \{ createCommerceModule \} from "@naba\/commerce";/);
-    assert.match(server, /import \{ countryDefinition \} from "@naba\/country-bd";/);
-    assert.match(server, /import \{ bkashProvider \} from "@naba\/payment-bkash";/);
-    assert.match(server, /import \{ pathaoProvider \} from "@naba\/shipping-pathao";/);
+    assert.match(server, /import \{ createInventoryModule \} from "@nabasolution\/inventory";/);
+    assert.match(server, /import \{ createPaymentModule \} from "@nabasolution\/payment";/);
+    assert.match(server, /import \{ createAccountingModule \} from "@nabasolution\/accounting";/);
+    assert.match(server, /import \{ createCommerceModule \} from "@nabasolution\/commerce";/);
+    assert.match(server, /import \{ countryDefinition \} from "@nabasolution\/country-bd";/);
+    assert.match(server, /import \{ bkashProvider \} from "@nabasolution\/payment-bkash";/);
+    assert.match(server, /import \{ pathaoProvider \} from "@nabasolution\/shipping-pathao";/);
     assert.match(server, /createInventoryModule\(\{ seed: seedStock \}\)/);
     assert.match(server, /createPaymentModule\(\{ providers: \[bkashProvider\] \}\)/);
     assert.match(server, /createCommerceModule\(\{ country: countryDefinition, seedProducts, shippingProviders: \[pathaoProvider\] \}\)/);
@@ -99,7 +99,7 @@ test("generate BD project with local workspace deps", () => {
     assert.match(seed, /quantity: 40/);
 
     const config = read(join(dir, "naba.config.ts"));
-    assert.match(config, /import \{ defineConfig \} from "@naba\/core";/);
+    assert.match(config, /import \{ defineConfig \} from "@nabasolution\/core";/);
     assert.match(config, /name: "demo-store"/);
     assert.match(config, /primary: "BD"/);
     assert.match(config, /payments: \["bkash"\]/);
@@ -123,7 +123,7 @@ test("generate BD project with local workspace deps", () => {
     assert.equal(metadata.app, "demo-store");
     assert.equal(metadata.country, "BD");
     assert.equal(metadata.preset, "ecommerce");
-    assert.ok(metadata.modules.includes("@naba/commerce"));
+    assert.ok(metadata.modules.includes("@nabasolution/commerce"));
     assert.deepEqual(metadata.providers.payments, ["bkash"]);
     assert.deepEqual(metadata.providers.shipping, ["pathao"]);
     assert.equal(metadata.providerPackages.bkash?.exportName, "bkashProvider");
@@ -152,10 +152,10 @@ test("generate US project includes only US providers", () => {  const dir = make
     });
 
     const server = read(join(dir, "src", "server.ts"));
-    assert.match(server, /import \{ stripeProvider \} from "@naba\/payment-stripe";/);
-    assert.match(server, /import \{ paypalProvider \} from "@naba\/payment-paypal";/);
-    assert.match(server, /import \{ uspsProvider \} from "@naba\/shipping-usps";/);
-    assert.match(server, /import \{ upsProvider \} from "@naba\/shipping-ups";/);
+    assert.match(server, /import \{ stripeProvider \} from "@nabasolution\/payment-stripe";/);
+    assert.match(server, /import \{ paypalProvider \} from "@nabasolution\/payment-paypal";/);
+    assert.match(server, /import \{ uspsProvider \} from "@nabasolution\/shipping-usps";/);
+    assert.match(server, /import \{ upsProvider \} from "@nabasolution\/shipping-ups";/);
     assert.doesNotMatch(server, /bkash/i);
     assert.doesNotMatch(server, /nagad/i);
     assert.doesNotMatch(server, /pathao/i);
@@ -168,7 +168,7 @@ test("generate US project includes only US providers", () => {  const dir = make
     assert.match(seed, /amount: 1999/);
 
     const pkg = JSON.parse(read(join(dir, "package.json"))) as { dependencies: Record<string, string> };
-    assert.equal(pkg.dependencies["@naba/core"], "^0.1.0");
+    assert.equal(pkg.dependencies["@nabasolution/core"], "^0.1.0");
 
     const config = read(join(dir, "naba.config.ts"));
     assert.match(config, /payments: \["stripe","paypal"\]/);
@@ -219,12 +219,12 @@ test("add/remove mutations update modules, providers and regenerated config", ()
   assert.ok(preset);
 
   // Add auth.
-  const added = mutateProject("add", ["@naba/auth"], meta, registry, preset);
-  assert.ok(added.request.modules?.includes("@naba/auth"));
-  assert.deepEqual(added.addedPackages, ["@naba/auth"]);
+  const added = mutateProject("add", ["@nabasolution/auth"], meta, registry, preset);
+  assert.ok(added.request.modules?.includes("@nabasolution/auth"));
+  assert.deepEqual(added.addedPackages, ["@nabasolution/auth"]);
 
   const authPackage = {
-    name: "@naba/auth",
+    name: "@nabasolution/auth",
     version: "0.1.0",
     reason: "requested",
     kind: "required" as const,
@@ -238,16 +238,16 @@ test("add/remove mutations update modules, providers and regenerated config", ()
     providers: selectedProviders(planWithAuth, registry),
   };
   const configWithAuth = renderNabaConfig(ctxWithAuth);
-  assert.match(configWithAuth, /@naba\/auth/);
+  assert.match(configWithAuth, /@nabasolution\/auth/);
 
   // Remove accounting: allowed, stored in removed[], filtered from config.
-  const removed = mutateProject("remove", ["@naba/accounting"], metaWithAuth, registry, preset);
-  assert.deepEqual(removed.removedPackages, ["@naba/accounting"]);
-  assert.ok(removed.removed.includes("@naba/accounting"));
+  const removed = mutateProject("remove", ["@nabasolution/accounting"], metaWithAuth, registry, preset);
+  assert.deepEqual(removed.removedPackages, ["@nabasolution/accounting"]);
+  assert.ok(removed.removed.includes("@nabasolution/accounting"));
   assert.ok(removed.warnings.some((warning) => warning.includes("preset")));
 
   const effective = applyRemovals(planWithAuth, removed.removed);
-  assert.ok(!effective.required.some((pkg) => pkg.name === "@naba/accounting"));
+  assert.ok(!effective.required.some((pkg) => pkg.name === "@nabasolution/accounting"));
   const ctxRemoved: RenderContext = {
     app: metaWithAuth.app,
     plan: effective,
@@ -255,15 +255,15 @@ test("add/remove mutations update modules, providers and regenerated config", ()
     providers: selectedProviders(effective, registry),
   };
   const configRemoved = renderNabaConfig(ctxRemoved);
-  assert.doesNotMatch(configRemoved, /@naba\/accounting/);
-  assert.match(configRemoved, /@naba\/auth/);
+  assert.doesNotMatch(configRemoved, /@nabasolution\/accounting/);
+  assert.match(configRemoved, /@nabasolution\/auth/);
 
   // Core/runtime cannot be removed.
-  assert.throws(() => mutateProject("remove", ["@naba/core"], meta, registry, preset), /required/);
+  assert.throws(() => mutateProject("remove", ["@nabasolution/core"], meta, registry, preset), /required/);
 
   // Planned/unknown packages are refused on add.
-  assert.throws(() => mutateProject("add", ["@naba/payroll"], meta, registry, preset), /not implemented|not in the registry/);
-  assert.throws(() => mutateProject("add", ["@naba/does-not-exist"], meta, registry, preset), /not in the registry/);
+  assert.throws(() => mutateProject("add", ["@nabasolution/payroll"], meta, registry, preset), /not implemented|not in the registry/);
+  assert.throws(() => mutateProject("add", ["@nabasolution/does-not-exist"], meta, registry, preset), /not in the registry/);
 });
 
 test("US provider map never leaks into BD metadata", () => {
@@ -279,7 +279,7 @@ test("adding and removing a provider package updates provider ids", () => {  con
   const preset = registry.getPreset("ecommerce");
   assert.ok(preset);
 
-  const added = mutateProject("add", ["@naba/email-resend"], meta, registry, preset);
+  const added = mutateProject("add", ["@nabasolution/email-resend"], meta, registry, preset);
   assert.deepEqual(added.addedProviders, ["resend"]);
   assert.ok(added.request.email?.includes("resend"));
 
@@ -288,17 +288,17 @@ test("adding and removing a provider package updates provider ids", () => {  con
     ...bdPlan(registry),
     required: [
       ...bdPlan(registry).required,
-      { name: "@naba/email-resend", version: "0.1.0", reason: "requested", kind: "required" as const },
+      { name: "@nabasolution/email-resend", version: "0.1.0", reason: "requested", kind: "required" as const },
     ],
   };
   const metaWithEmail = metadataFromPlan(withEmail, registry, { app: "demo", removed: [] });
-  assert.ok(metaWithEmail.modules.includes("@naba/email-resend"));
+  assert.ok(metaWithEmail.modules.includes("@nabasolution/email-resend"));
 
-  const removed = mutateProject("remove", ["@naba/email-resend"], metaWithEmail, registry, preset);
+  const removed = mutateProject("remove", ["@nabasolution/email-resend"], metaWithEmail, registry, preset);
   assert.deepEqual(removed.removedProviders, ["resend"]);
   assert.ok(!(removed.request.email ?? []).includes("resend"));
-  assert.ok(!(removed.request.modules ?? []).includes("@naba/email-resend"));
-  assert.ok(removed.removed.includes("@naba/email-resend"));
+  assert.ok(!(removed.request.modules ?? []).includes("@nabasolution/email-resend"));
+  assert.ok(removed.removed.includes("@nabasolution/email-resend"));
 });
 
 test("generate wires the postgres store and tax engine when the plan includes them", () => {
@@ -317,8 +317,8 @@ test("generate wires the postgres store and tax engine when the plan includes th
     assert.deepEqual(result.warnings, []);
 
     const server = read(join(dir, "src", "server.ts"));
-    assert.match(server, /import \{ createPostgresRuntime \} from "@naba\/database-postgres";/);
-    assert.match(server, /import \{ createTaxEngine \} from "@naba\/tax";/);
+    assert.match(server, /import \{ createPostgresRuntime \} from "@nabasolution\/database-postgres";/);
+    assert.match(server, /import \{ createTaxEngine \} from "@nabasolution\/tax";/);
     assert.match(server, /const runtime = config\.database\?\.provider === "postgresql"/);
     assert.match(server, /dataDir: process\.env\.NABA_DATA_DIR \?\? "\.naba\/data"/);
     assert.match(server, /connectionString: process\.env\.DATABASE_URL \|\| undefined/);
@@ -339,8 +339,8 @@ test("generate wires the postgres store and tax engine when the plan includes th
     assert.match(server, /await app\.close\(\);\n  \} finally \{\n    await runtime\?\.close\(\);/);
 
     const pkg = JSON.parse(read(join(dir, "package.json"))) as { dependencies: Record<string, string> };
-    assert.equal(pkg.dependencies["@naba/database-postgres"], "workspace:*");
-    assert.equal(pkg.dependencies["@naba/tax"], "workspace:*");
+    assert.equal(pkg.dependencies["@nabasolution/database-postgres"], "workspace:*");
+    assert.equal(pkg.dependencies["@nabasolution/tax"], "workspace:*");
 
     const env = read(join(dir, ".env.example"));
     assert.match(env, /NABA_DATA_DIR=\.naba\/data/);
@@ -371,7 +371,7 @@ test("generate wires the postgres store and tax engine when the plan includes th
         local: true,
         templatesRoot,
       });
-      assert.ok(fallback.warnings.some((warning) => warning.includes("@naba/database-postgres")));
+      assert.ok(fallback.warnings.some((warning) => warning.includes("@nabasolution/database-postgres")));
       assert.doesNotMatch(read(join(noStoreDir, "src", "server.ts")), /createPostgresRuntime/);
     } finally {
       rmSync(noStoreDir, { recursive: true, force: true });
@@ -390,8 +390,8 @@ test("generate uses OIDC guards when auth-oidc is installed", () => {
       ...base,
       required: [
         ...base.required,
-        { name: "@naba/auth", version: "0.1.0", reason: "auth", kind: "required" as const },
-        { name: "@naba/auth-oidc", version: "0.1.0", reason: "oidc", kind: "required" as const },
+        { name: "@nabasolution/auth", version: "0.1.0", reason: "auth", kind: "required" as const },
+        { name: "@nabasolution/auth-oidc", version: "0.1.0", reason: "oidc", kind: "required" as const },
       ],
     };
     generateProject({
@@ -403,7 +403,7 @@ test("generate uses OIDC guards when auth-oidc is installed", () => {
       templatesRoot,
     });
     const server = read(join(dir, "src", "server.ts"));
-    assert.match(server, /import \{ createOidcAuthorize, createOidcVerifier \} from "@naba\/auth-oidc";/);
+    assert.match(server, /import \{ createOidcAuthorize, createOidcVerifier \} from "@nabasolution\/auth-oidc";/);
     assert.match(server, /process\.env\.NABA_OIDC_ISSUER/);
     assert.match(server, /process\.env\.NABA_OIDC_AUDIENCE/);
     assert.match(server, /process\.env\.NABA_OIDC_JWKS_URI/);

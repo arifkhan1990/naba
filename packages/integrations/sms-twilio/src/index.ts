@@ -1,6 +1,6 @@
 // SANDBOX — deterministic, offline SMS adapter. Messages are queued, never sent.
 import { createHash } from "node:crypto";
-import type { SmsProvider } from "@naba/core";
+import type { SmsProvider } from "@nabasolution/core";
 
 export const twilioProvider: SmsProvider = {
   id: "twilio",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build installable tarballs for every publishable @naba/* package.
+ * Build installable tarballs for every publishable @nabasolution/* package.
  *
  * Uses `pnpm pack`, which rewrites `workspace:*` dependency ranges into real
  * versions — the same manifest npm would receive from `pnpm publish`. The
@@ -67,7 +67,7 @@ const lines = [
   "```bash",
   "mkdir naba-cli && cd naba-cli && npm init -y",
   ...packed
-    .filter((pkg) => pkg.name === "@naba/core" || pkg.name === "@naba/cli")
+    .filter((pkg) => pkg.name === "@nabasolution/core" || pkg.name === "@nabasolution/cli")
     .map((pkg) => `npm install ${join(outDir, pkg.tarball)}`),
   "npx naba --help",
   "```",

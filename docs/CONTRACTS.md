@@ -38,16 +38,16 @@ not all implemented. The registry must say which are `implemented` and which are
 ## 2. Repository layout (ownership)
 
 ```
-packages/core                 @naba/core            [backend-dev]
-packages/runtime              @naba/runtime         [team lead]
-packages/cli                  @naba/cli             [automation]
-packages/auth                 @naba/auth            [team lead]
-packages/commerce             @naba/commerce        [team lead]
-packages/inventory            @naba/inventory       [team lead]
-packages/payment              @naba/payment         [team lead]
-packages/accounting           @naba/accounting      [team lead]
-packages/countries/*          @naba/country-*       [backend-dev]
-packages/integrations/*       @naba/payment-*, etc. [backend-dev]
+packages/core                 @nabasolution/core            [backend-dev]
+packages/runtime              @nabasolution/runtime         [team lead]
+packages/cli                  @nabasolution/cli             [automation]
+packages/auth                 @nabasolution/auth            [team lead]
+packages/commerce             @nabasolution/commerce        [team lead]
+packages/inventory            @nabasolution/inventory       [team lead]
+packages/payment              @nabasolution/payment         [team lead]
+packages/accounting           @nabasolution/accounting      [team lead]
+packages/countries/*          @nabasolution/country-*       [backend-dev]
+packages/integrations/*       @nabasolution/payment-*, etc. [backend-dev]
 templates/base/**             project server scaffold [automation]
 templates/apps/web/**         React storefront       [frontend-dev]
 registry/catalog.json         generated registry      [backend-dev]
@@ -75,11 +75,11 @@ edit another package's files.
 - No external runtime dependencies for core/runtime/CLI/business packages.
   React/Vite dependencies are allowed only inside `templates/apps/web`.
 - Every public API is typed and exported from the package root.
-- Errors use `NabaError` from `@naba/core` with stable `code` strings.
+- Errors use `NabaError` from `@nabasolution/core` with stable `code` strings.
 - All money is integer **minor units** + ISO currency, handled through `Money`.
 - All timestamps are ISO strings. All IDs are prefixed (`ord_`, `pay_`, `inv_`).
 
-## 4. `@naba/core` public API (contract)
+## 4. `@nabasolution/core` public API (contract)
 
 ### 4.1 Types
 
@@ -172,7 +172,7 @@ export interface ProviderCatalogEntry {
   id: string;                     // "bkash"
   kind: "payment" | "shipping" | "sms" | "email";
   label: string;
-  package: string;                // "@naba/payment-bkash"
+  package: string;                // "@nabasolution/payment-bkash"
   exportName: string;             // "bkashProvider"
   countries: string[];
   sandbox: true;
@@ -279,14 +279,14 @@ export class NabaRegistry {
 
 1. Normalize country to uppercase, preset to lowercase.
 2. Errors for unknown country or preset.
-3. Base required: `@naba/core`, `@naba/runtime`.
+3. Base required: `@nabasolution/core`, `@nabasolution/runtime`.
 4. Add preset modules.
 5. Add explicit `request.modules`.
 6. Add country package (manifest `type === "country"` whose `naba.countries`
-   includes the code, or name `@naba/country-<lowercase>` when it exists).
-7. Add `@naba/database-<provider>` when that manifest exists
+   includes the code, or name `@nabasolution/country-<lowercase>` when it exists).
+7. Add `@nabasolution/database-<provider>` when that manifest exists
    (`memory`/`sqlite` may only warn).
-8. Add `@naba/frontend-<framework>` when framework is not `none` and manifest exists.
+8. Add `@nabasolution/frontend-<framework>` when framework is not `none` and manifest exists.
 9. Resolve providers: requested ids, else country defaults. Map each id via
    registry provider catalog to its package. Add selected provider packages.
    An explicitly requested provider that does not support the country is an
@@ -300,7 +300,7 @@ export class NabaRegistry {
 14. Deterministic: same input + registry => byte-identical plan ordering.
     Required list ordered by dependency order, then name. No duplicates.
 
-## 5. Runtime contract (`@naba/runtime`)
+## 5. Runtime contract (`@nabasolution/runtime`)
 
 ```ts
 export interface RouteDefinition {
@@ -365,7 +365,7 @@ Built-in routes:
 All factories return `NabaModule` objects and register services under these
 names: `"inventory"`, `"payments"`, `"commerce"`, `"accounting"`, `"auth"`.
 
-### 6.1 `@naba/inventory`
+### 6.1 `@nabasolution/inventory`
 
 ```ts
 export interface StockItem { sku: string; productId: string; name: string; quantity: number; reserved: number; }
@@ -392,7 +392,7 @@ Rules: reserve is atomic in-process (check-and-mutate before any await), throws
 `NabaError("INSUFFICIENT_STOCK", ...)` when any line is short. Emits
 `inventory.reserved`, `inventory.released`, `inventory.committed`.
 
-### 6.2 `@naba/payment`
+### 6.2 `@nabasolution/payment`
 
 Uses `PaymentProvider` from core. Default providers list is passed by caller.
 
@@ -416,7 +416,7 @@ export function createPaymentModule(options: { providers: PaymentProvider[] }): 
 Emits `payment.initiated`, `payment.succeeded`, `payment.refunded`.
 Unknown provider => `NabaError("PROVIDER_NOT_FOUND")`.
 
-### 6.3 `@naba/commerce`
+### 6.3 `@nabasolution/commerce`
 
 ```ts
 export interface ProductSeed { id: string; sku: string; name: string; description?: string; price: Money; image?: string; }
@@ -471,7 +471,7 @@ payment succeeds and inventory is committed. Tax from `country.tax.rate`, on the
 subtotal, rounded half-up to integer minor units. Shipping comes from the chosen
 `ShippingProvider.quote()`; if none, default 0.
 
-### 6.4 `@naba/accounting`
+### 6.4 `@nabasolution/accounting`
 
 ```ts
 export interface JournalLine { account: string; debit: number; credit: number; }
@@ -496,7 +496,7 @@ Posted journals are immutable. Unbalanced input throws `UNBALANCED_JOURNAL`.
 Route `GET /api/accounting/trial-balance` returns `{ rows, balanced, totalDebit,
 totalCredit, currency }`.
 
-### 6.5 `@naba/auth`
+### 6.5 `@nabasolution/auth`
 
 ```ts
 export function createAuthModule(options?: { secret?: string }): NabaModule & { service: AuthService };
@@ -512,7 +512,7 @@ Never store secrets in config. HMAC-SHA256 via `node:crypto`.
 
 ## 7. Provider adapter contract
 
-`@naba/core` exports:
+`@nabasolution/core` exports:
 
 ```ts
 export interface PaymentProvider {
@@ -548,29 +548,29 @@ Required adapter packages and export names:
 
 | Package | Export | Countries |
 | --- | --- | --- |
-| `@naba/payment-bkash` | `bkashProvider` | BD |
-| `@naba/payment-nagad` | `nagadProvider` | BD |
-| `@naba/payment-sslcommerz` | `sslcommerzProvider` | BD |
-| `@naba/payment-stripe` | `stripeProvider` | US, GB, CA, AE, SG, IN |
-| `@naba/payment-paypal` | `paypalProvider` | US, GB, CA, AE, SG, SA |
-| `@naba/payment-googlepay` | `googlePayProvider` | US, GB, CA, IN, SG |
-| `@naba/shipping-pathao` | `pathaoProvider` | BD |
-| `@naba/shipping-steadfast` | `steadfastProvider` | BD |
-| `@naba/shipping-usps` | `uspsProvider` | US |
-| `@naba/shipping-ups` | `upsProvider` | US, GB, CA, AE, IN, SG, SA |
-| `@naba/shipping-fedex` | `fedexProvider` | US, GB, CA, AE, IN, SG, SA |
-| `@naba/sms-bulksms` | `bulksmsProvider` | BD |
-| `@naba/sms-twilio` | `twilioProvider` | US, GB, CA, AE, IN, SG, SA, AU |
-| `@naba/email-resend` | `resendProvider` | * |
+| `@nabasolution/payment-bkash` | `bkashProvider` | BD |
+| `@nabasolution/payment-nagad` | `nagadProvider` | BD |
+| `@nabasolution/payment-sslcommerz` | `sslcommerzProvider` | BD |
+| `@nabasolution/payment-stripe` | `stripeProvider` | US, GB, CA, AE, SG, IN |
+| `@nabasolution/payment-paypal` | `paypalProvider` | US, GB, CA, AE, SG, SA |
+| `@nabasolution/payment-googlepay` | `googlePayProvider` | US, GB, CA, IN, SG |
+| `@nabasolution/shipping-pathao` | `pathaoProvider` | BD |
+| `@nabasolution/shipping-steadfast` | `steadfastProvider` | BD |
+| `@nabasolution/shipping-usps` | `uspsProvider` | US |
+| `@nabasolution/shipping-ups` | `upsProvider` | US, GB, CA, AE, IN, SG, SA |
+| `@nabasolution/shipping-fedex` | `fedexProvider` | US, GB, CA, AE, IN, SG, SA |
+| `@nabasolution/sms-bulksms` | `bulksmsProvider` | BD |
+| `@nabasolution/sms-twilio` | `twilioProvider` | US, GB, CA, AE, IN, SG, SA, AU |
+| `@nabasolution/email-resend` | `resendProvider` | * |
 
 Shipping quote amounts (minor units): pathao 7000 BDT, steadfast 6000 BDT,
 usps 599 USD, ups 899 USD, fedex 999 USD; other countries use provider-specific
-minor amounts. ETA 2–5 days. All packages depend on `@naba/core` and have a
+minor amounts. ETA 2–5 days. All packages depend on `@nabasolution/core` and have a
 manifest source of truth in `packages/core/src/catalog.ts` plus their own
 `naba.package.json` for reference.
 
 Country packages export `countryDefinition` and default. They are data-only,
-depend on `@naba/core` for the type.
+depend on `@nabasolution/core` for the type.
 
 ## 8. Registry content requirements
 
@@ -595,7 +595,7 @@ depend on `@naba/core` for the type.
 `registry/catalog.json` is generated from `getRegistry().data` by
 `node scripts/export-registry.mjs` (team-lead owned) and committed.
 
-## 9. CLI contract (`@naba/cli`)
+## 9. CLI contract (`@nabasolution/cli`)
 
 Binary: `naba` → `dist/src/index.js` with shebang. Zero runtime deps. All
 commands support `--help` and `--json` where sensible.
@@ -644,13 +644,13 @@ Behavior:
   imported statically by the selected provider's `exportName`):
 
 ```ts
-import { defineConfig } from "@naba/core";
-import { createApp } from "@naba/runtime";
-import { createInventoryModule } from "@naba/inventory";
-import { createPaymentModule } from "@naba/payment";
-import { createCommerceModule } from "@naba/commerce";
-import { createAccountingModule } from "@naba/accounting";
-import { bkashProvider } from "@naba/payment-bkash";
+import { defineConfig } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
+import { createInventoryModule } from "@nabasolution/inventory";
+import { createPaymentModule } from "@nabasolution/payment";
+import { createCommerceModule } from "@nabasolution/commerce";
+import { createAccountingModule } from "@nabasolution/accounting";
+import { bkashProvider } from "@nabasolution/payment-bkash";
 // ...
 const config = defineConfig({ /* ... */ });
 const inventory = createInventoryModule({ seed: seedStock });
@@ -664,7 +664,7 @@ if (isMain) await app.listen(config.runtime?.port ?? 3000);
 ```
 
 - `--local` (and automatic when generated inside this monorepo) writes
-  `"workspace:*"` for `@naba/*` dependencies. Otherwise writes `^0.1.0`.
+  `"workspace:*"` for `@nabasolution/*` dependencies. Otherwise writes `^0.1.0`.
   Always include `typescript`, `@types/node` devDeps and `tsx` for dev.
 - `naba ask`: offline deterministic planner first (keyword → domain/capability
   → packages, using the registry), prints a diff of required/optional additions.
@@ -724,7 +724,7 @@ Standalone Vite + React + TypeScript single-page storefront:
 - Styling: hand-written CSS, no UI library. Dark, modern, responsive. Accessible
   labels, keyboard-friendly cart/checkout, focus states.
 - `VITE_API_BASE` env fallback `http://localhost:3000`.
-- No secrets. No direct dependency on `@naba/*` packages.
+- No secrets. No direct dependency on `@nabasolution/*` packages.
 - README inside the template with run instructions.
 
 ## 12. Verification & reporting
@@ -743,7 +743,7 @@ v0.2 is a hardening milestone, not a production-certified release.
 ### 13.1 StateStore (persistence + database)
 
 ```ts
-// @naba/core
+// @nabasolution/core
 export interface StateStore {
   readonly provider: string;              // "memory" | "file" | "postgres"
   init(): Promise<void>;
@@ -754,11 +754,11 @@ export interface StateStore {
   close(): Promise<void>;
 }
 
-// @naba/persistence
+// @nabasolution/persistence
 export function createMemoryStateStore(): StateStore;
 export function createFileStateStore(options: { directory: string }): StateStore;
 
-// @naba/database-postgres
+// @nabasolution/database-postgres
 export function createPostgresStateStore(options?: {
   dataDir?: string;             // PGlite directory, default ".naba/data"
   connectionString?: string;    // when set, use `pg` against a real server
@@ -782,7 +782,7 @@ export function createPostgresStateStore(options?: {
   mutations schedule `store.save`, `stop()` awaits `store.flush()`. Omitting
   `store` keeps the v0.1 in-memory behaviour.
 
-### 13.2 Tax engine (`@naba/tax`)
+### 13.2 Tax engine (`@nabasolution/tax`)
 
 ```ts
 export function createTaxEngine(options?: {
@@ -816,7 +816,7 @@ interface TaxResult {
 - The header is **context, not authentication**: production needs a trusted
   gateway or identity layer to set tenant and user identity.
 
-### 13.4 RBAC / authorize (`@naba/auth`, `@naba/runtime`)
+### 13.4 RBAC / authorize (`@nabasolution/auth`, `@nabasolution/runtime`)
 
 ```ts
 export interface AuthService {
@@ -824,7 +824,7 @@ export interface AuthService {
   verify(token: string): Record<string, unknown>;
   authorize(token: string | undefined, requirement: { role?: string; permission?: string }): Record<string, unknown>;
 }
-// @naba/runtime
+// @nabasolution/runtime
 export function createAuthGuard(auth: AuthService, requirement: { role?: string; permission?: string }):
   (authorization: string | null | undefined) => Record<string, unknown>;
 // createApp({ config, modules, authorize? })   // optional pre-dispatch hook
@@ -896,7 +896,7 @@ Additive to sections 1–13, which remain valid. v0.3 closes the remaining
 *engineering* risks; product/external items stay out of scope. Verification:
 [V0.3-STATUS.md](V0.3-STATUS.md).
 
-### 14.1 OIDC SSO (`@naba/auth-oidc`)
+### 14.1 OIDC SSO (`@nabasolution/auth-oidc`)
 
 ```ts
 export function createOidcVerifier(options: {
@@ -931,7 +931,7 @@ interface OidcIdentity {
   `NABA_OIDC_AUDIENCE`, `NABA_OIDC_JWKS_URI` are set, admin guards use
   `createOidcAuthorize` (with `NABA_OIDC_TENANT_CLAIM` as a tenant-claim
   override); otherwise the HMAC path from §6.5/§13.4 applies unchanged.
-  `.env.example` carries the keys; `@naba/auth` depends on `@naba/auth-oidc`.
+  `.env.example` carries the keys; `@nabasolution/auth` depends on `@nabasolution/auth-oidc`.
 - Tests generate a key pair locally, serve a mock JWKS through `fetchImpl` and
   cover valid/wrong-audience/wrong-issuer/expired/tampered tokens, role and
   permission pass/fail, tenant claims and malformed headers — no network.
@@ -940,7 +940,7 @@ interface OidcIdentity {
   rejected; the HMAC endpoint is a dev/local facility. IdP provisioning and
   user lifecycle are not part of this contract.
 
-### 14.2 Postgres runtime + writer lease (`@naba/database-postgres`)
+### 14.2 Postgres runtime + writer lease (`@nabasolution/database-postgres`)
 
 ```ts
 export function createPostgresRuntime(options?: {
@@ -981,7 +981,7 @@ Tables created by `init`, recorded in `naba_migrations`:
   and passes `store`, `rateLimiter`, `auditSink` to `createApp`, closing them
   in `shutdown()`. Without a store, memory/file fallbacks apply.
 
-### 14.3 Injected rate limiter and audit sink (`@naba/runtime`)
+### 14.3 Injected rate limiter and audit sink (`@nabasolution/runtime`)
 
 ```ts
 export interface RateLimitDecision { allowed: boolean; retryAfter: number; remaining: number; limit: number; }
@@ -1004,7 +1004,7 @@ export function createApp(options: {
   `flush`/`close` on shutdown. When both a sink and `runtime.auditLog` are set,
   the sink wins. File/in-memory fallbacks are unchanged.
 
-### 14.4 Tax rules v2 (`@naba/tax`)
+### 14.4 Tax rules v2 (`@nabasolution/tax`)
 
 ```ts
 interface TaxRuleVersion {
@@ -1044,7 +1044,7 @@ naba ai generate "<request>" [--dry-run] [--yes] [--force] [--json]
 
 ### 14.6 Browser E2E (`e2e/`)
 
-- `@naba/e2e` package using `@playwright/test` (Chromium only); tests run
+- `@nabasolution/e2e` package using `@playwright/test` (Chromium only); tests run
   serially (`workers: 1`) because the example APIs share seeded stock.
 - Five tests across three specs: BD catalog → cart → quote → checkout →
   sandbox verify → confirmed order + journal; US state required, CA 7.25%
@@ -1080,7 +1080,7 @@ Additive to sections 1–14, which remain valid. v0.4 closes the remaining
 single-writer/RLS architecture boundary stay outside. Verification:
 [V0.4-STATUS.md](V0.4-STATUS.md).
 
-### 15.1 Chained audit + retention (`@naba/database-postgres`, migration v5)
+### 15.1 Chained audit + retention (`@nabasolution/database-postgres`, migration v5)
 
 ```ts
 interface PostgresRuntime {
@@ -1112,17 +1112,17 @@ interface AuditPurgeResult { archived: number; deleted: number; cutoff: string |
   duration, client key, tenant) — no bodies, tokens or PII. `flush()`/`close()`
   and the injected-sink contract from §14.3 are unchanged.
 
-### 15.2 Payment webhooks (`@naba/core`, `@naba/payment`, `@naba/commerce`)
+### 15.2 Payment webhooks (`@nabasolution/core`, `@nabasolution/payment`, `@nabasolution/commerce`)
 
 ```ts
-// @naba/core — optional, so sandbox/custom providers stay source-compatible
+// @nabasolution/core — optional, so sandbox/custom providers stay source-compatible
 interface PaymentProvider {
   // … existing members …
   verifyWebhook?(input: { headers: Record<string, string>; body: string }):
     Promise<{ providerReference: string; status: "succeeded" | "failed" }>;
 }
 
-// @naba/payment — public route, signature-verified, exempt from admin auth
+// @nabasolution/payment — public route, signature-verified, exempt from admin auth
 POST /api/webhooks/:provider  →  { received: true; duplicate: boolean; payment: PaymentRecord }
 ```
 
@@ -1141,7 +1141,7 @@ POST /api/webhooks/:provider  →  { received: true; duplicate: boolean; payment
   manual `/api/payments/:id/verify` does not double-confirm);
   `payment.failed` cancels the order and releases stock.
 
-### 15.3 Tax nexus + filing CSV (`@naba/tax`)
+### 15.3 Tax nexus + filing CSV (`@nabasolution/tax`)
 
 ```ts
 export function evaluateEconomicNexus(sales: TaxSale[], options: NexusEvaluatorOptions): NexusResult[];
@@ -1162,14 +1162,14 @@ export function renderTaxFilingCsv(input: TaxFilingExport): string;
 - Commerce quotes group lines by product `taxCategory` before calculating tax.
 - Neither function calls a tax authority — preparation only.
 
-### 15.4 OIDC-mode cleanup (`@naba/auth`, generated server)
+### 15.4 OIDC-mode cleanup (`@nabasolution/auth`, generated server)
 
 - Auth module option `tokenEndpoint: false`; the generated server also skips
   `POST /api/auth/token` automatically when all three of
   `NABA_OIDC_ISSUER`, `NABA_OIDC_AUDIENCE`, `NABA_OIDC_JWKS_URI` are set —
   and no longer requires `NABA_AUTH_ISSUER_KEY` in that mode.
 - **Partial configuration fails closed:** 1–2 of the 3 vars → boot error
-  ("set … together, or none"); OIDC env without `@naba/auth-oidc` installed →
+  ("set … together, or none"); OIDC env without `@nabasolution/auth-oidc` installed →
   boot error with the `naba add` hint.
 - JWKS URI must be `https:` (loopback `http` allowed, or explicit
   `NABA_ALLOW_INSECURE_OIDC=1`). Non-OIDC deployments keep the HMAC endpoint
@@ -1180,7 +1180,7 @@ export function renderTaxFilingCsv(input: TaxFilingExport): string;
 - `e2e/` Playwright config adds `firefox` and `webkit` projects alongside
   `chromium`; scripts: `test` (Chromium via `run.mjs`), `test:all` (all three
   engines), per-engine variants, `install:browsers`. The E2E package is
-  excluded from root `pnpm test` (`--filter '!@naba/e2e'`, unit scope).
+  excluded from root `pnpm test` (`--filter '!@nabasolution/e2e'`, unit scope).
   Five specs × three engines = **15 tests**; CI runs each engine as its own
   step with artifacts on failure. `e2e/README.md` documents limits (serial
   workers, engine-specific selectors).

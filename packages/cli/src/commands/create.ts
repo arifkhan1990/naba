@@ -8,7 +8,7 @@ import type {
   NabaRegistry,
   ProjectRequest,
   ProviderCatalogEntry,
-} from "@naba/core";
+} from "@nabasolution/core";
 import { type ParsedArgs, flagBool, flagString, splitList } from "../args.js";
 import { CliError } from "../errors.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";
@@ -239,7 +239,7 @@ export function nextSteps(appName: string, targetDir: string, local: boolean, we
     lines.push("  This project uses workspace:* dependencies. Run installs from the monorepo root.");
   } else {
     lines.push("");
-    lines.push(`  Dependencies install @naba/* v${frameworkVersion()} from npm.`);
+    lines.push(`  Dependencies install @nabasolution/* v${frameworkVersion()} from npm.`);
     lines.push("  Inside the NABA monorepo, re-run with --local to use workspace packages.");
   }
   lines.push("");

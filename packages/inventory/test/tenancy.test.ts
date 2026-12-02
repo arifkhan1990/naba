@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { DEFAULT_TENANT, defineConfig, NabaError } from "@naba/core";
-import type { EventBus, Logger, NabaModule } from "@naba/core";
-import { createApp } from "@naba/runtime";
+import { DEFAULT_TENANT, defineConfig, NabaError } from "@nabasolution/core";
+import type { EventBus, Logger, NabaModule } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
 import { createInventoryModule } from "../src/index.js";
 import { createDurableStore } from "./durable-store.js";
 

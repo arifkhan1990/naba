@@ -1,4 +1,4 @@
-import type { StateStore } from "@naba/core";
+import type { StateStore } from "@nabasolution/core";
 
 /**
  * Durable in-memory StateStore for module-level restart tests.

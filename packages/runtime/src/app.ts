@@ -6,7 +6,7 @@ import {
   getRegistry,
   NabaError,
   normalizeTenantId
-} from "@naba/core";
+} from "@nabasolution/core";
 import type {
   Logger,
   ModuleContext,
@@ -15,7 +15,7 @@ import type {
   NabaRequest,
   RouteDefinition,
   ServiceRegistry
-} from "@naba/core";
+} from "@nabasolution/core";
 import { AuditLogger } from "./audit.js";
 import type { AuditEntry, AuditSink } from "./audit.js";
 import { MetricsRegistry } from "./metrics.js";

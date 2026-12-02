@@ -1,5 +1,5 @@
 {
-  "name": "@naba/email-resend",
+  "name": "@nabasolution/email-resend",
   "version": "0.1.0",
   "description": "Resend sandbox transactional email adapter.",
   "keywords": [
@@ -45,7 +45,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

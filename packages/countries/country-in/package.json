@@ -1,5 +1,5 @@
 {
-  "name": "@naba/country-in",
+  "name": "@nabasolution/country-in",
   "version": "0.1.0",
   "description": "India country pack: INR, en-IN, GST 18%.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

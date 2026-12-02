@@ -57,7 +57,7 @@ test("domain graph is internally consistent (deps exist, 1-4 packages, 4-8 capab
       assert.ok(ids.has(dependency), `${domain.id} depends on missing domain ${dependency}`);
     }
     for (const pkg of domain.packages) {
-      assert.match(pkg, /^@naba\//, `${domain.id} package name ${pkg}`);
+      assert.match(pkg, /^@nabasolution\//, `${domain.id} package name ${pkg}`);
     }
   }
 });
@@ -119,47 +119,47 @@ test("package type counts match the workspace layout", () => {
 
 test("v0.2 backend and tax packages are registered and wired into commerce", () => {
   const registry = getRegistry();
-  const persistence = registry.getPackage("@naba/persistence");
+  const persistence = registry.getPackage("@nabasolution/persistence");
   assert.ok(persistence);
   assert.equal(persistence.naba.implemented, true);
   assert.equal(persistence.naba.type, "backend");
   assert.equal(persistence.naba.maturity, "stable");
 
-  const postgres = registry.getPackage("@naba/database-postgres");
+  const postgres = registry.getPackage("@nabasolution/database-postgres");
   assert.ok(postgres);
   assert.equal(postgres.naba.implemented, true);
   assert.equal(postgres.naba.type, "backend");
-  assert.equal(postgres.naba.dependencies?.["@naba/persistence"], "^0.1.0");
+  assert.equal(postgres.naba.dependencies?.["@nabasolution/persistence"], "^0.1.0");
 
-  const tax = registry.getPackage("@naba/tax");
+  const tax = registry.getPackage("@nabasolution/tax");
   assert.ok(tax);
   assert.equal(tax.naba.implemented, true);
   assert.equal(tax.naba.type, "business-capability");
   assert.notEqual(tax.naba.maturity, "planned");
 
-  const commerce = registry.getPackage("@naba/commerce");
-  assert.equal(commerce?.naba.dependencies?.["@naba/tax"], "^0.1.0");
+  const commerce = registry.getPackage("@nabasolution/commerce");
+  assert.equal(commerce?.naba.dependencies?.["@nabasolution/tax"], "^0.1.0");
 
   const plan = resolveInstallPlan({ country: "BD", preset: "ecommerce" });
-  assert.ok(plan.required.some((entry) => entry.name === "@naba/tax"), "commerce plan includes tax");
+  assert.ok(plan.required.some((entry) => entry.name === "@nabasolution/tax"), "commerce plan includes tax");
   assert.ok(plan.capabilities.includes("tax.calculate"));
 });
 
 test("v0.3 OIDC package is registered and installed with auth", () => {
   const registry = getRegistry();
-  const oidc = registry.getPackage("@naba/auth-oidc");
+  const oidc = registry.getPackage("@nabasolution/auth-oidc");
   assert.ok(oidc);
   assert.equal(oidc.naba.implemented, true);
   assert.equal(oidc.naba.type, "security");
   assert.notEqual(oidc.naba.maturity, "planned");
   assert.ok(oidc.naba.provides?.includes("auth.oidc"));
 
-  const auth = registry.getPackage("@naba/auth");
-  assert.equal(auth?.naba.dependencies?.["@naba/auth-oidc"], "^0.1.0");
+  const auth = registry.getPackage("@nabasolution/auth");
+  assert.equal(auth?.naba.dependencies?.["@nabasolution/auth-oidc"], "^0.1.0");
 
   const plan = resolveInstallPlan({ country: "BD", preset: "ecommerce" });
   assert.ok(
-    plan.required.some((entry) => entry.name === "@naba/auth-oidc"),
+    plan.required.some((entry) => entry.name === "@nabasolution/auth-oidc"),
     "auth-based plans install the OIDC verifier"
   );
   assert.ok(plan.capabilities.includes("auth.oidc"));
@@ -208,7 +208,7 @@ test("getRegistry returns a stable singleton", () => {
 
 test("searchPackages matches names, capabilities and descriptions", () => {
   const registry = getRegistry();
-  assert.ok(registry.searchPackages("bkash").some((pkg) => pkg.name === "@naba/payment-bkash"));
-  assert.ok(registry.searchPackages("trial-balance").some((pkg) => pkg.name === "@naba/accounting"));
-  assert.ok(registry.searchPackages("bangladesh").some((pkg) => pkg.name === "@naba/country-bd"));
+  assert.ok(registry.searchPackages("bkash").some((pkg) => pkg.name === "@nabasolution/payment-bkash"));
+  assert.ok(registry.searchPackages("trial-balance").some((pkg) => pkg.name === "@nabasolution/accounting"));
+  assert.ok(registry.searchPackages("bangladesh").some((pkg) => pkg.name === "@nabasolution/country-bd"));
 });

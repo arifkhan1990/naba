@@ -1,5 +1,5 @@
 {
-  "name": "@naba/persistence",
+  "name": "@nabasolution/persistence",
   "version": "0.1.0",
   "description": "StateStore implementations: in-memory and atomic JSON files.",
   "keywords": [
@@ -42,7 +42,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

@@ -1,6 +1,6 @@
 // SANDBOX — deterministic, offline email adapter. Messages are queued, never sent.
 import { createHash } from "node:crypto";
-import type { EmailProvider } from "@naba/core";
+import type { EmailProvider } from "@nabasolution/core";
 
 export const resendProvider: EmailProvider = {
   id: "resend",

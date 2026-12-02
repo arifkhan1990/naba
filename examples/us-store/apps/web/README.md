@@ -1,7 +1,7 @@
 # NABA Storefront Template
 
 Standalone **Vite + React 19 + TypeScript** storefront for NABA v0.2. It talks
-only to the HTTP API exposed by the NABA runtime — there are no `@naba/*`
+only to the HTTP API exposed by the NABA runtime — there are no `@nabasolution/*`
 imports, no UI library, and no external fonts.
 
 ## Requirements
@@ -136,7 +136,7 @@ For every other country (Bangladesh included) the field is not rendered and no
 `/api/meta` is treated tolerantly: app/country may be objects or codes, modules
 may be strings or `{ name }` objects, and payment/shipping providers may appear
 under `providers`, `integrations`, `payments`/`shipping`, the country definition,
-or be derived from installed module names such as `@naba/payment-bkash`.
+or be derived from installed module names such as `@nabasolution/payment-bkash`.
 Explicit provider labels win over generated titles.
 
 Errors are expected as `{ "error": { "code": "...", "message": "..." } }` and

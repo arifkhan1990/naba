@@ -1,7 +1,7 @@
 /** `naba business` — domain catalog exploration and consistency checks. */
 
 import { join } from "node:path";
-import type { DomainCatalogEntry, NabaRegistry, PackageManifest } from "@naba/core";
+import type { DomainCatalogEntry, NabaRegistry, PackageManifest } from "@nabasolution/core";
 import { type ParsedArgs, flagBool } from "../args.js";
 import { CliError } from "../errors.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";

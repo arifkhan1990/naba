@@ -1,5 +1,5 @@
 {
-  "name": "@naba/email-resend",
+  "name": "@nabasolution/email-resend",
   "version": "0.1.0",
   "description": "Resend sandbox transactional email adapter.",
   "naba": {
@@ -13,7 +13,7 @@
     "maturity": "beta",
     "implemented": true,
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "email.resend"

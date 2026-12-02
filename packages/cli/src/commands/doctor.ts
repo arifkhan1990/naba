@@ -1,7 +1,7 @@
 /** `naba doctor` — environment, registry, project and dependency health. */
 
 import { join } from "node:path";
-import { validateConfig, type NabaConfig } from "@naba/core";
+import { validateConfig, type NabaConfig } from "@nabasolution/core";
 import { type ParsedArgs, flagBool } from "../args.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";
 import { exists, findRepoRoot } from "../fsutil.js";
@@ -59,30 +59,30 @@ export function runDoctorChecks(ctx: CommandContext): DoctorCheck[] {
     });
   }
 
-  const corePath = resolveModule("@naba/core");
+  const corePath = resolveModule("@nabasolution/core");
   checks.push({
     name: "core",
     status: corePath ? "ok" : "fail",
-    detail: corePath ?? "@naba/core is not resolvable from the CLI",
+    detail: corePath ?? "@nabasolution/core is not resolvable from the CLI",
   });
 
   const repoRoot = findRepoRoot(ctx.cwd);
-  const runtimePath = resolveModule("@naba/runtime");
+  const runtimePath = resolveModule("@nabasolution/runtime");
   const runtimeWorkspace =
     repoRoot !== undefined && exists(join(repoRoot, "packages", "runtime", "package.json"));
   const runtimeInstalled =
     projectDir !== undefined &&
-    exists(join(projectDir, "node_modules", "@naba", "runtime", "package.json"));
+    exists(join(projectDir, "node_modules", "@nabasolution", "runtime", "package.json"));
   checks.push({
     name: "runtime",
     status: runtimePath || runtimeWorkspace || runtimeInstalled ? "ok" : "fail",
     detail:
       runtimePath ??
       (runtimeInstalled
-        ? join(projectDir ?? "", "node_modules", "@naba", "runtime")
+        ? join(projectDir ?? "", "node_modules", "@nabasolution", "runtime")
         : runtimeWorkspace
           ? "workspace package packages/runtime"
-          : "@naba/runtime is missing"),
+          : "@nabasolution/runtime is missing"),
   });
 
   if (!projectDir) {

@@ -1,5 +1,5 @@
-import { money, NabaError } from "@naba/core";
-import type { Money } from "@naba/core";
+import { money, NabaError } from "@nabasolution/core";
+import type { Money } from "@nabasolution/core";
 
 export interface EconomicNexusThreshold {
   country: string;

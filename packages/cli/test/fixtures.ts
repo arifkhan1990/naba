@@ -11,8 +11,8 @@ import type {
   Registry,
   ResolvedPackage,
   SolutionPreset,
-} from "@naba/core";
-import { createRegistry } from "@naba/core";
+} from "@nabasolution/core";
+import { createRegistry } from "@nabasolution/core";
 
 export const BD: CountryDefinition = {
   code: "BD",
@@ -72,97 +72,97 @@ function pkg(
 }
 
 const packages: PackageManifest[] = [
-  pkg("@naba/core", "core", "Core contracts"),
-  pkg("@naba/runtime", "runtime", "Runtime", { dependencies: { "@naba/core": "^0.1.0" } }),
-  pkg("@naba/cli", "devtool", "CLI", { dependencies: { "@naba/core": "^0.1.0" } }),
-  pkg("@naba/inventory", "business-domain", "Inventory", {
-    dependencies: { "@naba/core": "^0.1.0" },
+  pkg("@nabasolution/core", "core", "Core contracts"),
+  pkg("@nabasolution/runtime", "runtime", "Runtime", { dependencies: { "@nabasolution/core": "^0.1.0" } }),
+  pkg("@nabasolution/cli", "devtool", "CLI", { dependencies: { "@nabasolution/core": "^0.1.0" } }),
+  pkg("@nabasolution/inventory", "business-domain", "Inventory", {
+    dependencies: { "@nabasolution/core": "^0.1.0" },
     provides: ["inventory.stock"],
   }),
-  pkg("@naba/payment", "business-domain", "Payments", {
-    dependencies: { "@naba/core": "^0.1.0" },
+  pkg("@nabasolution/payment", "business-domain", "Payments", {
+    dependencies: { "@nabasolution/core": "^0.1.0" },
     provides: ["payment.intents"],
   }),
-  pkg("@naba/commerce", "business-domain", "Commerce", {
-    dependencies: { "@naba/core": "^0.1.0", "@naba/inventory": "^0.1.0", "@naba/payment": "^0.1.0" },
+  pkg("@nabasolution/commerce", "business-domain", "Commerce", {
+    dependencies: { "@nabasolution/core": "^0.1.0", "@nabasolution/inventory": "^0.1.0", "@nabasolution/payment": "^0.1.0" },
     provides: ["commerce.orders"],
   }),
-  pkg("@naba/accounting", "business-domain", "Accounting", {
-    dependencies: { "@naba/core": "^0.1.0" },
+  pkg("@nabasolution/accounting", "business-domain", "Accounting", {
+    dependencies: { "@nabasolution/core": "^0.1.0" },
     provides: ["accounting.ledger"],
   }),
-  pkg("@naba/auth", "security", "Auth", {
-    dependencies: { "@naba/core": "^0.1.0" },
+  pkg("@nabasolution/auth", "security", "Auth", {
+    dependencies: { "@nabasolution/core": "^0.1.0" },
     provides: ["auth.tokens"],
   }),
-  pkg("@naba/auth-oidc", "security", "OIDC verifier", {
-    dependencies: { "@naba/core": "^0.1.0" },
+  pkg("@nabasolution/auth-oidc", "security", "OIDC verifier", {
+    dependencies: { "@nabasolution/core": "^0.1.0" },
     provides: ["auth.oidc"],
   }),
-  pkg("@naba/subscriptions", "business-domain", "Subscriptions (planned)", {
+  pkg("@nabasolution/subscriptions", "business-domain", "Subscriptions (planned)", {
     maturity: "planned",
     implemented: false,
     provides: ["billing.recurring"],
   }),
-  pkg("@naba/payroll", "business-domain", "Payroll (planned)", {
+  pkg("@nabasolution/payroll", "business-domain", "Payroll (planned)", {
     maturity: "planned",
     implemented: false,
     provides: ["hr.payroll"],
   }),
-  pkg("@naba/database-sqlite", "backend", "SQLite", { dependencies: { "@naba/core": "^0.1.0" } }),
-  pkg("@naba/database-postgres", "backend", "PostgreSQL state store", {
-    dependencies: { "@naba/core": "^0.1.0", "@naba/persistence": "^0.1.0" },
+  pkg("@nabasolution/database-sqlite", "backend", "SQLite", { dependencies: { "@nabasolution/core": "^0.1.0" } }),
+  pkg("@nabasolution/database-postgres", "backend", "PostgreSQL state store", {
+    dependencies: { "@nabasolution/core": "^0.1.0", "@nabasolution/persistence": "^0.1.0" },
   }),
-  pkg("@naba/persistence", "backend", "State store primitives", {
-    dependencies: { "@naba/core": "^0.1.0" },
+  pkg("@nabasolution/persistence", "backend", "State store primitives", {
+    dependencies: { "@nabasolution/core": "^0.1.0" },
   }),
-  pkg("@naba/tax", "backend", "Tax engine", { dependencies: { "@naba/core": "^0.1.0" } }),
-  pkg("@naba/country-bd", "country", "Bangladesh pack", {
+  pkg("@nabasolution/tax", "backend", "Tax engine", { dependencies: { "@nabasolution/core": "^0.1.0" } }),
+  pkg("@nabasolution/country-bd", "country", "Bangladesh pack", {
     countries: ["BD"],
-    dependencies: { "@naba/core": "^0.1.0" },
+    dependencies: { "@nabasolution/core": "^0.1.0" },
   }),
-  pkg("@naba/country-us", "country", "US pack", {
+  pkg("@nabasolution/country-us", "country", "US pack", {
     countries: ["US"],
-    dependencies: { "@naba/core": "^0.1.0" },
+    dependencies: { "@nabasolution/core": "^0.1.0" },
   }),
-  pkg("@naba/payment-bkash", "integration", "bKash", { countries: ["BD"] }),
-  pkg("@naba/payment-nagad", "integration", "Nagad", { countries: ["BD"] }),
-  pkg("@naba/payment-sslcommerz", "integration", "SSLCommerz", { countries: ["BD"] }),
-  pkg("@naba/payment-stripe", "integration", "Stripe", { countries: ["US", "GB"] }),
-  pkg("@naba/payment-paypal", "integration", "PayPal", { countries: ["US", "GB"] }),
-  pkg("@naba/payment-googlepay", "integration", "Google Pay", { countries: ["US", "GB"] }),
-  pkg("@naba/shipping-pathao", "integration", "Pathao", { countries: ["BD"] }),
-  pkg("@naba/shipping-steadfast", "integration", "Steadfast", { countries: ["BD"] }),
-  pkg("@naba/shipping-usps", "integration", "USPS", { countries: ["US"] }),
-  pkg("@naba/shipping-ups", "integration", "UPS", { countries: ["US"] }),
-  pkg("@naba/shipping-fedex", "integration", "FedEx", { countries: ["US"] }),
-  pkg("@naba/sms-bulksms", "integration", "BulkSMS BD", { countries: ["BD"] }),
-  pkg("@naba/sms-twilio", "integration", "Twilio", { countries: ["US"] }),
-  pkg("@naba/email-resend", "integration", "Resend", { countries: ["*"] }),
+  pkg("@nabasolution/payment-bkash", "integration", "bKash", { countries: ["BD"] }),
+  pkg("@nabasolution/payment-nagad", "integration", "Nagad", { countries: ["BD"] }),
+  pkg("@nabasolution/payment-sslcommerz", "integration", "SSLCommerz", { countries: ["BD"] }),
+  pkg("@nabasolution/payment-stripe", "integration", "Stripe", { countries: ["US", "GB"] }),
+  pkg("@nabasolution/payment-paypal", "integration", "PayPal", { countries: ["US", "GB"] }),
+  pkg("@nabasolution/payment-googlepay", "integration", "Google Pay", { countries: ["US", "GB"] }),
+  pkg("@nabasolution/shipping-pathao", "integration", "Pathao", { countries: ["BD"] }),
+  pkg("@nabasolution/shipping-steadfast", "integration", "Steadfast", { countries: ["BD"] }),
+  pkg("@nabasolution/shipping-usps", "integration", "USPS", { countries: ["US"] }),
+  pkg("@nabasolution/shipping-ups", "integration", "UPS", { countries: ["US"] }),
+  pkg("@nabasolution/shipping-fedex", "integration", "FedEx", { countries: ["US"] }),
+  pkg("@nabasolution/sms-bulksms", "integration", "BulkSMS BD", { countries: ["BD"] }),
+  pkg("@nabasolution/sms-twilio", "integration", "Twilio", { countries: ["US"] }),
+  pkg("@nabasolution/email-resend", "integration", "Resend", { countries: ["*"] }),
 ];
 
 const providers: ProviderCatalogEntry[] = [
-  { id: "bkash", kind: "payment", label: "bKash", package: "@naba/payment-bkash", exportName: "bkashProvider", countries: ["BD"], sandbox: true },
-  { id: "nagad", kind: "payment", label: "Nagad", package: "@naba/payment-nagad", exportName: "nagadProvider", countries: ["BD"], sandbox: true },
-  { id: "sslcommerz", kind: "payment", label: "SSLCommerz", package: "@naba/payment-sslcommerz", exportName: "sslcommerzProvider", countries: ["BD"], sandbox: true },
-  { id: "stripe", kind: "payment", label: "Stripe", package: "@naba/payment-stripe", exportName: "stripeProvider", countries: ["US", "GB"], sandbox: true },
-  { id: "paypal", kind: "payment", label: "PayPal", package: "@naba/payment-paypal", exportName: "paypalProvider", countries: ["US", "GB"], sandbox: true },
-  { id: "googlepay", kind: "payment", label: "Google Pay", package: "@naba/payment-googlepay", exportName: "googlePayProvider", countries: ["US", "GB"], sandbox: true },
-  { id: "pathao", kind: "shipping", label: "Pathao", package: "@naba/shipping-pathao", exportName: "pathaoProvider", countries: ["BD"], sandbox: true },
-  { id: "steadfast", kind: "shipping", label: "Steadfast", package: "@naba/shipping-steadfast", exportName: "steadfastProvider", countries: ["BD"], sandbox: true },
-  { id: "usps", kind: "shipping", label: "USPS", package: "@naba/shipping-usps", exportName: "uspsProvider", countries: ["US"], sandbox: true },
-  { id: "ups", kind: "shipping", label: "UPS", package: "@naba/shipping-ups", exportName: "upsProvider", countries: ["US"], sandbox: true },
-  { id: "fedex", kind: "shipping", label: "FedEx", package: "@naba/shipping-fedex", exportName: "fedexProvider", countries: ["US"], sandbox: true },
-  { id: "bulksms", kind: "sms", label: "BulkSMS BD", package: "@naba/sms-bulksms", exportName: "bulksmsProvider", countries: ["BD"], sandbox: true },
-  { id: "twilio", kind: "sms", label: "Twilio", package: "@naba/sms-twilio", exportName: "twilioProvider", countries: ["US"], sandbox: true },
-  { id: "resend", kind: "email", label: "Resend", package: "@naba/email-resend", exportName: "resendProvider", countries: ["*"], sandbox: true },
+  { id: "bkash", kind: "payment", label: "bKash", package: "@nabasolution/payment-bkash", exportName: "bkashProvider", countries: ["BD"], sandbox: true },
+  { id: "nagad", kind: "payment", label: "Nagad", package: "@nabasolution/payment-nagad", exportName: "nagadProvider", countries: ["BD"], sandbox: true },
+  { id: "sslcommerz", kind: "payment", label: "SSLCommerz", package: "@nabasolution/payment-sslcommerz", exportName: "sslcommerzProvider", countries: ["BD"], sandbox: true },
+  { id: "stripe", kind: "payment", label: "Stripe", package: "@nabasolution/payment-stripe", exportName: "stripeProvider", countries: ["US", "GB"], sandbox: true },
+  { id: "paypal", kind: "payment", label: "PayPal", package: "@nabasolution/payment-paypal", exportName: "paypalProvider", countries: ["US", "GB"], sandbox: true },
+  { id: "googlepay", kind: "payment", label: "Google Pay", package: "@nabasolution/payment-googlepay", exportName: "googlePayProvider", countries: ["US", "GB"], sandbox: true },
+  { id: "pathao", kind: "shipping", label: "Pathao", package: "@nabasolution/shipping-pathao", exportName: "pathaoProvider", countries: ["BD"], sandbox: true },
+  { id: "steadfast", kind: "shipping", label: "Steadfast", package: "@nabasolution/shipping-steadfast", exportName: "steadfastProvider", countries: ["BD"], sandbox: true },
+  { id: "usps", kind: "shipping", label: "USPS", package: "@nabasolution/shipping-usps", exportName: "uspsProvider", countries: ["US"], sandbox: true },
+  { id: "ups", kind: "shipping", label: "UPS", package: "@nabasolution/shipping-ups", exportName: "upsProvider", countries: ["US"], sandbox: true },
+  { id: "fedex", kind: "shipping", label: "FedEx", package: "@nabasolution/shipping-fedex", exportName: "fedexProvider", countries: ["US"], sandbox: true },
+  { id: "bulksms", kind: "sms", label: "BulkSMS BD", package: "@nabasolution/sms-bulksms", exportName: "bulksmsProvider", countries: ["BD"], sandbox: true },
+  { id: "twilio", kind: "sms", label: "Twilio", package: "@nabasolution/sms-twilio", exportName: "twilioProvider", countries: ["US"], sandbox: true },
+  { id: "resend", kind: "email", label: "Resend", package: "@nabasolution/email-resend", exportName: "resendProvider", countries: ["*"], sandbox: true },
 ];
 
 const ecommerce: SolutionPreset = {
   id: "ecommerce",
   name: "E-commerce",
   description: "Storefront, catalog, stock, payments and ledger",
-  modules: ["@naba/inventory", "@naba/payment", "@naba/commerce", "@naba/accounting"],
+  modules: ["@nabasolution/inventory", "@nabasolution/payment", "@nabasolution/commerce", "@nabasolution/accounting"],
   optional: ["subscriptions"],
 };
 
@@ -173,9 +173,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Sales",
     description: "Catalog, carts, checkout and orders",
     status: "implemented",
-    packages: ["@naba/commerce"],
+    packages: ["@nabasolution/commerce"],
     capabilities: ["commerce.orders", "commerce.catalog"],
-    dependencies: ["@naba/inventory", "@naba/payment"],
+    dependencies: ["@nabasolution/inventory", "@nabasolution/payment"],
     countries: ["*"],
   },
   {
@@ -184,9 +184,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Operations",
     description: "Stock levels, reservations and restocking",
     status: "implemented",
-    packages: ["@naba/inventory"],
+    packages: ["@nabasolution/inventory"],
     capabilities: ["inventory.stock"],
-    dependencies: ["@naba/core"],
+    dependencies: ["@nabasolution/core"],
     countries: ["*"],
   },
   {
@@ -195,9 +195,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Finance",
     description: "Payment intents, verification and refunds",
     status: "implemented",
-    packages: ["@naba/payment"],
+    packages: ["@nabasolution/payment"],
     capabilities: ["payment.intents"],
-    dependencies: ["@naba/core"],
+    dependencies: ["@nabasolution/core"],
     countries: ["*"],
   },
   {
@@ -206,9 +206,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Finance",
     description: "Journals and trial balance",
     status: "implemented",
-    packages: ["@naba/accounting"],
+    packages: ["@nabasolution/accounting"],
     capabilities: ["accounting.ledger"],
-    dependencies: ["@naba/core"],
+    dependencies: ["@nabasolution/core"],
     countries: ["*"],
   },
   {
@@ -217,9 +217,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Security",
     description: "Signed tokens and API auth",
     status: "implemented",
-    packages: ["@naba/auth"],
+    packages: ["@nabasolution/auth"],
     capabilities: ["auth.tokens"],
-    dependencies: ["@naba/core"],
+    dependencies: ["@nabasolution/core"],
     countries: ["*"],
   },
   {
@@ -228,9 +228,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Finance",
     description: "Recurring billing and subscription plans",
     status: "planned",
-    packages: ["@naba/subscriptions"],
+    packages: ["@nabasolution/subscriptions"],
     capabilities: ["billing.recurring"],
-    dependencies: ["@naba/payment"],
+    dependencies: ["@nabasolution/payment"],
     countries: ["*"],
   },
   {
@@ -239,9 +239,9 @@ const domains: DomainCatalogEntry[] = [
     group: "People",
     description: "Salaries, payslips and payroll runs",
     status: "planned",
-    packages: ["@naba/payroll"],
+    packages: ["@nabasolution/payroll"],
     capabilities: ["hr.payroll"],
-    dependencies: ["@naba/core"],
+    dependencies: ["@nabasolution/core"],
     countries: ["*"],
   },
   {
@@ -250,9 +250,9 @@ const domains: DomainCatalogEntry[] = [
     group: "Sales",
     description: "Contacts, pipelines and customer activity",
     status: "planned",
-    packages: ["@naba/crm"],
+    packages: ["@nabasolution/crm"],
     capabilities: ["crm.pipeline"],
-    dependencies: ["@naba/core"],
+    dependencies: ["@nabasolution/core"],
     countries: ["*"],
   },
 ];
@@ -287,19 +287,19 @@ function planFor(
   sms: string[],
   registry: NabaRegistry
 ): InstallPlan {
-  const countryPackage = country.code === "BD" ? "@naba/country-bd" : "@naba/country-us";
+  const countryPackage = country.code === "BD" ? "@nabasolution/country-bd" : "@nabasolution/country-us";
   const providerPackages = [...payments, ...shipping, ...sms].map(
     (id) => registry.getProvider(id)?.package ?? id
   );
   const names = [
-    "@naba/core",
-    "@naba/runtime",
+    "@nabasolution/core",
+    "@nabasolution/runtime",
     countryPackage,
-    "@naba/inventory",
-    "@naba/payment",
+    "@nabasolution/inventory",
+    "@nabasolution/payment",
     ...payments.map((id) => registry.getProvider(id)?.package).filter((value): value is string => Boolean(value)),
-    "@naba/accounting",
-    "@naba/commerce",
+    "@nabasolution/accounting",
+    "@nabasolution/commerce",
     ...shipping.map((id) => registry.getProvider(id)?.package).filter((value): value is string => Boolean(value)),
     ...sms.map((id) => registry.getProvider(id)?.package).filter((value): value is string => Boolean(value)),
   ];
@@ -339,7 +339,7 @@ export function usPlan(registry: NabaRegistry = fixtureRegistry()): InstallPlan 
 
 /** The same plan plus the v0.2 persistence and tax packages. */
 export function withPersistence(plan: InstallPlan, registry: NabaRegistry): InstallPlan {
-  const names = ["@naba/database-postgres", "@naba/tax"];
+  const names = ["@nabasolution/database-postgres", "@nabasolution/tax"];
   const extra = names
     .filter((name) => !plan.required.some((pkg) => pkg.name === name))
     .map((name) => ({

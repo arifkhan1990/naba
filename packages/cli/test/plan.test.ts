@@ -48,6 +48,6 @@ test("plan summary lists required packages with reasons", () => {
   const plan = bdPlan(registry);
   const text = formatPlan(style, plan, { providers: selectedProviders(plan, registry) });
   assert.match(text, /Required packages \([\d]+\)/);
-  assert.match(text, /@naba\/core/);
-  assert.match(text, /@naba\/country-bd/);
+  assert.match(text, /@nabasolution\/core/);
+  assert.match(text, /@nabasolution\/country-bd/);
 });

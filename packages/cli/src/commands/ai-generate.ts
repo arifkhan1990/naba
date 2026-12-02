@@ -7,7 +7,7 @@
  * `--yes` and without `--dry-run`.
  */
 
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 import { type ParsedArgs, flagBool } from "../args.js";
 import { CliError } from "../errors.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";

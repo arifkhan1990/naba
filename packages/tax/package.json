@@ -1,5 +1,5 @@
 {
-  "name": "@naba/tax",
+  "name": "@nabasolution/tax",
   "version": "0.1.0",
   "description": "Country and region tax engine with inclusive/exclusive rates.",
   "keywords": [
@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

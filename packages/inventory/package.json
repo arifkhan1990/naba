@@ -1,5 +1,5 @@
 {
-  "name": "@naba/inventory",
+  "name": "@nabasolution/inventory",
   "version": "0.1.0",
   "description": "Tenant-scoped stock reservations, commits, releases and restocking.",
   "keywords": [
@@ -41,8 +41,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
-    "@naba/runtime": "workspace:*"
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/runtime": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

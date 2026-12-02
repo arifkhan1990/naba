@@ -1,23 +1,23 @@
 import { pathToFileURL } from "node:url";
-import { defineConfig } from "@naba/core";
-import { createApp } from "@naba/runtime";
-import { createPostgresRuntime } from "@naba/database-postgres";
-import { createTaxEngine } from "@naba/tax";
-import { createInventoryModule } from "@naba/inventory";
-import { createPaymentModule } from "@naba/payment";
-import { createAccountingModule } from "@naba/accounting";
-import { createCommerceModule } from "@naba/commerce";
-import { createAuthGuard, createAuthModule } from "@naba/auth";
-import { createOidcAuthorize, createOidcVerifier } from "@naba/auth-oidc";
+import { defineConfig } from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
+import { createPostgresRuntime } from "@nabasolution/database-postgres";
+import { createTaxEngine } from "@nabasolution/tax";
+import { createInventoryModule } from "@nabasolution/inventory";
+import { createPaymentModule } from "@nabasolution/payment";
+import { createAccountingModule } from "@nabasolution/accounting";
+import { createCommerceModule } from "@nabasolution/commerce";
+import { createAuthGuard, createAuthModule } from "@nabasolution/auth";
+import { createOidcAuthorize, createOidcVerifier } from "@nabasolution/auth-oidc";
 import { seedProducts, seedStock } from "./seed.js";
-import { countryDefinition } from "@naba/country-us";
-import { stripeProvider } from "@naba/payment-stripe";
-import { paypalProvider } from "@naba/payment-paypal";
-import { googlePayProvider } from "@naba/payment-googlepay";
-import { uspsProvider } from "@naba/shipping-usps";
-import { upsProvider } from "@naba/shipping-ups";
-import { fedexProvider } from "@naba/shipping-fedex";
-import { twilioProvider } from "@naba/sms-twilio";
+import { countryDefinition } from "@nabasolution/country-us";
+import { stripeProvider } from "@nabasolution/payment-stripe";
+import { paypalProvider } from "@nabasolution/payment-paypal";
+import { googlePayProvider } from "@nabasolution/payment-googlepay";
+import { uspsProvider } from "@nabasolution/shipping-usps";
+import { upsProvider } from "@nabasolution/shipping-ups";
+import { fedexProvider } from "@nabasolution/shipping-fedex";
+import { twilioProvider } from "@nabasolution/sms-twilio";
 
 const config = defineConfig({
   app: {
@@ -32,7 +32,7 @@ const config = defineConfig({
   frontend: { framework: "react" },
   database: { provider: "postgresql" },
   architecture: "modular-monolith",
-  modules: ["@naba/core","@naba/accounting","@naba/auth-oidc","@naba/auth","@naba/inventory","@naba/payment","@naba/tax","@naba/commerce","@naba/country-us","@naba/persistence","@naba/database-postgres","@naba/payment-googlepay","@naba/payment-paypal","@naba/payment-stripe","@naba/runtime","@naba/shipping-fedex","@naba/shipping-ups","@naba/shipping-usps","@naba/sms-twilio"],
+  modules: ["@nabasolution/core","@nabasolution/accounting","@nabasolution/auth-oidc","@nabasolution/auth","@nabasolution/inventory","@nabasolution/payment","@nabasolution/tax","@nabasolution/commerce","@nabasolution/country-us","@nabasolution/persistence","@nabasolution/database-postgres","@nabasolution/payment-googlepay","@nabasolution/payment-paypal","@nabasolution/payment-stripe","@nabasolution/runtime","@nabasolution/shipping-fedex","@nabasolution/shipping-ups","@nabasolution/shipping-usps","@nabasolution/sms-twilio"],
   integrations: {
     payments: ["stripe","paypal","googlepay"],
     shipping: ["usps","ups","fedex"],

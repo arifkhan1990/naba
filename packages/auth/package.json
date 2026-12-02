@@ -1,5 +1,5 @@
 {
-  "name": "@naba/auth",
+  "name": "@nabasolution/auth",
   "version": "0.1.0",
   "description": "HMAC-signed tokens and RBAC authorization helpers for NABA.",
   "keywords": [
@@ -41,9 +41,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*",
-    "@naba/runtime": "workspace:*",
-    "@naba/auth-oidc": "workspace:*"
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/runtime": "workspace:*",
+    "@nabasolution/auth-oidc": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

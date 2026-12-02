@@ -9,7 +9,7 @@
  * Optional env: RESEND_FROM.
  */
 
-import { NabaError, type EmailProvider } from "@naba/core";
+import { NabaError, type EmailProvider } from "@nabasolution/core";
 
 const PROVIDER = "Resend";
 const DEFAULT_BASE_URL = "https://api.resend.com";

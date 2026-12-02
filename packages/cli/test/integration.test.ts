@@ -1,9 +1,9 @@
 /**
  * End-to-end CLI tests.
  *
- * These need the real @naba/core registry + resolver. While core is still a
+ * These need the real @nabasolution/core registry + resolver. While core is still a
  * stub they are skipped with a clear reason instead of failing the whole suite;
- * rerun once core lands (`pnpm --filter @naba/core build`).
+ * rerun once core lands (`pnpm --filter @nabasolution/core build`).
  */
 
 import test from "node:test";
@@ -23,7 +23,7 @@ interface Probe {
 
 async function probeCore(): Promise<Probe> {
   try {
-    const core = await import("@naba/core");
+    const core = await import("@nabasolution/core");
     const registry = core.getRegistry();
     if (!registry || !registry.data) return { ready: false, reason: "getRegistry returned no data" };
     const plan = core.resolveInstallPlan({ country: "BD", preset: "ecommerce" }, registry);
@@ -111,7 +111,7 @@ test("create --dry-run --json shows the BD plan and writes nothing", { skip: ski
     assert.equal(payload.plan.country, "BD");
     assert.equal(payload.plan.currency, "BDT");
     assert.ok(payload.providers.payments.includes("bkash"));
-    assert.ok(payload.plan.required.includes("@naba/commerce"));
+    assert.ok(payload.plan.required.includes("@nabasolution/commerce"));
     assert.equal(existsSync(target), false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -165,7 +165,7 @@ test("create generates a project, add/remove update config and metadata", { skip
     assert.equal(created.plan.database, "postgresql");
 
     const server = readFileSync(join(target, "src", "server.ts"), "utf8");
-    assert.match(server, /@naba\/country-bd/);
+    assert.match(server, /@nabasolution\/country-bd/);
     assert.match(server, /bkashProvider/);
     assert.doesNotMatch(server, /stripeProvider/);
     assert.match(readFileSync(join(target, ".env.example"), "utf8"), /NABA_DATA_DIR=\.naba\/data/);
@@ -174,30 +174,30 @@ test("create generates a project, add/remove update config and metadata", { skip
     const pkg = parseJson<{ dependencies: Record<string, string> }>(
       readFileSync(join(target, "package.json"), "utf8")
     );
-    assert.equal(pkg.dependencies["@naba/core"], "workspace:*");
+    assert.equal(pkg.dependencies["@nabasolution/core"], "workspace:*");
 
-    const hasPostgresPackage = created.plan.required.includes("@naba/database-postgres");
+    const hasPostgresPackage = created.plan.required.includes("@nabasolution/database-postgres");
     if (hasPostgresPackage) {
-      assert.match(server, /import \{ createPostgresRuntime \} from "@naba\/database-postgres";/);
-      assert.match(server, /import \{ createTaxEngine \} from "@naba\/tax";/);
+      assert.match(server, /import \{ createPostgresRuntime \} from "@nabasolution\/database-postgres";/);
+      assert.match(server, /import \{ createTaxEngine \} from "@nabasolution\/tax";/);
       assert.match(server, /const runtime = config\.database\?\.provider === "postgresql"/);
       assert.match(server, /rateLimiter: runtime\?\.rateLimiter/);
       assert.match(server, /auditSink: runtime\?\.auditSink/);
       assert.match(server, /await app\.close\(\);/);
       assert.match(server, /await runtime\?\.close\(\);/);
-      assert.equal(pkg.dependencies["@naba/database-postgres"], "workspace:*");
+      assert.equal(pkg.dependencies["@nabasolution/database-postgres"], "workspace:*");
     } else {
       // Workstream A may still be registering the package; the generator must stay honest.
       assert.doesNotMatch(server, /createPostgresRuntime/);
       assert.ok(
-        created.warnings.some((warning) => warning.includes("@naba/database-postgres")),
+        created.warnings.some((warning) => warning.includes("@nabasolution/database-postgres")),
         `expected a persistence warning, got: ${created.warnings.join(" | ")}`
       );
     }
-    if (created.plan.required.includes("@naba/auth-oidc")) {
-      assert.match(server, /import \{ createOidcAuthorize, createOidcVerifier \} from "@naba\/auth-oidc";/);
+    if (created.plan.required.includes("@nabasolution/auth-oidc")) {
+      assert.match(server, /import \{ createOidcAuthorize, createOidcVerifier \} from "@nabasolution\/auth-oidc";/);
       assert.match(server, /createOidcAuthorize\(oidcVerifier/);
-      assert.equal(pkg.dependencies["@naba/auth-oidc"], "workspace:*");
+      assert.equal(pkg.dependencies["@nabasolution/auth-oidc"], "workspace:*");
     }
     const envExample = readFileSync(join(target, ".env.example"), "utf8");
     assert.match(envExample, /NABA_OIDC_ISSUER=/);
@@ -210,20 +210,20 @@ test("create generates a project, add/remove update config and metadata", { skip
     assert.equal(report.app, "demo-store");
     assert.equal(report.metadata.country, "BD");
 
-    const add = runCli(["add", "@naba/auth", "--yes", "--json"], target);
+    const add = runCli(["add", "@nabasolution/auth", "--yes", "--json"], target);
     assert.equal(add.status, 0, add.stderr);
     const configAfterAdd = readFileSync(join(target, "naba.config.ts"), "utf8");
-    assert.match(configAfterAdd, /@naba\/auth"/);
+    assert.match(configAfterAdd, /@nabasolution\/auth"/);
 
-    const remove = runCli(["remove", "@naba/auth", "--yes", "--json"], target);
+    const remove = runCli(["remove", "@nabasolution/auth", "--yes", "--json"], target);
     assert.equal(remove.status, 0, remove.stderr);
     const configAfterRemove = readFileSync(join(target, "naba.config.ts"), "utf8");
-    assert.doesNotMatch(configAfterRemove, /@naba\/auth"/);
+    assert.doesNotMatch(configAfterRemove, /@nabasolution\/auth"/);
     const metaAfterRemove = parseJson<{ modules: string[]; removed: string[] }>(
       readFileSync(join(target, ".naba", "project.json"), "utf8")
     );
-    assert.ok(!metaAfterRemove.modules.includes("@naba/auth"));
-    assert.ok(metaAfterRemove.removed.includes("@naba/auth"));
+    assert.ok(!metaAfterRemove.modules.includes("@nabasolution/auth"));
+    assert.ok(metaAfterRemove.removed.includes("@nabasolution/auth"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

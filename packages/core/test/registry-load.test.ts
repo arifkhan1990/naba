@@ -18,11 +18,11 @@ const BASE = existsSync("/tmp/opencode") ? "/tmp/opencode" : tmpdir();
 test("createRegistry wraps supplied data", () => {
   const registry = createRegistry(builtinRegistryData);
   assert.equal(registry.data, builtinRegistryData);
-  assert.equal(registry.getPackage("@naba/core")?.name, "@naba/core");
-  assert.equal(registry.hasPackage("@naba/nope"), false);
+  assert.equal(registry.getPackage("@nabasolution/core")?.name, "@nabasolution/core");
+  assert.equal(registry.hasPackage("@nabasolution/nope"), false);
   assert.equal(registry.getPreset("ECOMMERCE")?.id, "ecommerce");
   assert.equal(registry.getDomain("COMMERCE")?.id, "commerce");
-  assert.equal(registry.getProvider("BKASH", "payment")?.package, "@naba/payment-bkash");
+  assert.equal(registry.getProvider("BKASH", "payment")?.package, "@nabasolution/payment-bkash");
   assert.equal(registry.getProvider("bkash", "shipping"), undefined);
 });
 

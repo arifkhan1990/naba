@@ -8,7 +8,7 @@ const VALID: NabaConfig = {
   frontend: { framework: "react" },
   database: { provider: "sqlite" },
   architecture: "modular-monolith",
-  modules: ["@naba/commerce"],
+  modules: ["@nabasolution/commerce"],
   integrations: { payments: ["bkash"], shipping: ["pathao"], sms: ["bulksms"] },
   runtime: { port: 3000, host: "127.0.0.1" }
 };

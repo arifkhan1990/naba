@@ -1,5 +1,5 @@
 {
-  "name": "@naba/payment-nagad",
+  "name": "@nabasolution/payment-nagad",
   "version": "0.1.0",
   "description": "Nagad sandbox payment adapter for Bangladesh.",
   "naba": {
@@ -13,7 +13,7 @@
     "maturity": "beta",
     "implemented": true,
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "payment.nagad"

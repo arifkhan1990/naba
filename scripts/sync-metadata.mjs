@@ -23,13 +23,13 @@ const HOMEPAGE = `${REPO_URL}#readme`;
 const BUGS = `${REPO_URL}/issues`;
 
 const FALLBACK_DESCRIPTIONS = {
-  "@naba/accounting": "Double-entry journals, trial balance and accounting periods for NABA.",
-  "@naba/auth": "HMAC-signed tokens and RBAC authorization helpers for NABA.",
-  "@naba/cli": "NABA command-line interface: create, add, ask, generate and inspect projects.",
-  "@naba/commerce": "Catalog, cart, checkout, orders and tax-aware quotes for NABA.",
-  "@naba/inventory": "Tenant-scoped stock reservations, commits, releases and restocking.",
-  "@naba/payment": "Payment orchestration, verification, refunds and signed webhooks.",
-  "@naba/runtime": "HTTP server, router, services, event bus and module lifecycle for NABA.",
+  "@nabasolution/accounting": "Double-entry journals, trial balance and accounting periods for NABA.",
+  "@nabasolution/auth": "HMAC-signed tokens and RBAC authorization helpers for NABA.",
+  "@nabasolution/cli": "NABA command-line interface: create, add, ask, generate and inspect projects.",
+  "@nabasolution/commerce": "Catalog, cart, checkout, orders and tax-aware quotes for NABA.",
+  "@nabasolution/inventory": "Tenant-scoped stock reservations, commits, releases and restocking.",
+  "@nabasolution/payment": "Payment orchestration, verification, refunds and signed webhooks.",
+  "@nabasolution/runtime": "HTTP server, router, services, event bus and module lifecycle for NABA.",
 };
 
 /** Canonical key order; unknown keys keep their existing order at the end. */
@@ -84,11 +84,11 @@ function keywordsFor(pkg, manifest) {
   if (naba.type) words.push(naba.type);
   if (naba.domain) words.push(naba.domain);
   if (naba.capability) words.push(naba.capability);
-  if (pkg.name.startsWith("@naba/country-")) words.push("country", "localization");
-  if (pkg.name.startsWith("@naba/payment-") || pkg.name.startsWith("@naba/shipping-")) {
+  if (pkg.name.startsWith("@nabasolution/country-")) words.push("country", "localization");
+  if (pkg.name.startsWith("@nabasolution/payment-") || pkg.name.startsWith("@nabasolution/shipping-")) {
     words.push("integration");
   }
-  if (pkg.name.startsWith("@naba/sms-") || pkg.name.startsWith("@naba/email-")) {
+  if (pkg.name.startsWith("@nabasolution/sms-") || pkg.name.startsWith("@nabasolution/email-")) {
     words.push("integration", "notifications");
   }
   return [...new Set(words.filter(Boolean).map((word) => String(word).toLowerCase()))].slice(0, 10);
@@ -112,7 +112,7 @@ function buildManifest(dir, pkg) {
 
   const description =
     manifest?.description ?? FALLBACK_DESCRIPTIONS[pkg.name] ?? pkg.description;
-  const isPlaceholder = /^NABA @naba\/\S+ package$/.test(description ?? "");
+  const isPlaceholder = /^NABA @nabasolution\/\S+ package$/.test(description ?? "");
   if (!description || isPlaceholder) {
     throw new Error(`${rel}: no real description; add one to naba.package.json or the fallback map`);
   }

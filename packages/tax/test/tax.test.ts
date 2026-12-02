@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getCountry, NabaError } from "@naba/core";
-import type { CountryDefinition, Money, TaxInput } from "@naba/core";
+import { getCountry, NabaError } from "@nabasolution/core";
+import type { CountryDefinition, Money, TaxInput } from "@nabasolution/core";
 import { createTaxEngine, US_STATE_RATES } from "../src/index.js";
 
 const bd = getCountry("BD");

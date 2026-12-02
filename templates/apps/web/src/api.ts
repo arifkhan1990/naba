@@ -318,8 +318,8 @@ export function normalizeMeta(
   addProviderList("payment", asArray(country?.payments));
   addProviderList("shipping", asArray(country?.shipping));
 
-  // 3. Derive ids from installed module names (@naba/payment-bkash, ...).
-  const modulePattern = /^(?:@naba\/)?(payment|shipping)-([a-z0-9][a-z0-9-]*)$/i;
+  // 3. Derive ids from installed module names (@nabasolution/payment-bkash, ...).
+  const modulePattern = /^(?:@nabasolution\/)?(payment|shipping)-([a-z0-9][a-z0-9-]*)$/i;
   for (const name of moduleNames) {
     const match = modulePattern.exec(name);
     if (!match) continue;

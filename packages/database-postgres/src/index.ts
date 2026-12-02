@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import { hostname } from "node:os";
-import { NabaError } from "@naba/core";
-import type { StateStore } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
+import type { StateStore } from "@nabasolution/core";
 
 /**
  * PostgreSQL-backed persistence and runtime services for NABA.
@@ -52,7 +52,7 @@ export const AUDIT_CHAIN_LOCK_KEY = 7_314_005_001;
 const KEY_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,200}$/;
 
 /* -------------------------------------------------------------------------- */
-/* Runtime service contracts (structural, so @naba/runtime need not be a dep) */
+/* Runtime service contracts (structural, so @nabasolution/runtime need not be a dep) */
 /* -------------------------------------------------------------------------- */
 
 export interface RateLimitOptions {

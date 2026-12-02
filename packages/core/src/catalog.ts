@@ -19,7 +19,7 @@ import type {
 export const REGISTRY_GENERATED_AT = "2026-12-02T00:00:00.000Z";
 export const NABA_VERSION = "0.1.0";
 
-const CORE_DEP: Record<string, string> = { "@naba/core": "^0.1.0" };
+const CORE_DEP: Record<string, string> = { "@nabasolution/core": "^0.1.0" };
 
 function manifest(
   name: string,
@@ -40,7 +40,7 @@ function manifest(
 
 export const PACKAGE_MANIFESTS: PackageManifest[] = [
   manifest(
-    "@naba/core",
+    "@nabasolution/core",
     "Registry, configuration, money, events, logging and country primitives.",
     {
       type: "core",
@@ -50,7 +50,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
       provides: ["core.registry", "core.money", "core.events", "core.config", "core.countries"]
     }
   ),
-  manifest("@naba/runtime", "HTTP router, service container, module lifecycle and app host.", {
+  manifest("@nabasolution/runtime", "HTTP router, service container, module lifecycle and app host.", {
     type: "runtime",
     maturity: "beta",
     implemented: true,
@@ -58,7 +58,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["runtime.http", "runtime.services", "runtime.modules"]
   }),
-  manifest("@naba/cli", "Conversational scaffold CLI: create, add, remove, inspect, doctor.", {
+  manifest("@nabasolution/cli", "Conversational scaffold CLI: create, add, remove, inspect, doctor.", {
     type: "devtool",
     maturity: "beta",
     implemented: true,
@@ -67,18 +67,18 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     provides: ["cli.create", "cli.inspect", "cli.business"],
     permissions: ["cli:registry:read"]
   }),
-  manifest("@naba/auth", "HMAC token authentication module for generated applications.", {
+  manifest("@nabasolution/auth", "HMAC token authentication module for generated applications.", {
     type: "business-domain",
     domain: "security",
     maturity: "beta",
     implemented: true,
     countries: ["*"],
-    dependencies: { ...CORE_DEP, "@naba/auth-oidc": "^0.1.0" },
+    dependencies: { ...CORE_DEP, "@nabasolution/auth-oidc": "^0.1.0" },
     provides: ["auth.token", "auth.verify"],
     permissions: ["auth:token", "auth:verify"],
     events: { publishes: ["auth.token.issued"], subscribes: [] }
   }),
-  manifest("@naba/auth-oidc", "OIDC/JWKS SSO verifier and runtime authorizer for NABA.", {
+  manifest("@nabasolution/auth-oidc", "OIDC/JWKS SSO verifier and runtime authorizer for NABA.", {
     type: "security",
     domain: "security",
     maturity: "beta",
@@ -88,7 +88,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     provides: ["auth.oidc", "auth.oidc.verify", "auth.oidc.authorize"],
     permissions: ["auth:oidc"]
   }),
-  manifest("@naba/commerce", "Catalog, cart, checkout, orders and storefront API routes.", {
+  manifest("@nabasolution/commerce", "Catalog, cart, checkout, orders and storefront API routes.", {
     type: "business-domain",
     domain: "commerce",
     maturity: "beta",
@@ -96,9 +96,9 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     countries: ["*"],
     dependencies: {
       ...CORE_DEP,
-      "@naba/inventory": "^0.1.0",
-      "@naba/payment": "^0.1.0",
-      "@naba/tax": "^0.1.0"
+      "@nabasolution/inventory": "^0.1.0",
+      "@nabasolution/payment": "^0.1.0",
+      "@nabasolution/tax": "^0.1.0"
     },
     provides: ["commerce.catalog", "commerce.cart", "commerce.checkout", "commerce.orders"],
     consumes: ["inventory.stock", "payment.intents"],
@@ -108,7 +108,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
       subscribes: ["inventory.reserved", "payment.succeeded"]
     }
   }),
-  manifest("@naba/inventory", "Atomic in-process stock, reservations and release/commit lifecycle.", {
+  manifest("@nabasolution/inventory", "Atomic in-process stock, reservations and release/commit lifecycle.", {
     type: "business-domain",
     domain: "inventory-warehouse",
     maturity: "beta",
@@ -122,7 +122,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
       subscribes: ["order.confirmed", "order.cancelled"]
     }
   }),
-  manifest("@naba/payment", "Payment intents, verification and refunds over provider adapters.", {
+  manifest("@nabasolution/payment", "Payment intents, verification and refunds over provider adapters.", {
     type: "business-domain",
     domain: "payment-management",
     maturity: "beta",
@@ -136,7 +136,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
       subscribes: ["order.created"]
     }
   }),
-  manifest("@naba/accounting", "Immutable journals, double-entry posting and trial balance.", {
+  manifest("@nabasolution/accounting", "Immutable journals, double-entry posting and trial balance.", {
     type: "business-domain",
     domain: "accounting",
     maturity: "beta",
@@ -150,7 +150,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
       subscribes: ["order.confirmed"]
     }
   }),
-  manifest("@naba/tax", "Country and region tax engine with inclusive/exclusive rates.", {
+  manifest("@nabasolution/tax", "Country and region tax engine with inclusive/exclusive rates.", {
     type: "business-capability",
     domain: "tax",
     maturity: "beta",
@@ -159,7 +159,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["tax.rates", "tax.calculate", "tax.jurisdiction"]
   }),
-  manifest("@naba/persistence", "StateStore implementations: in-memory and atomic JSON files.", {
+  manifest("@nabasolution/persistence", "StateStore implementations: in-memory and atomic JSON files.", {
     type: "backend",
     maturity: "stable",
     implemented: true,
@@ -167,20 +167,20 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["persistence.state-store", "persistence.memory", "persistence.file"]
   }),
-  manifest("@naba/database-postgres", "Embedded PGlite and server PostgreSQL StateStore with migrations.", {
+  manifest("@nabasolution/database-postgres", "Embedded PGlite and server PostgreSQL StateStore with migrations.", {
     type: "backend",
     maturity: "beta",
     implemented: true,
     countries: ["*"],
     dependencies: {
       ...CORE_DEP,
-      "@naba/persistence": "^0.1.0"
+      "@nabasolution/persistence": "^0.1.0"
     },
     provides: ["database.postgres", "database.pglite", "database.migrations"]
   }),
 
   /* Country packs ---------------------------------------------------------- */
-  manifest("@naba/country-bd", "Bangladesh country pack: BDT, bn-BD, VAT 15%, local providers.", {
+  manifest("@nabasolution/country-bd", "Bangladesh country pack: BDT, bn-BD, VAT 15%, local providers.", {
     type: "country",
     domain: "localization",
     countries: ["BD"],
@@ -189,7 +189,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.BD", "tax.vat.BD", "locale.bn-BD"]
   }),
-  manifest("@naba/country-us", "United States country pack: USD, en-US, state sales tax, US carriers.", {
+  manifest("@nabasolution/country-us", "United States country pack: USD, en-US, state sales tax, US carriers.", {
     type: "country",
     domain: "localization",
     countries: ["US"],
@@ -198,7 +198,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.US", "tax.sales-tax.US", "locale.en-US"]
   }),
-  manifest("@naba/country-gb", "United Kingdom country pack: GBP, en-GB, VAT 20%.", {
+  manifest("@nabasolution/country-gb", "United Kingdom country pack: GBP, en-GB, VAT 20%.", {
     type: "country",
     domain: "localization",
     countries: ["GB"],
@@ -207,7 +207,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.GB", "tax.vat.GB", "locale.en-GB"]
   }),
-  manifest("@naba/country-ae", "United Arab Emirates country pack: AED, ar-AE, VAT 5%.", {
+  manifest("@nabasolution/country-ae", "United Arab Emirates country pack: AED, ar-AE, VAT 5%.", {
     type: "country",
     domain: "localization",
     countries: ["AE"],
@@ -216,7 +216,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.AE", "tax.vat.AE", "locale.ar-AE"]
   }),
-  manifest("@naba/country-in", "India country pack: INR, en-IN, GST 18%.", {
+  manifest("@nabasolution/country-in", "India country pack: INR, en-IN, GST 18%.", {
     type: "country",
     domain: "localization",
     countries: ["IN"],
@@ -225,7 +225,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.IN", "tax.gst.IN", "locale.en-IN"]
   }),
-  manifest("@naba/country-sg", "Singapore country pack: SGD, en-SG, GST 9%.", {
+  manifest("@nabasolution/country-sg", "Singapore country pack: SGD, en-SG, GST 9%.", {
     type: "country",
     domain: "localization",
     countries: ["SG"],
@@ -234,7 +234,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.SG", "tax.gst.SG", "locale.en-SG"]
   }),
-  manifest("@naba/country-ca", "Canada country pack: CAD, en-CA, GST 5%.", {
+  manifest("@nabasolution/country-ca", "Canada country pack: CAD, en-CA, GST 5%.", {
     type: "country",
     domain: "localization",
     countries: ["CA"],
@@ -243,7 +243,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["country.CA", "tax.gst.CA", "locale.en-CA"]
   }),
-  manifest("@naba/country-sa", "Saudi Arabia country pack: SAR, ar-SA, VAT 15%.", {
+  manifest("@nabasolution/country-sa", "Saudi Arabia country pack: SAR, ar-SA, VAT 15%.", {
     type: "country",
     domain: "localization",
     countries: ["SA"],
@@ -254,7 +254,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
   }),
 
   /* Payment adapters ------------------------------------------------------- */
-  manifest("@naba/payment-bkash", "bKash sandbox payment adapter for Bangladesh.", {
+  manifest("@nabasolution/payment-bkash", "bKash sandbox payment adapter for Bangladesh.", {
     type: "integration",
     domain: "payment-management",
     capability: "payment",
@@ -264,7 +264,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["payment.bkash"]
   }),
-  manifest("@naba/payment-nagad", "Nagad sandbox payment adapter for Bangladesh.", {
+  manifest("@nabasolution/payment-nagad", "Nagad sandbox payment adapter for Bangladesh.", {
     type: "integration",
     domain: "payment-management",
     capability: "payment",
@@ -274,7 +274,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["payment.nagad"]
   }),
-  manifest("@naba/payment-sslcommerz", "SSLCommerz sandbox payment adapter for Bangladesh.", {
+  manifest("@nabasolution/payment-sslcommerz", "SSLCommerz sandbox payment adapter for Bangladesh.", {
     type: "integration",
     domain: "payment-management",
     capability: "payment",
@@ -284,7 +284,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["payment.sslcommerz"]
   }),
-  manifest("@naba/payment-stripe", "Stripe sandbox payment adapter.", {
+  manifest("@nabasolution/payment-stripe", "Stripe sandbox payment adapter.", {
     type: "integration",
     domain: "payment-management",
     capability: "payment",
@@ -294,7 +294,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["payment.stripe"]
   }),
-  manifest("@naba/payment-paypal", "PayPal sandbox payment adapter.", {
+  manifest("@nabasolution/payment-paypal", "PayPal sandbox payment adapter.", {
     type: "integration",
     domain: "payment-management",
     capability: "payment",
@@ -304,7 +304,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["payment.paypal"]
   }),
-  manifest("@naba/payment-googlepay", "Google Pay sandbox payment adapter.", {
+  manifest("@nabasolution/payment-googlepay", "Google Pay sandbox payment adapter.", {
     type: "integration",
     domain: "payment-management",
     capability: "payment",
@@ -316,7 +316,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
   }),
 
   /* Shipping adapters ------------------------------------------------------ */
-  manifest("@naba/shipping-pathao", "Pathao sandbox shipping adapter for Bangladesh.", {
+  manifest("@nabasolution/shipping-pathao", "Pathao sandbox shipping adapter for Bangladesh.", {
     type: "integration",
     domain: "logistics",
     capability: "shipping",
@@ -326,7 +326,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["shipping.pathao"]
   }),
-  manifest("@naba/shipping-steadfast", "Steadfast sandbox shipping adapter for Bangladesh.", {
+  manifest("@nabasolution/shipping-steadfast", "Steadfast sandbox shipping adapter for Bangladesh.", {
     type: "integration",
     domain: "logistics",
     capability: "shipping",
@@ -336,7 +336,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["shipping.steadfast"]
   }),
-  manifest("@naba/shipping-usps", "USPS sandbox shipping adapter.", {
+  manifest("@nabasolution/shipping-usps", "USPS sandbox shipping adapter.", {
     type: "integration",
     domain: "logistics",
     capability: "shipping",
@@ -346,7 +346,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["shipping.usps"]
   }),
-  manifest("@naba/shipping-ups", "UPS sandbox shipping adapter.", {
+  manifest("@nabasolution/shipping-ups", "UPS sandbox shipping adapter.", {
     type: "integration",
     domain: "logistics",
     capability: "shipping",
@@ -356,7 +356,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["shipping.ups"]
   }),
-  manifest("@naba/shipping-fedex", "FedEx sandbox shipping adapter.", {
+  manifest("@nabasolution/shipping-fedex", "FedEx sandbox shipping adapter.", {
     type: "integration",
     domain: "logistics",
     capability: "shipping",
@@ -368,7 +368,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
   }),
 
   /* Messaging adapters ----------------------------------------------------- */
-  manifest("@naba/sms-bulksms", "BulkSMS sandbox adapter for Bangladesh.", {
+  manifest("@nabasolution/sms-bulksms", "BulkSMS sandbox adapter for Bangladesh.", {
     type: "integration",
     domain: "customer-experience",
     capability: "sms",
@@ -378,7 +378,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["sms.bulksms"]
   }),
-  manifest("@naba/sms-twilio", "Twilio sandbox SMS adapter.", {
+  manifest("@nabasolution/sms-twilio", "Twilio sandbox SMS adapter.", {
     type: "integration",
     domain: "customer-experience",
     capability: "sms",
@@ -388,7 +388,7 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
     dependencies: { ...CORE_DEP },
     provides: ["sms.twilio"]
   }),
-  manifest("@naba/email-resend", "Resend sandbox transactional email adapter.", {
+  manifest("@nabasolution/email-resend", "Resend sandbox transactional email adapter.", {
     type: "integration",
     domain: "customer-experience",
     capability: "email",
@@ -432,7 +432,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Commerce",
     group: GROUPS.commerce,
     status: "implemented",
-    packages: ["@naba/commerce"],
+    packages: ["@nabasolution/commerce"],
     capabilities: ["catalog", "cart", "checkout", "orders"],
     dependencies: ["inventory-warehouse", "payment-management"],
     description: "Product catalog, cart, checkout and order lifecycle APIs."
@@ -442,7 +442,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Retail & POS",
     group: GROUPS.commerce,
     status: "planned",
-    packages: ["@naba/retail-pos", "@naba/retail-pos-offline"],
+    packages: ["@nabasolution/retail-pos", "@nabasolution/retail-pos-offline"],
     capabilities: ["pos", "barcode", "cash-drawer", "returns", "offline-sales"],
     dependencies: ["commerce", "inventory-warehouse", "payment-management"],
     description: "In-store point of sale, barcode scanning, returns and offline sales."
@@ -452,7 +452,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Marketplace",
     group: GROUPS.commerce,
     status: "planned",
-    packages: ["@naba/marketplace", "@naba/marketplace-payouts"],
+    packages: ["@nabasolution/marketplace", "@nabasolution/marketplace-payouts"],
     capabilities: ["vendors", "commissions", "listings", "payouts"],
     dependencies: ["commerce", "payment-management", "logistics"],
     description: "Multi-vendor listings, commissions, seller payouts and settlements."
@@ -462,7 +462,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Wholesale",
     group: GROUPS.commerce,
     status: "planned",
-    packages: ["@naba/wholesale"],
+    packages: ["@nabasolution/wholesale"],
     capabilities: ["b2b-pricing", "tier-pricing", "quotes", "min-order"],
     dependencies: ["commerce", "inventory-warehouse"],
     description: "B2B price tiers, quotes, minimum order quantities and account pricing."
@@ -472,7 +472,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Franchise",
     group: GROUPS.commerce,
     status: "planned",
-    packages: ["@naba/franchise"],
+    packages: ["@nabasolution/franchise"],
     capabilities: ["franchisees", "royalties", "territories", "store-profiles"],
     dependencies: ["commerce", "financial-management"],
     description: "Franchisee onboarding, territories, royalties and store-level reporting."
@@ -482,7 +482,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "CRM",
     group: GROUPS.marketing,
     status: "planned",
-    packages: ["@naba/crm"],
+    packages: ["@nabasolution/crm"],
     capabilities: ["contacts", "accounts", "deals", "pipeline", "activities"],
     dependencies: ["customer-experience"],
     description: "Contacts, accounts, deal pipelines and activity tracking."
@@ -492,7 +492,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Sales Automation",
     group: GROUPS.marketing,
     status: "planned",
-    packages: ["@naba/sales-automation"],
+    packages: ["@nabasolution/sales-automation"],
     capabilities: ["lead-scoring", "sequences", "forecasting", "territories"],
     dependencies: ["crm"],
     description: "Lead scoring, outreach sequences, forecasting and territory rules."
@@ -502,7 +502,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Marketing Automation",
     group: GROUPS.marketing,
     status: "planned",
-    packages: ["@naba/marketing-automation"],
+    packages: ["@nabasolution/marketing-automation"],
     capabilities: ["campaigns", "segments", "journeys", "email-campaigns"],
     dependencies: ["crm"],
     description: "Campaigns, audience segments and multi-step customer journeys."
@@ -512,7 +512,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Advertising & Affiliate",
     group: GROUPS.marketing,
     status: "planned",
-    packages: ["@naba/advertising-affiliate"],
+    packages: ["@nabasolution/advertising-affiliate"],
     capabilities: ["ad-campaigns", "affiliates", "attribution", "conversions"],
     dependencies: ["marketing-automation"],
     description: "Paid campaigns, affiliate programs, attribution and conversion tracking."
@@ -522,7 +522,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Customer Experience",
     group: GROUPS.marketing,
     status: "planned",
-    packages: ["@naba/customer-experience"],
+    packages: ["@nabasolution/customer-experience"],
     capabilities: ["feedback", "nps", "journeys", "health-score"],
     dependencies: ["crm", "support"],
     description: "Feedback, NPS, customer journeys and account health scoring."
@@ -532,7 +532,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Financial Management",
     group: GROUPS.finance,
     status: "planned",
-    packages: ["@naba/financial-management"],
+    packages: ["@nabasolution/financial-management"],
     capabilities: ["gl", "budgets", "reports", "close"],
     dependencies: ["accounting"],
     description: "General ledger planning, budgets, financial reports and period close."
@@ -542,7 +542,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Accounting",
     group: GROUPS.finance,
     status: "implemented",
-    packages: ["@naba/accounting"],
+    packages: ["@nabasolution/accounting"],
     capabilities: ["journals", "ledger", "trial-balance", "tax-posting"],
     dependencies: [],
     description: "Immutable double-entry journals, trial balance and revenue posting."
@@ -552,7 +552,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Payment Management",
     group: GROUPS.finance,
     status: "implemented",
-    packages: ["@naba/payment"],
+    packages: ["@nabasolution/payment"],
     capabilities: ["intents", "verify", "refunds", "provider-selection"],
     dependencies: ["accounting"],
     description: "Payment intents, provider verification and refunds. Reconciliation is roadmap."
@@ -562,7 +562,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Billing & Subscription",
     group: GROUPS.finance,
     status: "planned",
-    packages: ["@naba/billing-subscription"],
+    packages: ["@nabasolution/billing-subscription"],
     capabilities: ["plans", "subscriptions", "invoices", "dunning"],
     dependencies: ["payment-management", "accounting"],
     description: "Plans, recurring subscriptions, invoicing and dunning workflows."
@@ -572,7 +572,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Treasury",
     group: GROUPS.finance,
     status: "planned",
-    packages: ["@naba/treasury"],
+    packages: ["@nabasolution/treasury"],
     capabilities: ["cash-position", "bank-accounts", "forecasts", "reconciliation"],
     dependencies: ["financial-management"],
     description: "Cash positions, bank accounts, liquidity forecasts and reconciliation."
@@ -582,7 +582,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Tax",
     group: GROUPS.finance,
     status: "planned",
-    packages: ["@naba/tax"],
+    packages: ["@nabasolution/tax"],
     capabilities: ["tax-rates", "tax-returns", "withholding", "exemptions"],
     dependencies: ["accounting"],
     description: "Country tax rates, returns, withholding and exemption handling."
@@ -592,7 +592,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Procurement",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/procurement"],
+    packages: ["@nabasolution/procurement"],
     capabilities: ["purchase-orders", "rfq", "approvals", "receiving"],
     dependencies: ["supplier-management", "inventory-warehouse"],
     description: "Purchase orders, RFQs, approval chains and goods receiving."
@@ -602,7 +602,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Supplier Management",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/supplier-management"],
+    packages: ["@nabasolution/supplier-management"],
     capabilities: ["suppliers", "scorecards", "contracts", "onboarding"],
     dependencies: [],
     description: "Supplier records, onboarding, scorecards and commercial contracts."
@@ -612,7 +612,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Inventory & Warehouse",
     group: GROUPS.supply,
     status: "implemented",
-    packages: ["@naba/inventory"],
+    packages: ["@nabasolution/inventory"],
     capabilities: ["stock", "reservations", "commit", "release", "restock"],
     dependencies: [],
     description: "In-process stock levels with atomic reservations, commits and releases. Warehouse transfers are roadmap."
@@ -622,7 +622,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Supply Chain",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/supply-chain"],
+    packages: ["@nabasolution/supply-chain"],
     capabilities: ["demand-planning", "replenishment", "allocation", "visibility"],
     dependencies: ["inventory-warehouse", "logistics", "procurement"],
     description: "Demand planning, replenishment, allocation and chain visibility."
@@ -632,7 +632,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Logistics",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/logistics"],
+    packages: ["@nabasolution/logistics"],
     capabilities: ["shipments", "carriers", "routes", "tracking"],
     dependencies: ["inventory-warehouse"],
     description: "Shipments, carrier selection, route planning and tracking."
@@ -642,7 +642,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Manufacturing",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/manufacturing"],
+    packages: ["@nabasolution/manufacturing"],
     capabilities: ["bom", "work-orders", "routing", "shop-floor"],
     dependencies: ["inventory-warehouse", "qms", "plm"],
     description: "Bills of material, work orders, routings and shop-floor execution."
@@ -652,7 +652,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Product Lifecycle (PLM)",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/plm"],
+    packages: ["@nabasolution/plm"],
     capabilities: ["items", "revisions", "bom-lifecycle", "change-control"],
     dependencies: ["engineering-operations"],
     description: "Item masters, revisions, BOM lifecycle and engineering change control."
@@ -662,7 +662,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Quality (QMS)",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/qms"],
+    packages: ["@nabasolution/qms"],
     capabilities: ["inspections", "nonconformance", "capa", "audits"],
     dependencies: ["manufacturing"],
     description: "Inspections, non-conformance, CAPA and quality audits."
@@ -672,7 +672,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Asset & Maintenance",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/asset-maintenance"],
+    packages: ["@nabasolution/asset-maintenance"],
     capabilities: ["assets", "work-orders", "schedules", "downtime"],
     dependencies: ["inventory-warehouse"],
     description: "Asset registers, maintenance work orders, schedules and downtime."
@@ -682,7 +682,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Engineering Operations",
     group: GROUPS.supply,
     status: "planned",
-    packages: ["@naba/engineering-operations"],
+    packages: ["@nabasolution/engineering-operations"],
     capabilities: ["documents", "cad-links", "requirements", "releases"],
     dependencies: [],
     description: "Engineering documents, CAD links, requirements and release records."
@@ -692,7 +692,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "HRM",
     group: GROUPS.people,
     status: "planned",
-    packages: ["@naba/hrm"],
+    packages: ["@nabasolution/hrm"],
     capabilities: ["employees", "org-structure", "leave", "documents"],
     dependencies: ["payroll"],
     description: "Employee records, org structure, leave and HR documents."
@@ -702,7 +702,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Workforce",
     group: GROUPS.people,
     status: "planned",
-    packages: ["@naba/workforce"],
+    packages: ["@nabasolution/workforce"],
     capabilities: ["shifts", "attendance", "timesheets", "scheduling"],
     dependencies: ["hrm"],
     description: "Shift planning, attendance, timesheets and workforce scheduling."
@@ -712,7 +712,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Payroll",
     group: GROUPS.people,
     status: "planned",
-    packages: ["@naba/payroll"],
+    packages: ["@nabasolution/payroll"],
     capabilities: ["pay-runs", "deductions", "benefits", "payslips"],
     dependencies: ["hrm", "accounting"],
     description: "Pay runs, deductions, benefits and payslip generation."
@@ -722,7 +722,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Talent & Performance",
     group: GROUPS.people,
     status: "planned",
-    packages: ["@naba/talent-performance"],
+    packages: ["@nabasolution/talent-performance"],
     capabilities: ["goals", "reviews", "succession", "competencies"],
     dependencies: ["hrm"],
     description: "Goals, performance reviews, succession planning and competencies."
@@ -732,7 +732,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Learning & Development",
     group: GROUPS.people,
     status: "planned",
-    packages: ["@naba/learning-development"],
+    packages: ["@nabasolution/learning-development"],
     capabilities: ["courses", "enrollments", "certifications", "paths"],
     dependencies: ["talent-performance"],
     description: "Courses, enrollments, certifications and learning paths."
@@ -742,7 +742,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Support",
     group: GROUPS.service,
     status: "planned",
-    packages: ["@naba/support"],
+    packages: ["@nabasolution/support"],
     capabilities: ["tickets", "sla", "queues", "knowledge-base"],
     dependencies: ["customer-experience"],
     description: "Tickets, SLAs, queues and a customer knowledge base."
@@ -752,7 +752,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Field Service",
     group: GROUPS.service,
     status: "planned",
-    packages: ["@naba/field-service"],
+    packages: ["@nabasolution/field-service"],
     capabilities: ["dispatch", "jobs", "technicians", "routes"],
     dependencies: ["support", "inventory-warehouse"],
     description: "Job dispatch, technician scheduling and field service routing."
@@ -762,7 +762,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "IT Service Management",
     group: GROUPS.service,
     status: "planned",
-    packages: ["@naba/itsm"],
+    packages: ["@nabasolution/itsm"],
     capabilities: ["incidents", "changes", "problems", "service-catalog"],
     dependencies: ["asset-maintenance", "support"],
     description: "Incidents, changes, problems and an internal service catalog."
@@ -772,7 +772,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Workflow & BPM",
     group: GROUPS.service,
     status: "planned",
-    packages: ["@naba/workflow-bpm"],
+    packages: ["@nabasolution/workflow-bpm"],
     capabilities: ["workflows", "approvals", "tasks", "rules"],
     dependencies: [],
     description: "Configurable workflows, approvals, human tasks and business rules."
@@ -782,7 +782,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Records Management",
     group: GROUPS.governance,
     status: "planned",
-    packages: ["@naba/records-management"],
+    packages: ["@nabasolution/records-management"],
     capabilities: ["retention", "archives", "classifications", "disposition"],
     dependencies: ["workflow-bpm"],
     description: "Retention schedules, archives, classifications and disposition."
@@ -792,7 +792,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Legal & Contracts",
     group: GROUPS.governance,
     status: "planned",
-    packages: ["@naba/legal-contracts"],
+    packages: ["@nabasolution/legal-contracts"],
     capabilities: ["contracts", "clauses", "renewals", "obligations"],
     dependencies: ["records-management"],
     description: "Contract lifecycle, clause libraries, renewals and obligations."
@@ -802,7 +802,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "GRC",
     group: GROUPS.governance,
     status: "planned",
-    packages: ["@naba/grc"],
+    packages: ["@nabasolution/grc"],
     capabilities: ["controls", "risks", "policies", "assessments"],
     dependencies: ["legal-contracts", "enterprise-audit"],
     description: "Governance controls, risk registers, policies and assessments."
@@ -812,7 +812,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Privacy & Governance",
     group: GROUPS.governance,
     status: "planned",
-    packages: ["@naba/privacy-governance"],
+    packages: ["@nabasolution/privacy-governance"],
     capabilities: ["consent", "dsar", "data-map", "retention"],
     dependencies: ["grc"],
     description: "Consent, data-subject requests, data maps and retention rules."
@@ -822,7 +822,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Enterprise Audit",
     group: GROUPS.governance,
     status: "planned",
-    packages: ["@naba/enterprise-audit"],
+    packages: ["@nabasolution/enterprise-audit"],
     capabilities: ["audit-plans", "findings", "evidence", "remediation"],
     dependencies: ["records-management"],
     description: "Audit plans, findings, evidence collection and remediation tracking."
@@ -832,7 +832,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Fraud & Risk",
     group: GROUPS.governance,
     status: "planned",
-    packages: ["@naba/fraud-risk"],
+    packages: ["@nabasolution/fraud-risk"],
     capabilities: ["scoring", "rules", "alerts", "cases"],
     dependencies: ["payment-management", "enterprise-audit"],
     description: "Fraud scoring, rules, alerts and investigation cases."
@@ -842,7 +842,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Real Estate",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/real-estate"],
+    packages: ["@nabasolution/real-estate"],
     capabilities: ["properties", "leases", "tenants", "maintenance"],
     dependencies: ["financial-management", "crm"],
     description: "Properties, leases, tenants and property maintenance."
@@ -852,7 +852,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Construction",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/construction"],
+    packages: ["@nabasolution/construction"],
     capabilities: ["projects", "boq", "subcontractors", "progress"],
     dependencies: ["procurement", "asset-maintenance"],
     description: "Project deliveries, bills of quantities, subcontractors and progress."
@@ -862,7 +862,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Healthcare Admin",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/healthcare-admin"],
+    packages: ["@nabasolution/healthcare-admin"],
     capabilities: ["patients", "appointments", "billing", "records"],
     dependencies: ["crm", "billing-subscription"],
     description: "Patient administration, appointments, billing and health records."
@@ -872,7 +872,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Education",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/education"],
+    packages: ["@nabasolution/education"],
     capabilities: ["students", "courses", "grades", "enrollment"],
     dependencies: ["learning-development", "billing-subscription"],
     description: "Students, courses, grading and enrollment administration."
@@ -882,7 +882,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Hospitality",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/hospitality"],
+    packages: ["@nabasolution/hospitality"],
     capabilities: ["rooms", "reservations", "housekeeping", "rates"],
     dependencies: ["commerce", "billing-subscription"],
     description: "Rooms, reservations, housekeeping and dynamic rates."
@@ -892,7 +892,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Restaurant",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/restaurant"],
+    packages: ["@nabasolution/restaurant"],
     capabilities: ["menus", "orders", "tables", "kitchen"],
     dependencies: ["retail-pos", "inventory-warehouse"],
     description: "Menus, table orders, kitchen flow and ingredient inventory."
@@ -902,7 +902,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Agriculture",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/agriculture"],
+    packages: ["@nabasolution/agriculture"],
     capabilities: ["farms", "crops", "harvests", "inputs"],
     dependencies: ["inventory-warehouse", "supply-chain"],
     description: "Farm records, crop cycles, harvests and input tracking."
@@ -912,7 +912,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Automotive",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/automotive"],
+    packages: ["@nabasolution/automotive"],
     capabilities: ["vehicles", "parts", "service-jobs", "warranty"],
     dependencies: ["manufacturing", "inventory-warehouse"],
     description: "Vehicle records, parts catalogs, service jobs and warranties."
@@ -922,7 +922,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Travel",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/travel"],
+    packages: ["@nabasolution/travel"],
     capabilities: ["itineraries", "bookings", "suppliers", "ticketing"],
     dependencies: ["billing-subscription", "crm"],
     description: "Itineraries, bookings, supplier inventory and ticketing."
@@ -932,7 +932,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Insurance",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/insurance"],
+    packages: ["@nabasolution/insurance"],
     capabilities: ["policies", "claims", "underwriting", "premiums"],
     dependencies: ["crm", "financial-management", "fraud-risk"],
     description: "Policies, claims, underwriting and premium accounting."
@@ -942,7 +942,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Banking Operations",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/banking-operations"],
+    packages: ["@nabasolution/banking-operations"],
     capabilities: ["accounts", "transactions", "kyc", "statements"],
     dependencies: ["financial-management", "fraud-risk"],
     description: "Account operations, transactions, KYC and statements."
@@ -952,7 +952,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Fleet",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/fleet"],
+    packages: ["@nabasolution/fleet"],
     capabilities: ["vehicles", "drivers", "telematics", "fuel"],
     dependencies: ["logistics", "asset-maintenance"],
     description: "Fleet vehicles, drivers, telematics and fuel management."
@@ -962,7 +962,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Media",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/media"],
+    packages: ["@nabasolution/media"],
     capabilities: ["assets", "rights", "distribution", "campaigns"],
     dependencies: ["advertising-affiliate", "billing-subscription"],
     description: "Media assets, rights, distribution and campaign delivery."
@@ -972,7 +972,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Events & Ticketing",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/events-ticketing"],
+    packages: ["@nabasolution/events-ticketing"],
     capabilities: ["events", "venues", "tickets", "check-in"],
     dependencies: ["commerce", "payment-management"],
     description: "Events, venues, ticket sales and check-in."
@@ -982,7 +982,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Nonprofit",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/nonprofit"],
+    packages: ["@nabasolution/nonprofit"],
     capabilities: ["donors", "donations", "grants", "programs"],
     dependencies: ["crm", "financial-management"],
     description: "Donors, donations, grants and program reporting."
@@ -992,7 +992,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Professional Services",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/professional-services"],
+    packages: ["@nabasolution/professional-services"],
     capabilities: ["engagements", "time", "billing", "utilization"],
     dependencies: ["crm", "workflow-bpm"],
     description: "Client engagements, time capture, billing and utilization."
@@ -1002,7 +1002,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Telecom",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/telecom"],
+    packages: ["@nabasolution/telecom"],
     capabilities: ["subscribers", "plans", "usage", "provisioning"],
     dependencies: ["billing-subscription", "support"],
     description: "Subscribers, plans, usage rating and service provisioning."
@@ -1012,7 +1012,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Utilities",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/utilities"],
+    packages: ["@nabasolution/utilities"],
     capabilities: ["meters", "readings", "billing", "outages"],
     dependencies: ["billing-subscription", "field-service"],
     description: "Meters, readings, utility billing and outage management."
@@ -1022,7 +1022,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Freight",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/freight"],
+    packages: ["@nabasolution/freight"],
     capabilities: ["loads", "carriers", "rates", "dispatch"],
     dependencies: ["logistics", "fleet"],
     description: "Loads, carrier rates, dispatch and freight settlement."
@@ -1032,7 +1032,7 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     name: "Community",
     group: GROUPS.industry,
     status: "planned",
-    packages: ["@naba/community"],
+    packages: ["@nabasolution/community"],
     capabilities: ["members", "forums", "moderation", "events"],
     dependencies: ["crm", "support"],
     description: "Members, forums, moderation and community events."
@@ -1056,10 +1056,10 @@ export const DOMAIN_CATALOG: DomainCatalogEntry[] = DOMAIN_SEEDS.map((seed) => (
 /* -------------------------------------------------------------------------- */
 
 const STORE_MODULES = [
-  "@naba/commerce",
-  "@naba/inventory",
-  "@naba/payment",
-  "@naba/accounting"
+  "@nabasolution/commerce",
+  "@nabasolution/inventory",
+  "@nabasolution/payment",
+  "@nabasolution/accounting"
 ];
 
 export const SOLUTION_PRESETS: SolutionPreset[] = [
@@ -1067,57 +1067,57 @@ export const SOLUTION_PRESETS: SolutionPreset[] = [
     id: "ecommerce",
     name: "E-commerce",
     description: "Country-aware storefront: catalog, cart, checkout, payments and accounting.",
-    modules: ["@naba/auth", ...STORE_MODULES],
-    optional: ["@naba/email-resend"]
+    modules: ["@nabasolution/auth", ...STORE_MODULES],
+    optional: ["@nabasolution/email-resend"]
   },
   {
     id: "marketplace",
     name: "Marketplace",
     description: "Multi-seller commerce foundation with payments, inventory and auth.",
-    modules: ["@naba/auth", ...STORE_MODULES],
-    optional: ["@naba/email-resend"]
+    modules: ["@nabasolution/auth", ...STORE_MODULES],
+    optional: ["@nabasolution/email-resend"]
   },
   {
     id: "saas",
     name: "SaaS",
     description: "Authenticated application shell with optional billing and accounting.",
-    modules: ["@naba/auth"],
-    optional: ["@naba/payment", "@naba/accounting", "@naba/email-resend"]
+    modules: ["@nabasolution/auth"],
+    optional: ["@nabasolution/payment", "@nabasolution/accounting", "@nabasolution/email-resend"]
   },
   {
     id: "crm",
     name: "CRM",
     description: "Authenticated customer relationship management foundation.",
-    modules: ["@naba/auth"],
-    optional: ["@naba/email-resend"]
+    modules: ["@nabasolution/auth"],
+    optional: ["@nabasolution/email-resend"]
   },
   {
     id: "erp",
     name: "ERP",
     description: "Integrated commerce, stock, payment and accounting operations.",
-    modules: ["@naba/auth", ...STORE_MODULES],
-    optional: ["@naba/email-resend"]
+    modules: ["@nabasolution/auth", ...STORE_MODULES],
+    optional: ["@nabasolution/email-resend"]
   },
   {
     id: "lms",
     name: "LMS",
     description: "Authenticated learning platform foundation.",
-    modules: ["@naba/auth"],
-    optional: ["@naba/email-resend"]
+    modules: ["@nabasolution/auth"],
+    optional: ["@nabasolution/email-resend"]
   },
   {
     id: "booking",
     name: "Booking",
     description: "Reservable inventory with checkout, payments and accounting.",
     modules: [...STORE_MODULES],
-    optional: ["@naba/email-resend"]
+    optional: ["@nabasolution/email-resend"]
   },
   {
     id: "logistics",
     name: "Logistics",
     description: "Stock and fulfillment foundation with optional payments and accounting.",
-    modules: ["@naba/inventory"],
-    optional: ["@naba/payment", "@naba/accounting", "@naba/email-resend"]
+    modules: ["@nabasolution/inventory"],
+    optional: ["@nabasolution/payment", "@nabasolution/accounting", "@nabasolution/email-resend"]
   }
 ];
 
@@ -1130,7 +1130,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "bkash",
     kind: "payment",
     label: "bKash",
-    package: "@naba/payment-bkash",
+    package: "@nabasolution/payment-bkash",
     exportName: "bkashProvider",
     countries: ["BD"],
     sandbox: true
@@ -1139,7 +1139,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "nagad",
     kind: "payment",
     label: "Nagad",
-    package: "@naba/payment-nagad",
+    package: "@nabasolution/payment-nagad",
     exportName: "nagadProvider",
     countries: ["BD"],
     sandbox: true
@@ -1148,7 +1148,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "sslcommerz",
     kind: "payment",
     label: "SSLCommerz",
-    package: "@naba/payment-sslcommerz",
+    package: "@nabasolution/payment-sslcommerz",
     exportName: "sslcommerzProvider",
     countries: ["BD"],
     sandbox: true
@@ -1157,7 +1157,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "stripe",
     kind: "payment",
     label: "Stripe",
-    package: "@naba/payment-stripe",
+    package: "@nabasolution/payment-stripe",
     exportName: "stripeProvider",
     countries: ["US", "GB", "CA", "AE", "SG", "IN"],
     sandbox: true
@@ -1166,7 +1166,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "paypal",
     kind: "payment",
     label: "PayPal",
-    package: "@naba/payment-paypal",
+    package: "@nabasolution/payment-paypal",
     exportName: "paypalProvider",
     countries: ["US", "GB", "CA", "AE", "SG", "SA"],
     sandbox: true
@@ -1175,7 +1175,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "googlepay",
     kind: "payment",
     label: "Google Pay",
-    package: "@naba/payment-googlepay",
+    package: "@nabasolution/payment-googlepay",
     exportName: "googlePayProvider",
     countries: ["US", "GB", "CA", "IN", "SG"],
     sandbox: true
@@ -1184,7 +1184,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "pathao",
     kind: "shipping",
     label: "Pathao",
-    package: "@naba/shipping-pathao",
+    package: "@nabasolution/shipping-pathao",
     exportName: "pathaoProvider",
     countries: ["BD"],
     sandbox: true
@@ -1193,7 +1193,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "steadfast",
     kind: "shipping",
     label: "Steadfast",
-    package: "@naba/shipping-steadfast",
+    package: "@nabasolution/shipping-steadfast",
     exportName: "steadfastProvider",
     countries: ["BD"],
     sandbox: true
@@ -1202,7 +1202,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "usps",
     kind: "shipping",
     label: "USPS",
-    package: "@naba/shipping-usps",
+    package: "@nabasolution/shipping-usps",
     exportName: "uspsProvider",
     countries: ["US"],
     sandbox: true
@@ -1211,7 +1211,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "ups",
     kind: "shipping",
     label: "UPS",
-    package: "@naba/shipping-ups",
+    package: "@nabasolution/shipping-ups",
     exportName: "upsProvider",
     countries: ["US", "GB", "CA", "AE", "IN", "SG", "SA"],
     sandbox: true
@@ -1220,7 +1220,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "fedex",
     kind: "shipping",
     label: "FedEx",
-    package: "@naba/shipping-fedex",
+    package: "@nabasolution/shipping-fedex",
     exportName: "fedexProvider",
     countries: ["US", "GB", "CA", "AE", "IN", "SG", "SA"],
     sandbox: true
@@ -1229,7 +1229,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "bulksms",
     kind: "sms",
     label: "BulkSMS",
-    package: "@naba/sms-bulksms",
+    package: "@nabasolution/sms-bulksms",
     exportName: "bulksmsProvider",
     countries: ["BD"],
     sandbox: true
@@ -1238,7 +1238,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "twilio",
     kind: "sms",
     label: "Twilio",
-    package: "@naba/sms-twilio",
+    package: "@nabasolution/sms-twilio",
     exportName: "twilioProvider",
     countries: ["US", "GB", "CA", "AE", "IN", "SG", "SA", "AU"],
     sandbox: true
@@ -1247,7 +1247,7 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     id: "resend",
     kind: "email",
     label: "Resend",
-    package: "@naba/email-resend",
+    package: "@nabasolution/email-resend",
     exportName: "resendProvider",
     countries: ["*"],
     sandbox: true

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defineConfig, getCountry } from "@naba/core";
+import { defineConfig, getCountry } from "@nabasolution/core";
 import type {
   CountryDefinition,
   Logger,
@@ -9,11 +9,11 @@ import type {
   PaymentProvider,
   StateStore,
   TaxEngine
-} from "@naba/core";
-import { createApp } from "@naba/runtime";
-import { createAccountingModule } from "@naba/accounting";
-import { createInventoryModule } from "@naba/inventory";
-import { createPaymentModule } from "@naba/payment";
+} from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
+import { createAccountingModule } from "@nabasolution/accounting";
+import { createInventoryModule } from "@nabasolution/inventory";
+import { createPaymentModule } from "@nabasolution/payment";
 import { createCommerceModule } from "../src/index.js";
 import { createDurableStore } from "./durable-store.js";
 
@@ -50,7 +50,7 @@ const paymentProvider: PaymentProvider = {
 };
 
 /**
- * Deterministic stand-in for @naba/tax (commerce only needs the core
+ * Deterministic stand-in for @nabasolution/tax (commerce only needs the core
  * `TaxEngine` interface, so tests do not import the tax package directly).
  */
 function testTaxEngine(): TaxEngine {

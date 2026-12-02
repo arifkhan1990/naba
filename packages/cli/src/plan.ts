@@ -1,4 +1,4 @@
-/** Plan resolution and presentation. All install decisions come from @naba/core. */
+/** Plan resolution and presentation. All install decisions come from @nabasolution/core. */
 
 import {
   getRegistry,
@@ -8,7 +8,7 @@ import {
   type PackageManifest,
   type ProjectRequest,
   type ProviderCatalogEntry,
-} from "@naba/core";
+} from "@nabasolution/core";
 import { CliError } from "./errors.js";
 import { keyValue, section, type Style } from "./ui.js";
 import type { ProviderMap } from "./project.js";
@@ -22,7 +22,7 @@ export function loadRegistrySafe(): NabaRegistry {
       "REGISTRY_UNAVAILABLE",
       `Could not load the NABA registry: ${detail}`,
       {
-        hint: "Build the framework first: `pnpm --filter @naba/core build` (or `pnpm build` at the repo root).",
+        hint: "Build the framework first: `pnpm --filter @nabasolution/core build` (or `pnpm build` at the repo root).",
       }
     );
   }
@@ -88,11 +88,11 @@ export interface ModuleSelection {
 }
 
 const MODULE_PACKAGES = {
-  inventory: "@naba/inventory",
-  payment: "@naba/payment",
-  accounting: "@naba/accounting",
-  commerce: "@naba/commerce",
-  auth: "@naba/auth",
+  inventory: "@nabasolution/inventory",
+  payment: "@nabasolution/payment",
+  accounting: "@nabasolution/accounting",
+  commerce: "@nabasolution/commerce",
+  auth: "@nabasolution/auth",
 } as const;
 
 export function moduleSelection(plan: InstallPlan): ModuleSelection {
@@ -108,7 +108,7 @@ export function moduleSelection(plan: InstallPlan): ModuleSelection {
 
 export function findCountryPackage(plan: InstallPlan, registry: NabaRegistry): PackageManifest | undefined {
   const installed = new Set(plan.required.map((pkg) => pkg.name));
-  const fallbackName = `@naba/country-${plan.country.code.toLowerCase()}`;
+  const fallbackName = `@nabasolution/country-${plan.country.code.toLowerCase()}`;
   if (installed.has(fallbackName)) {
     const manifest = registry.getPackage(fallbackName);
     if (manifest) return manifest;

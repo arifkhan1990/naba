@@ -9,7 +9,7 @@
  * Required env: USPS_CLIENT_ID, USPS_CLIENT_SECRET, USPS_BASE_URL.
  */
 
-import { NabaError, money, type ShippingProvider } from "@naba/core";
+import { NabaError, money, type ShippingProvider } from "@nabasolution/core";
 
 const PROVIDER = "USPS";
 const DEFAULT_BASE_URL = "https://apis.usps.com";

@@ -159,8 +159,8 @@ export function validateRegistryData(value: unknown): string[] {
         errors.push(`packages[${index}] must be an object`);
         return;
       }
-      if (typeof entry.name !== "string" || !entry.name.startsWith("@naba/")) {
-        errors.push(`packages[${index}].name must be an @naba/* string`);
+      if (typeof entry.name !== "string" || !entry.name.startsWith("@nabasolution/")) {
+        errors.push(`packages[${index}].name must be an @nabasolution/* string`);
       } else if (seen.has(entry.name)) {
         errors.push(`duplicate package name: ${entry.name}`);
       } else {

@@ -2,7 +2,7 @@
 /**
  * Bump every publishable package (and the repo root) to one version.
  *
- * NABA releases all @naba/* packages together, so a single version string is
+ * NABA releases all @nabasolution/* packages together, so a single version string is
  * the only supported input. Run `pnpm install --lockfile-only` afterwards to
  * refresh the lockfile, then `pnpm verify && pnpm release:check`.
  *

@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { NabaError, normalizeTenantId } from "@naba/core";
-import type { NabaModule } from "@naba/core";
-import { json } from "@naba/runtime";
-import type { AuthRequirement } from "@naba/runtime";
+import { NabaError, normalizeTenantId } from "@nabasolution/core";
+import type { NabaModule } from "@nabasolution/core";
+import { json } from "@nabasolution/runtime";
+import type { AuthRequirement } from "@nabasolution/runtime";
 
-export type { AuthRequirement } from "@naba/runtime";
-export { createAuthGuard } from "@naba/runtime";
+export type { AuthRequirement } from "@nabasolution/runtime";
+export { createAuthGuard } from "@nabasolution/runtime";
 
 export interface AuthService {
   sign(payload: Record<string, unknown>, ttlSeconds?: number): string;

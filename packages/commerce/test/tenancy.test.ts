@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defineConfig, getCountry, NabaError } from "@naba/core";
+import { defineConfig, getCountry, NabaError } from "@nabasolution/core";
 import type {
   CountryDefinition,
   Logger,
   NabaModule,
   PaymentProvider,
   StateStore
-} from "@naba/core";
-import { createApp } from "@naba/runtime";
-import { createAccountingModule } from "@naba/accounting";
-import { createInventoryModule } from "@naba/inventory";
-import { createPaymentModule } from "@naba/payment";
+} from "@nabasolution/core";
+import { createApp } from "@nabasolution/runtime";
+import { createAccountingModule } from "@nabasolution/accounting";
+import { createInventoryModule } from "@nabasolution/inventory";
+import { createPaymentModule } from "@nabasolution/payment";
 import { createCommerceModule } from "../src/index.js";
 import { createDurableStore } from "./durable-store.js";
 

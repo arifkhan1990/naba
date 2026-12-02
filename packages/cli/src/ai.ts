@@ -6,7 +6,7 @@
  * no secrets, no project metadata. Any failure falls back to heuristics.
  */
 
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 import { candidateModuleName, validateModuleName } from "./module-name.js";
 import { plannedOnlyCapabilities, registryCapabilities } from "./registry-vocab.js";
 
@@ -149,7 +149,7 @@ export async function requestAiIntent(
     "You convert a product request into NABA install-plan hints.",
     "Return ONLY a JSON object with optional keys: country, preset, addPackages, addProviders.",
     "Use only identifiers from the vocabulary. Do not invent package names.",
-    "addPackages must be installable @naba/* package names that exist and are implemented.",
+    "addPackages must be installable @nabasolution/* package names that exist and are implemented.",
     "addProviders must be provider ids from the PROVIDERS list.",
     "",
     vocabulary(registry),

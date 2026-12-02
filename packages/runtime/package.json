@@ -1,5 +1,5 @@
 {
-  "name": "@naba/runtime",
+  "name": "@nabasolution/runtime",
   "version": "0.1.0",
   "description": "HTTP server, router, services, event bus and module lifecycle for NABA.",
   "keywords": [
@@ -41,7 +41,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@naba/core": "workspace:*"
+    "@nabasolution/core": "workspace:*"
   },
   "devDependencies": {},
   "publishConfig": {

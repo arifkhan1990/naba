@@ -55,7 +55,7 @@ real network. When merchant credentials exist, import the live factory from the
 same package instead of the sandbox export:
 
 ```ts
-import { createStripeLiveProvider } from "@naba/payment-stripe";
+import { createStripeLiveProvider } from "@nabasolution/payment-stripe";
 const stripe = createStripeLiveProvider(); // reads STRIPE_* from the environment
 ```
 
@@ -78,7 +78,7 @@ certification remain external prerequisites.
 ## Persistence
 
 Orders, stock, payments and journals are persisted through
-`@naba/database-postgres` (embedded PGlite by default).
+`@nabasolution/database-postgres` (embedded PGlite by default).
 
 - Data directory: `NABA_DATA_DIR` (default `.naba/data`).
 - External PostgreSQL: set
@@ -91,25 +91,25 @@ Orders, stock, payments and journals are persisted through
 
 ## Modules
 
-- `@naba/core` — base
-- `@naba/accounting` — preset:ecommerce
-- `@naba/auth-oidc` — dependency:@naba/auth
-- `@naba/auth` — preset:ecommerce
-- `@naba/inventory` — preset:ecommerce
-- `@naba/payment` — preset:ecommerce
-- `@naba/tax` — dependency:@naba/commerce
-- `@naba/commerce` — preset:ecommerce
-- `@naba/country-us` — country:US
-- `@naba/persistence` — dependency:@naba/database-postgres
-- `@naba/database-postgres` — database:postgresql
-- `@naba/payment-googlepay` — provider:payment:googlepay
-- `@naba/payment-paypal` — provider:payment:paypal
-- `@naba/payment-stripe` — provider:payment:stripe
-- `@naba/runtime` — base
-- `@naba/shipping-fedex` — provider:shipping:fedex
-- `@naba/shipping-ups` — provider:shipping:ups
-- `@naba/shipping-usps` — provider:shipping:usps
-- `@naba/sms-twilio` — provider:sms:twilio
+- `@nabasolution/core` — base
+- `@nabasolution/accounting` — preset:ecommerce
+- `@nabasolution/auth-oidc` — dependency:@nabasolution/auth
+- `@nabasolution/auth` — preset:ecommerce
+- `@nabasolution/inventory` — preset:ecommerce
+- `@nabasolution/payment` — preset:ecommerce
+- `@nabasolution/tax` — dependency:@nabasolution/commerce
+- `@nabasolution/commerce` — preset:ecommerce
+- `@nabasolution/country-us` — country:US
+- `@nabasolution/persistence` — dependency:@nabasolution/database-postgres
+- `@nabasolution/database-postgres` — database:postgresql
+- `@nabasolution/payment-googlepay` — provider:payment:googlepay
+- `@nabasolution/payment-paypal` — provider:payment:paypal
+- `@nabasolution/payment-stripe` — provider:payment:stripe
+- `@nabasolution/runtime` — base
+- `@nabasolution/shipping-fedex` — provider:shipping:fedex
+- `@nabasolution/shipping-ups` — provider:shipping:ups
+- `@nabasolution/shipping-usps` — provider:shipping:usps
+- `@nabasolution/sms-twilio` — provider:sms:twilio
 
 ## Structure
 
@@ -177,8 +177,8 @@ Manage this project from its root:
 
 ```bash
 naba inspect
-naba add @naba/auth --dry-run
-naba remove @naba/accounting --yes
+naba add @nabasolution/auth --dry-run
+naba remove @nabasolution/accounting --yes
 naba ask "add subscriptions and SMS notifications"
 naba business list
 naba doctor

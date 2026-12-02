@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { NabaRegistry } from "@naba/core";
+import type { NabaRegistry } from "@nabasolution/core";
 import { runAiGenerate } from "../src/commands/ai-generate.js";
 import { runCli } from "../src/index.js";
 import { createContext, type CommandContext } from "../src/context.js";

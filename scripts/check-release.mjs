@@ -3,7 +3,7 @@
  * Release readiness check for the workspace packages.
  *
  * Validates package metadata and produces `npm pack --dry-run` artifacts for
- * every publishable @naba/* package. Does not publish or contact a registry.
+ * every publishable @nabasolution/* package. Does not publish or contact a registry.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -34,15 +34,15 @@ for (const dir of packageDirs.sort()) {
   const pkgPath = join(dir, "package.json");
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
   const rel = dir.slice(root.length + 1);
-  if (!pkg.name?.startsWith("@naba/")) {
-    errors.push(`${rel}: package name must be scoped @naba/*`);
+  if (!pkg.name?.startsWith("@nabasolution/")) {
+    errors.push(`${rel}: package name must be scoped @nabasolution/*`);
     continue;
   }
   if (!pkg.version) errors.push(`${rel}: missing version`);
   else versions.add(pkg.version);
   if (!pkg.exports?.["."]?.import) errors.push(`${rel}: missing exports["."].import`);
   if (!pkg.files?.includes("dist")) errors.push(`${rel}: files must include dist`);
-  if (!pkg.description || /^NABA @naba\/\S+ package$/.test(pkg.description)) {
+  if (!pkg.description || /^NABA @nabasolution\/\S+ package$/.test(pkg.description)) {
     errors.push(`${rel}: missing a real description`);
   }
   if (pkg.license !== "MIT") errors.push(`${rel}: license must be MIT`);
@@ -54,10 +54,10 @@ for (const dir of packageDirs.sort()) {
   if (!existsSync(join(dir, "dist", "src", "index.js"))) {
     errors.push(`${rel}: dist/src/index.js missing (run pnpm build)`);
   }
-  if (pkg.name === "@naba/cli") {
+  if (pkg.name === "@nabasolution/cli") {
     if (!pkg.files?.includes("templates")) errors.push(`${rel}: files must include templates`);
     if (!existsSync(join(dir, "templates", "base"))) {
-      errors.push(`${rel}: templates/base missing (run pnpm build for @naba/cli)`);
+      errors.push(`${rel}: templates/base missing (run pnpm build for @nabasolution/cli)`);
     }
   }
   const manifestNote = existsSync(join(dir, "naba.package.json")) ? "present" : "catalog only";

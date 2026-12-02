@@ -43,13 +43,13 @@ provisioning), product scope (57 business domains), and architecture
 
 ```
                      ┌──────────────────────────────┐
- Developer ─────────▶│  @naba/cli  (conversational)│
+ Developer ─────────▶│  @nabasolution/cli  (conversational)│
                      │  create / add / ask / inspect│
                      └──────────────┬───────────────┘
                                     │ ProjectRequest
                                     ▼
                      ┌──────────────────────────────┐
-                     │  @naba/core                 │
+                     │  @nabasolution/core                 │
                      │  registry · resolver ·       │
                      │  country engine · money ·    │
                      │  events · errors             │
@@ -64,18 +64,18 @@ provisioning), product scope (57 business domains), and architecture
                                  │ createApp()
                                  ▼
    ┌──────────────────────────────────────────────────────────┐
-   │  @naba/runtime                                          │
+   │  @nabasolution/runtime                                          │
    │  HTTP · router · services · event bus · module lifecycle │
    └───────┬───────────────┬───────────────┬──────────────────┘
            │               │               │
-     @naba/inventory  @naba/payment  @naba/commerce
+     @nabasolution/inventory  @nabasolution/payment  @nabasolution/commerce
            │               │               │
            └───────────────┴───────┬───────┘
                                    │
-                            @naba/accounting
+                            @nabasolution/accounting
                                    │
                     country packs + provider adapters
-             (@naba/country-bd, @naba/payment-bkash, ...)
+             (@nabasolution/country-bd, @nabasolution/payment-bkash, ...)
 ```
 
 ### Layers
@@ -85,7 +85,7 @@ provisioning), product scope (57 business domains), and architecture
 | CLI | Conversational setup, plan preview, generation, inspection, `generate module` / `ai generate` / `optimize` / `audit` / `integrations status` | Implemented |
 | Core | Registry, resolver, country engine, money, events, errors, tenancy helpers; optional `PaymentProvider.verifyWebhook` | Implemented |
 | Runtime | HTTP, routing, DI container, module lifecycle, CORS, health, rate limiting, request IDs, metrics, audit (file or chained DB), security headers, optional `authorize` hook, injectable `rateLimiter`/`auditSink` | Implemented |
-| Auth | HMAC tokens + RBAC `authorize`; OIDC/JWT verification (`@naba/auth-oidc`, HTTPS JWKS, RS256/ES256) selected by env; HMAC token route absent in OIDC mode, partial config fails closed | Implemented (IdP provisioning external) |
+| Auth | HMAC tokens + RBAC `authorize`; OIDC/JWT verification (`@nabasolution/auth-oidc`, HTTPS JWKS, RS256/ES256) selected by env; HMAC token route absent in OIDC mode, partial config fails closed | Implemented (IdP provisioning external) |
 | Persistence | `StateStore` (memory, file, PostgreSQL/PGlite) with schema + migration table (v1–v5); shared Postgres runtime (rate limit, SHA-256 chained audit with retention + verification, writer lease) | Implemented |
 | Tax | Country/US-state engine (rules v2), region/category-aware quotes, economic-nexus evaluation (calendar/rolling), formula-injection-safe filing CSV | Implemented (no tax-authority calls) |
 | Business modules | Commerce, inventory, payment, accounting, auth — tenant-scoped, snapshot-persisted; signature-verified webhooks confirm/cancel orders | Implemented |
@@ -172,7 +172,7 @@ NABA/
   servers from `global-setup.ts` and runs 5 specs — BD full flow, US CA tax +
   shipping re-quote, admin auth 401/403/200 — on three engines (15 tests).
   The E2E package is excluded from `pnpm test` (unit scope): run
-  `pnpm --filter @naba/e2e test` for the Chromium set or `test:all` for all
+  `pnpm --filter @nabasolution/e2e test` for the Chromium set or `test:all` for all
   three. Tests run serially
   because the examples share seeded stock. See `e2e/README.md`.
 
@@ -248,7 +248,7 @@ interface CountryDefinition {
 Bangladesh, for example, resolves to BDT, `bn-BD`, `Asia/Dhaka`, `+880`,
 4-digit postal codes, 15% VAT, and default providers bKash/Nagad/SSLCommerz +
 Pathao/Steadfast + BulkSMS. The United States resolves to USD, `en-US`,
-`+1`, ZIP validation, state-level sales tax through `@naba/tax` (19 state base
+`+1`, ZIP validation, state-level sales tax through `@nabasolution/tax` (19 state base
 rates, unknown regions 0), and Stripe/PayPal/Google Pay + USPS/UPS/FedEx +
 Twilio.
 
@@ -271,7 +271,7 @@ country pack.
 
 ## 5. Runtime
 
-`@naba/runtime` is deliberately small:
+`@nabasolution/runtime` is deliberately small:
 
 - `createApp({ config, modules })` builds the application;
 - modules register services and routes during `register(context)`;
@@ -367,7 +367,7 @@ persistent outbox is roadmap work).
 
 1. `GET /api/catalog` returns products with live stock.
 2. `POST /api/cart/quote` validates items, reserves nothing, computes subtotal,
-   tax through `@naba/tax` (country default, `region` for US states, and the
+   tax through `@nabasolution/tax` (country default, `region` for US states, and the
    product's `taxCategory` under effective-dated v2 rules) and a shipping
    quote; the response may carry `taxRate` and `taxJurisdiction`.
 3. `POST /api/checkout` validates customer phone/postal code, atomically
@@ -468,9 +468,9 @@ interface StateStore {
 }
 ```
 
-- `@naba/persistence` provides the memory and file adapters (file writes are
+- `@nabasolution/persistence` provides the memory and file adapters (file writes are
   atomic: temp file + rename, one JSON file per key).
-- `@naba/database-postgres` provides the PostgreSQL adapter: embedded PGlite
+- `@nabasolution/database-postgres` provides the PostgreSQL adapter: embedded PGlite
   by default under `NABA_DATA_DIR` (default `.naba/data`), or `pg` against a
   real server when `DATABASE_URL` is set. It creates `naba_state(key, value,
   updated_at)` plus a `naba_migrations(version, name, applied_at)` table —
@@ -567,7 +567,7 @@ Implemented through v0.4:
 - `POST /api/auth/token` is issuer-key gated: production returns 503 until
   `NABA_AUTH_ISSUER_KEY` is set, and a matching `x-naba-issuer-key`
   (constant-time compare) is required afterwards.
-- **OIDC SSO verification** (`@naba/auth-oidc`): when `NABA_OIDC_ISSUER`,
+- **OIDC SSO verification** (`@nabasolution/auth-oidc`): when `NABA_OIDC_ISSUER`,
   `NABA_OIDC_AUDIENCE` and `NABA_OIDC_JWKS_URI` are set, generated admin
   guards verify IdP-issued JWTs — JWKS via `jose`, RS256/ES256 algorithm
   allowlist, issuer/audience/exp enforced, clock tolerance, cached keys,
@@ -660,7 +660,7 @@ architecture honest and gives the ecosystem a machine-readable backlog.
 ## 11. Deliberate non-goals (still true for v0.4)
 
 - Replacing npm/pnpm with a new package registry.
-- Publishing `@naba/*` packages to npm (the workspace is source-distributed;
+- Publishing `@nabasolution/*` packages to npm (the workspace is source-distributed;
   `pnpm release:check` — 34 packages packable — and the release workflow
   exist, but publishing needs an npm token, a version bump from `0.1.0`, and
   happens outside this milestone).

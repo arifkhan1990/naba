@@ -1,5 +1,5 @@
 {
-  "name": "@naba/shipping-fedex",
+  "name": "@nabasolution/shipping-fedex",
   "version": "0.1.0",
   "description": "FedEx sandbox shipping adapter.",
   "naba": {
@@ -19,7 +19,7 @@
     "maturity": "beta",
     "implemented": true,
     "dependencies": {
-      "@naba/core": "^0.1.0"
+      "@nabasolution/core": "^0.1.0"
     },
     "provides": [
       "shipping.fedex"

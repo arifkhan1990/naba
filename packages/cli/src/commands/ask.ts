@@ -1,7 +1,7 @@
 /** `naba ask` — natural language intent -> validated plan changes. */
 
 import { join } from "node:path";
-import type { NabaRegistry, ProjectRequest, ProviderCatalogEntry } from "@naba/core";
+import type { NabaRegistry, ProjectRequest, ProviderCatalogEntry } from "@nabasolution/core";
 import { type ParsedArgs, flagBool } from "../args.js";
 import { CliError } from "../errors.js";
 import { type CommandContext, printJson, registryOf } from "../context.js";

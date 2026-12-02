@@ -8,7 +8,7 @@
  * Required env: BULKSMS_USERNAME, BULKSMS_PASSWORD, BULKSMS_BASE_URL.
  */
 
-import { NabaError, type SmsProvider } from "@naba/core";
+import { NabaError, type SmsProvider } from "@nabasolution/core";
 
 const PROVIDER = "BulkSMS";
 const DEFAULT_BASE_URL = "https://api.bulksms.com";

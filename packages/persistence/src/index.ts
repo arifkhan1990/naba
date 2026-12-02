@@ -1,8 +1,8 @@
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
-import { NabaError } from "@naba/core";
-import type { StateStore } from "@naba/core";
+import { NabaError } from "@nabasolution/core";
+import type { StateStore } from "@nabasolution/core";
 
 /**
  * StateStore implementations for NABA.
