@@ -55,6 +55,21 @@ test("embedded PGlite store initializes, saves, loads and deletes", async () => 
   }
 });
 
+test("PGlite creates a missing nested data directory", async () => {
+  const root = await tempDir();
+  try {
+    const dataDir = join(root, "fresh", "nested", "data");
+    const store = await createPostgresStateStore({ dataDir });
+    await store.init();
+    await store.save("smoke", { version: 1, ok: true });
+    assert.deepEqual(await store.load("smoke"), { version: 1, ok: true });
+    await store.close();
+    assert.equal(existsSync(dataDir), true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("PGlite state survives a new store instance and records its migration", async () => {
   const directory = await tempDir();
   try {

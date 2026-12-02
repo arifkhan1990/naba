@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { mkdir } from "node:fs/promises";
 import { hostname } from "node:os";
 import { NabaError } from "@naba/core";
 import type { StateStore } from "@naba/core";
@@ -223,6 +224,9 @@ async function createPgliteDriver(dataDir: string): Promise<SqlDriver> {
   const { PGlite } = await import("@electric-sql/pglite");
   let database: InstanceType<typeof PGlite>;
   try {
+    // PGlite creates the leaf directory but not missing parents. A fresh
+    // checkout has no `.naba/`, so create the whole path first.
+    await mkdir(dataDir, { recursive: true });
     database = new PGlite(dataDir);
     await database.waitReady;
   } catch (error) {
