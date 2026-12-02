@@ -58,6 +58,7 @@ pnpm build
 
 node packages/cli/dist/src/index.js create examples/my-store \
   --country BD --preset ecommerce --yes --local
+pnpm install
 pnpm --filter my-store start
 ```
 
