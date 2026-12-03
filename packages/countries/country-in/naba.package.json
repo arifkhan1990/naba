@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/country-in",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "India country pack: INR, en-IN, GST 18%.",
   "naba": {
     "apiVersion": "1",

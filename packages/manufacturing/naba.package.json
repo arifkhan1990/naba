@@ -1,0 +1,53 @@
+{
+  "name": "@nabasolution/manufacturing",
+  "version": "0.1.1",
+  "description": "Tenant-scoped manufacturing: work centers, BOMs, routings, work orders, production reporting and quality.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "business-domain",
+    "domain": "manufacturing",
+    "countries": [
+      "*"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@nabasolution/core": "^0.1.0",
+      "@nabasolution/runtime": "^0.1.0"
+    },
+    "optionalDependencies": {
+      "@nabasolution/inventory": "^0.1.0"
+    },
+    "provides": [
+      "manufacturing.work-centers",
+      "manufacturing.boms",
+      "manufacturing.routings",
+      "manufacturing.work-orders",
+      "manufacturing.production",
+      "manufacturing.quality"
+    ],
+    "permissions": [
+      "manufacturing.read",
+      "manufacturing.write",
+      "manufacturing.execute",
+      "manufacturing.quality"
+    ],
+    "events": {
+      "publishes": [
+        "manufacturing.work_center.created",
+        "manufacturing.bom.created",
+        "manufacturing.bom.activated",
+        "manufacturing.bom.archived",
+        "manufacturing.routing.created",
+        "manufacturing.work_order.created",
+        "manufacturing.work_order.released",
+        "manufacturing.work_order.started",
+        "manufacturing.production.reported",
+        "manufacturing.work_order.completed",
+        "manufacturing.work_order.cancelled",
+        "manufacturing.quality_inspection.completed"
+      ],
+      "subscribes": []
+    }
+  }
+}

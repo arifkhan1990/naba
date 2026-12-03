@@ -12,6 +12,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { VERSION } from "../src/index.js";
 
 const cliPath = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "index.js");
 const tempRoot = "/tmp/opencode";
@@ -83,7 +84,7 @@ test("naba --version and --help work without a registry", () => {
   try {
     const version = runCli(["--version"], dir);
     assert.equal(version.status, 0);
-    assert.match(version.stdout.trim(), /^0\.1\.0$/);
+    assert.match(version.stdout.trim(), new RegExp(`^${VERSION.replace(/\./g, "\\.")}$`));
     const help = runCli(["--help"], dir);
     assert.equal(help.status, 0);
     assert.match(help.stdout, /naba create/);

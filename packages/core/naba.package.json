@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Registry, configuration, money, events, logging and country primitives.",
   "naba": {
     "apiVersion": "1",

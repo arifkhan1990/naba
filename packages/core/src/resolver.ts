@@ -143,11 +143,25 @@ export function resolveInstallPlan(
     if (registry.hasPackage(frontendPackage)) addRequired(frontendPackage, `frontend:${frontend}`);
   }
 
-  /* Rule 9: providers — explicit ids win, otherwise country defaults. */
+  /* Rule 9: providers — explicit ids win, otherwise country defaults for
+   * presets that actually use them. A CRM or procurement project must not pull
+   * bKash/Pathao just because the country pack lists them. */
+  const selectedModules = new Set([
+    ...effectivePreset.modules,
+    ...(input.modules ?? []).map((name) => String(name ?? "").trim())
+  ]);
+  const wantsCommerce = selectedModules.has("@nabasolution/commerce");
+  const wantsPayments = selectedModules.has("@nabasolution/payment") || wantsCommerce;
+  const wantsShipping = wantsCommerce || effectivePreset.id === "logistics";
+  const wantsSms = wantsCommerce;
   const selections: Record<ProviderKind, string[]> = {
-    payment: normalizeIdList(input.payments) ?? [...effectiveCountry.payments],
-    shipping: normalizeIdList(input.shipping) ?? [...effectiveCountry.shipping],
-    sms: normalizeIdList(input.sms) ?? [...effectiveCountry.sms],
+    payment:
+      normalizeIdList(input.payments) ??
+      (wantsPayments ? [...effectiveCountry.payments] : []),
+    shipping:
+      normalizeIdList(input.shipping) ??
+      (wantsShipping ? [...effectiveCountry.shipping] : []),
+    sms: normalizeIdList(input.sms) ?? (wantsSms ? [...effectiveCountry.sms] : []),
     email: normalizeIdList(input.email) ?? []
   };
 

@@ -29,13 +29,13 @@ function workspacePackageNames(): Set<string> {
   return names;
 }
 
-test("registry has exactly 61 domains, 8 countries, 14 providers, 8 presets", () => {
+test("registry has exactly 61 domains, 8 countries, 14 providers, 11 presets", () => {
   const registry = getRegistry();
   assert.equal(registry.data.schemaVersion, 1);
   assert.equal(registry.data.domains.length, 61);
   assert.equal(registry.data.countries.length, 8);
   assert.equal(registry.data.providers.length, 14);
-  assert.equal(registry.data.presets.length, 8);
+  assert.equal(registry.data.presets.length, 11);
   assert.equal(new Set(registry.data.domains.map((domain) => domain.id)).size, 61);
 });
 
@@ -62,12 +62,22 @@ test("domain graph is internally consistent (deps exist, 1-4 packages, 4-8 capab
   }
 });
 
-test("exactly four domains are implemented", () => {
+test("exactly nine domains are implemented", () => {
   const implemented = getRegistry()
     .listDomains({ status: "implemented" })
     .map((domain) => domain.id)
     .sort();
-  assert.deepEqual(implemented, ["accounting", "commerce", "inventory-warehouse", "payment-management"]);
+  assert.deepEqual(implemented, [
+    "accounting",
+    "commerce",
+    "crm",
+    "hrm",
+    "inventory-warehouse",
+    "manufacturing",
+    "payment-management",
+    "payroll",
+    "procurement"
+  ]);
 });
 
 test("package names are unique and every manifest exists in the workspace", () => {
@@ -110,7 +120,7 @@ test("package type counts match the workspace layout", () => {
     devtool: 1,
     backend: 2,
     security: 1,
-    "business-domain": 5,
+    "business-domain": 10,
     "business-capability": 1,
     country: 8,
     integration: 14

@@ -11,3 +11,4 @@ coverage/
 *.log
 release/
 packages/cli/templates/
+pnpm-publish-summary.json

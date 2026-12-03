@@ -1,0 +1,53 @@
+{
+  "name": "@nabasolution/crm",
+  "version": "0.1.1",
+  "description": "Tenant-scoped CRM: accounts, contacts, leads, opportunities, activities and pipeline analytics.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "business-domain",
+    "domain": "crm",
+    "countries": [
+      "*"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@nabasolution/core": "^0.1.0",
+      "@nabasolution/runtime": "^0.1.0"
+    },
+    "provides": [
+      "crm.accounts",
+      "crm.contacts",
+      "crm.leads",
+      "crm.opportunities",
+      "crm.activities",
+      "crm.pipeline"
+    ],
+    "permissions": [
+      "crm.read",
+      "crm.write",
+      "crm.leads.manage",
+      "crm.opportunities.manage"
+    ],
+    "events": {
+      "publishes": [
+        "crm.account.created",
+        "crm.account.updated",
+        "crm.account.archived",
+        "crm.contact.created",
+        "crm.contact.updated",
+        "crm.lead.created",
+        "crm.lead.qualified",
+        "crm.lead.converted",
+        "crm.lead.disqualified",
+        "crm.opportunity.created",
+        "crm.opportunity.stage_changed",
+        "crm.opportunity.won",
+        "crm.opportunity.lost",
+        "crm.activity.logged",
+        "crm.activity.completed"
+      ],
+      "subscribes": []
+    }
+  }
+}

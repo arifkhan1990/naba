@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/payment-sslcommerz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SSLCommerz sandbox payment adapter for Bangladesh.",
   "keywords": [
     "naba",

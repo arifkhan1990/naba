@@ -8,6 +8,7 @@ import { mutateProject } from "../src/commands/addremove.js";
 import { providerMap, selectedProviders } from "../src/plan.js";
 import { renderNabaConfig, type RenderContext } from "../src/render.js";
 import { findTemplatesRoot } from "../src/fsutil.js";
+import { VERSION } from "../src/index.js";
 import { bdPlan, fixtureRegistry, usPlan, withPersistence } from "./fixtures.js";
 
 const templatesRoot = findTemplatesRoot(process.cwd());
@@ -168,7 +169,7 @@ test("generate US project includes only US providers", () => {  const dir = make
     assert.match(seed, /amount: 1999/);
 
     const pkg = JSON.parse(read(join(dir, "package.json"))) as { dependencies: Record<string, string> };
-    assert.equal(pkg.dependencies["@nabasolution/core"], "^0.1.0");
+    assert.equal(pkg.dependencies["@nabasolution/core"], `^${VERSION}`);
 
     const config = read(join(dir, "naba.config.ts"));
     assert.match(config, /payments: \["stripe","paypal"\]/);

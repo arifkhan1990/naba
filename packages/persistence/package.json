@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/persistence",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "StateStore implementations: in-memory and atomic JSON files.",
   "keywords": [
     "naba",

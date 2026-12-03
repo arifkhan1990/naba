@@ -1,0 +1,52 @@
+{
+  "name": "@nabasolution/hrm",
+  "version": "0.1.1",
+  "description": "Tenant-scoped HRM: departments, positions, employees, contracts, attendance, shifts and leave.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "business-domain",
+    "domain": "hrm",
+    "countries": [
+      "*"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@nabasolution/core": "^0.1.0",
+      "@nabasolution/runtime": "^0.1.0"
+    },
+    "provides": [
+      "hrm.departments",
+      "hrm.positions",
+      "hrm.employees",
+      "hrm.contracts",
+      "hrm.attendance",
+      "hrm.shifts",
+      "hrm.leave"
+    ],
+    "permissions": [
+      "hrm.read",
+      "hrm.write",
+      "hrm.approve"
+    ],
+    "events": {
+      "publishes": [
+        "hrm.department.created",
+        "hrm.position.created",
+        "hrm.shift.created",
+        "hrm.employee.created",
+        "hrm.employee.updated",
+        "hrm.employee.activated",
+        "hrm.employee.terminated",
+        "hrm.contract.created",
+        "hrm.contract.ended",
+        "hrm.attendance.recorded",
+        "hrm.leave.requested",
+        "hrm.leave.approved",
+        "hrm.leave.rejected",
+        "hrm.leave.cancelled"
+      ],
+      "subscribes": []
+    }
+  }
+}

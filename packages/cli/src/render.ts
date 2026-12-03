@@ -188,6 +188,11 @@ export function renderServer(ctx: RenderContext): string {
   if (modules.payment) imports.push('import { createPaymentModule } from "@nabasolution/payment";');
   if (modules.accounting) imports.push('import { createAccountingModule } from "@nabasolution/accounting";');
   if (modules.commerce) imports.push('import { createCommerceModule } from "@nabasolution/commerce";');
+  if (modules.crm) imports.push('import { createCrmModule } from "@nabasolution/crm";');
+  if (modules.procurement) imports.push('import { createProcurementModule } from "@nabasolution/procurement";');
+  if (modules.manufacturing) imports.push('import { createManufacturingModule } from "@nabasolution/manufacturing";');
+  if (modules.hrm) imports.push('import { createHrmModule } from "@nabasolution/hrm";');
+  if (modules.payroll) imports.push('import { createPayrollModule } from "@nabasolution/payroll";');
   if (modules.auth) imports.push('import { createAuthGuard, createAuthModule } from "@nabasolution/auth";');
   if (hasOidc) {
     imports.push('import { createOidcAuthorize, createOidcVerifier } from "@nabasolution/auth-oidc";');
@@ -267,6 +272,33 @@ export function renderServer(ctx: RenderContext): string {
     if (hasTax) options.push("taxEngine");
     instance.push(`const commerce = createCommerceModule({ ${options.join(", ")} });`);
   }
+  if (modules.crm) {
+    const options: string[] = [`currency: ${q(plan.country.currency)}`];
+    if (hasDatabase) options.push("store");
+    instance.push(`const crm = createCrmModule({ ${options.join(", ")} });`);
+  }
+  if (modules.procurement) {
+    const options: string[] = [`currency: ${q(plan.country.currency)}`];
+    if (hasDatabase) options.push("store");
+    instance.push(`const procurement = createProcurementModule({ ${options.join(", ")} });`);
+  }
+  if (modules.manufacturing) {
+    const options: string[] = [];
+    if (hasDatabase) options.push("store");
+    instance.push(
+      `const manufacturing = createManufacturingModule(${options.length > 0 ? `{ ${options.join(", ")} }` : ""});`
+    );
+  }
+  if (modules.hrm) {
+    const options: string[] = [`currency: ${q(plan.country.currency)}`];
+    if (hasDatabase) options.push("store");
+    instance.push(`const hrm = createHrmModule({ ${options.join(", ")} });`);
+  }
+  if (modules.payroll) {
+    const options: string[] = [`currency: ${q(plan.country.currency)}`];
+    if (hasDatabase) options.push("store");
+    instance.push(`const payroll = createPayrollModule({ ${options.join(", ")} });`);
+  }
   if (modules.auth) {
     instance.push("const auth = createAuthModule();");
     instance.push("const adminGuards = {");
@@ -276,6 +308,22 @@ export function renderServer(ctx: RenderContext): string {
     instance.push('  payments: createAuthGuard(auth.service, { permission: "payments.read" }),');
     instance.push('  paymentVerify: createAuthGuard(auth.service, { permission: "payments.verify" }),');
     instance.push('  inventory: createAuthGuard(auth.service, { permission: "inventory.read" }),');
+    instance.push('  crmRead: createAuthGuard(auth.service, { permission: "crm.read" }),');
+    instance.push('  crmWrite: createAuthGuard(auth.service, { permission: "crm.write" }),');
+    instance.push('  procurementRead: createAuthGuard(auth.service, { permission: "procurement.read" }),');
+    instance.push('  procurementWrite: createAuthGuard(auth.service, { permission: "procurement.write" }),');
+    instance.push('  procurementApprove: createAuthGuard(auth.service, { permission: "procurement.approve" }),');
+    instance.push('  procurementReceive: createAuthGuard(auth.service, { permission: "procurement.receive" }),');
+    instance.push('  procurementMatch: createAuthGuard(auth.service, { permission: "procurement.match" }),');
+    instance.push('  manufacturingRead: createAuthGuard(auth.service, { permission: "manufacturing.read" }),');
+    instance.push('  manufacturingWrite: createAuthGuard(auth.service, { permission: "manufacturing.write" }),');
+    instance.push('  manufacturingExecute: createAuthGuard(auth.service, { permission: "manufacturing.execute" }),');
+    instance.push('  manufacturingQuality: createAuthGuard(auth.service, { permission: "manufacturing.quality" }),');
+    instance.push('  hrmRead: createAuthGuard(auth.service, { permission: "hrm.read" }),');
+    instance.push('  hrmWrite: createAuthGuard(auth.service, { permission: "hrm.write" }),');
+    instance.push('  hrmApprove: createAuthGuard(auth.service, { permission: "hrm.approve" }),');
+    instance.push('  payrollRead: createAuthGuard(auth.service, { permission: "payroll.read" }),');
+    instance.push('  payrollWrite: createAuthGuard(auth.service, { permission: "payroll.write" }),');
     instance.push('  system: createAuthGuard(auth.service, { permission: "system.read" }),');
     instance.push("};");
     if (hasOidc) {
@@ -302,6 +350,22 @@ export function renderServer(ctx: RenderContext): string {
       instance.push('      payments: createOidcAuthorize(oidcVerifier, { permission: "payments.read" }),');
       instance.push('      paymentVerify: createOidcAuthorize(oidcVerifier, { permission: "payments.verify" }),');
       instance.push('      inventory: createOidcAuthorize(oidcVerifier, { permission: "inventory.read" }),');
+      instance.push('      crmRead: createOidcAuthorize(oidcVerifier, { permission: "crm.read" }),');
+      instance.push('      crmWrite: createOidcAuthorize(oidcVerifier, { permission: "crm.write" }),');
+      instance.push('      procurementRead: createOidcAuthorize(oidcVerifier, { permission: "procurement.read" }),');
+      instance.push('      procurementWrite: createOidcAuthorize(oidcVerifier, { permission: "procurement.write" }),');
+      instance.push('      procurementApprove: createOidcAuthorize(oidcVerifier, { permission: "procurement.approve" }),');
+      instance.push('      procurementReceive: createOidcAuthorize(oidcVerifier, { permission: "procurement.receive" }),');
+      instance.push('      procurementMatch: createOidcAuthorize(oidcVerifier, { permission: "procurement.match" }),');
+      instance.push('      manufacturingRead: createOidcAuthorize(oidcVerifier, { permission: "manufacturing.read" }),');
+      instance.push('      manufacturingWrite: createOidcAuthorize(oidcVerifier, { permission: "manufacturing.write" }),');
+      instance.push('      manufacturingExecute: createOidcAuthorize(oidcVerifier, { permission: "manufacturing.execute" }),');
+      instance.push('      manufacturingQuality: createOidcAuthorize(oidcVerifier, { permission: "manufacturing.quality" }),');
+      instance.push('      hrmRead: createOidcAuthorize(oidcVerifier, { permission: "hrm.read" }),');
+      instance.push('      hrmWrite: createOidcAuthorize(oidcVerifier, { permission: "hrm.write" }),');
+      instance.push('      hrmApprove: createOidcAuthorize(oidcVerifier, { permission: "hrm.approve" }),');
+      instance.push('      payrollRead: createOidcAuthorize(oidcVerifier, { permission: "payroll.read" }),');
+      instance.push('      payrollWrite: createOidcAuthorize(oidcVerifier, { permission: "payroll.write" }),');
       instance.push('      system: createOidcAuthorize(oidcVerifier, { permission: "system.read" }),');
       instance.push("    }");
       instance.push("  : undefined;");
@@ -315,6 +379,26 @@ export function renderServer(ctx: RenderContext): string {
     instance.push("  if (url.pathname.startsWith(\"/api/payments/\") && url.pathname.endsWith(\"/verify\")) return \"paymentVerify\";");
     instance.push("  if (url.pathname.startsWith(\"/api/payments\") && request.method === \"GET\") return \"payments\";");
     instance.push("  if (url.pathname === \"/api/inventory\" && request.method === \"GET\") return \"inventory\";");
+    instance.push("  if (url.pathname.startsWith(\"/api/crm\")) return request.method === \"GET\" ? \"crmRead\" : \"crmWrite\";");
+    instance.push("  if (url.pathname.startsWith(\"/api/procurement\")) {");
+    instance.push("    if (request.method === \"GET\") return \"procurementRead\";");
+    instance.push("    if (url.pathname.endsWith(\"/approve\")) return \"procurementApprove\";");
+    instance.push("    if (url.pathname.endsWith(\"/receipts\")) return \"procurementReceive\";");
+    instance.push("    if (url.pathname.endsWith(\"/match\")) return \"procurementMatch\";");
+    instance.push("    return \"procurementWrite\";");
+    instance.push("  }");
+    instance.push("  if (url.pathname.startsWith(\"/api/manufacturing\")) {");
+    instance.push("    if (request.method === \"GET\") return \"manufacturingRead\";");
+    instance.push("    if (url.pathname.includes(\"/quality-inspections\")) return \"manufacturingQuality\";");
+    instance.push("    if (url.pathname.endsWith(\"/reports\")) return \"manufacturingExecute\";");
+    instance.push("    return \"manufacturingWrite\";");
+    instance.push("  }");
+    instance.push("  if (url.pathname.startsWith(\"/api/hrm\")) {");
+    instance.push("    if (request.method === \"GET\") return \"hrmRead\";");
+    instance.push("    if (url.pathname.endsWith(\"/approve\")) return \"hrmApprove\";");
+    instance.push("    return \"hrmWrite\";");
+    instance.push("  }");
+    instance.push("  if (url.pathname.startsWith(\"/api/payroll\")) return request.method === \"GET\" ? \"payrollRead\" : \"payrollWrite\";");
     instance.push("  if (url.pathname === \"/api/routes\") return \"system\";");
     instance.push("  return undefined;");
     instance.push("}");
@@ -339,6 +423,11 @@ export function renderServer(ctx: RenderContext): string {
   if (modules.payment) composition.push("payments");
   if (modules.accounting) composition.push("accounting");
   if (modules.commerce) composition.push("commerce");
+  if (modules.crm) composition.push("crm");
+  if (modules.procurement) composition.push("procurement");
+  if (modules.manufacturing) composition.push("manufacturing");
+  if (modules.hrm) composition.push("hrm");
+  if (modules.payroll) composition.push("payroll");
   if (modules.auth) composition.push("auth");
   if (!modules.auth) {
     instance.push('if (process.env.NABA_REQUIRE_ADMIN_AUTH === "1") {');
@@ -549,6 +638,56 @@ export function renderAppTest(countryCode: string, plan: InstallPlan): string {
     lines.push("  assert.equal(response.status, 200);");
     lines.push("  const body = (await response.json()) as { country?: { primary?: string } | string };");
     lines.push("  assert.ok(body.country !== undefined);");
+    lines.push("});");
+  }
+  if (modules.crm) {
+    lines.push("");
+    lines.push('test("GET /api/crm/pipeline returns an empty pipeline", async () => {');
+    lines.push("  const response = await app.handle(new Request(`${origin}/api/crm/pipeline`));");
+    lines.push("  assert.equal(response.status, 200);");
+    lines.push("  const body = (await response.json()) as { openCount?: number; wonValue?: number };");
+    lines.push("  assert.equal(body.openCount, 0);");
+    lines.push("  assert.equal(body.wonValue, 0);");
+    lines.push("});");
+  }
+  if (modules.procurement) {
+    lines.push("");
+    lines.push('test("GET /api/procurement/summary returns an empty summary", async () => {');
+    lines.push("  const response = await app.handle(new Request(`${origin}/api/procurement/summary`));");
+    lines.push("  assert.equal(response.status, 200);");
+    lines.push("  const body = (await response.json()) as { suppliers?: number; pendingApprovals?: number };");
+    lines.push("  assert.equal(body.suppliers, 0);");
+    lines.push("  assert.equal(body.pendingApprovals, 0);");
+    lines.push("});");
+  }
+  if (modules.manufacturing) {
+    lines.push("");
+    lines.push('test("GET /api/manufacturing/summary returns an empty summary", async () => {');
+    lines.push("  const response = await app.handle(new Request(`${origin}/api/manufacturing/summary`));");
+    lines.push("  assert.equal(response.status, 200);");
+    lines.push("  const body = (await response.json()) as { openWorkOrders?: number; completed?: number };");
+    lines.push("  assert.equal(body.openWorkOrders, 0);");
+    lines.push("  assert.equal(body.completed, 0);");
+    lines.push("});");
+  }
+  if (modules.hrm) {
+    lines.push("");
+    lines.push('test("GET /api/hrm/summary returns an empty summary", async () => {');
+    lines.push("  const response = await app.handle(new Request(`${origin}/api/hrm/summary`));");
+    lines.push("  assert.equal(response.status, 200);");
+    lines.push("  const body = (await response.json()) as { headcount?: number; departments?: number };");
+    lines.push("  assert.equal(body.headcount, 0);");
+    lines.push("  assert.equal(body.departments, 0);");
+    lines.push("});");
+  }
+  if (modules.payroll) {
+    lines.push("");
+    lines.push('test("GET /api/payroll/summary returns an empty summary", async () => {');
+    lines.push("  const response = await app.handle(new Request(`${origin}/api/payroll/summary`));");
+    lines.push("  assert.equal(response.status, 200);");
+    lines.push("  const body = (await response.json()) as { runs?: number; netTotal?: number };");
+    lines.push("  assert.equal(body.runs, 0);");
+    lines.push("  assert.equal(body.netTotal, 0);");
     lines.push("});");
   }
   lines.push("");

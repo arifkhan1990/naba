@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/email-resend",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Resend sandbox transactional email adapter.",
   "keywords": [
     "naba",

@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/country-bd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bangladesh country pack: BDT, bn-BD, VAT 15%, local providers.",
   "naba": {
     "apiVersion": "1",

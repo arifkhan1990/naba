@@ -1,0 +1,55 @@
+{
+  "name": "@nabasolution/manufacturing",
+  "version": "0.1.1",
+  "description": "Tenant-scoped manufacturing: work centers, BOMs, routings, work orders, production reporting and quality.",
+  "keywords": [
+    "naba",
+    "framework",
+    "full-stack",
+    "business-domain",
+    "manufacturing"
+  ],
+  "license": "MIT",
+  "author": "NABA Contributors",
+  "homepage": "https://github.com/arifkhan1990/naba#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifkhan1990/naba.git",
+    "directory": "packages/manufacturing"
+  },
+  "bugs": {
+    "url": "https://github.com/arifkhan1990/naba/issues"
+  },
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "naba.package.json"
+  ],
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@nabasolution/core": "workspace:*",
+    "@nabasolution/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@nabasolution/inventory": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

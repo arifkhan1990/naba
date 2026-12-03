@@ -13,7 +13,7 @@ closure of each prior risk is tracked in [docs/V0.4-STATUS.md](V0.4-STATUS.md)
 (prior matrices: [V0.3-STATUS.md](V0.3-STATUS.md),
 [V0.2-STATUS.md](V0.2-STATUS.md)). Three categories stay explicitly outside
 the code: external accounts (npm publishing, merchant certification, IdP
-provisioning), product scope (57 business domains), and architecture
+provisioning), product scope (52 business domains), and architecture
 (single-writer stock snapshots, no database RLS).
 
 ---
@@ -205,7 +205,7 @@ interface PackageManifest {
 ```
 Solution presets       ecommerce, marketplace, saas, crm, erp, ...
         │
-Business domains       commerce, inventory, payment, accounting (+ roadmap)
+Business domains       commerce, inventory, payment, accounting, CRM, procurement, manufacturing, HRM, payroll (+ roadmap)
         │
 Capabilities           orders, reservations, trials, refunds
         │
@@ -224,8 +224,10 @@ nothing depends upward on the CLI or a preset.
 
 A package boundary must be justified by independent lifecycle, data ownership,
 public contract or reuse. NABA will not split a domain into thirty packages
-just to look large. v0.3 ships five business packages; the roadmap catalog
-lists 61 domains with the capabilities they will own when implemented.
+just to look large. The current worktree ships ten business packages
+(commerce, inventory, payment, accounting, auth, CRM, procurement,
+manufacturing, HRM and payroll); the roadmap catalog lists 61 domains with the capabilities they will
+own when implemented.
 
 ---
 
@@ -650,10 +652,11 @@ The registry catalogues 61 business domains in eight groups:
 8. Governance, legal, risk and compliance
 9. Industry systems (healthcare, education, hospitality, construction, ...)
 
-Only four domains are implemented (commerce, inventory, payment, accounting —
-five business packages including auth); the other **57 domains remain explicitly
-marked `planned`** and the CLI refuses to install them. This keeps the
-architecture honest and gives the ecosystem a machine-readable backlog.
+Nine domains are implemented (commerce, inventory, payment, accounting, CRM,
+procurement, manufacturing, HRM and payroll — ten business packages including
+auth); the other **52 domains remain explicitly marked `planned`** and the CLI refuses to
+install them. This keeps the architecture honest and gives the ecosystem a
+machine-readable backlog.
 
 ---
 
@@ -661,7 +664,7 @@ architecture honest and gives the ecosystem a machine-readable backlog.
 
 - Replacing npm/pnpm with a new package registry.
 - Publishing `@nabasolution/*` packages to npm (the workspace is source-distributed;
-  `pnpm release:check` — 34 packages packable — and the release workflow
+  `pnpm release:check` — 39 packages packable — and the release workflow
   exist, but publishing needs an npm token, a version bump from `0.1.0`, and
   happens outside this milestone).
 - A full production migration runner with module-owned relational schemas
@@ -709,9 +712,8 @@ three-browser E2E tests — while staying honest about what is external.
    agents and optimization proposals — still requiring explicit approval;
    autonomous modification of existing files stays out of scope until it can be
    proven safe.
-6. **More domains (v0.5+).** CRM, procurement, HR/payroll, manufacturing,
-   billing and the remaining 57 catalogued domains, one deep capability at a
-   time.
+6. **More domains (v0.5+).** Logistics, billing and the remaining 52
+   catalogued domains, one deep capability at a time.
 7. **Registry and ecosystem (v1.0).** Hosted package registry, trust levels,
    signing, compatibility matrices, SDK and community publishing (requires the
    npm release first).

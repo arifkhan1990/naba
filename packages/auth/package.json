@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/auth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HMAC-signed tokens and RBAC authorization helpers for NABA.",
   "keywords": [
     "naba",

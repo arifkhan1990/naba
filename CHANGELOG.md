@@ -9,6 +9,10 @@
   silently). Generated projects pin the CLI version instead of a hardcoded
   range. Added `pnpm release:pack`, `scripts/bump-version.mjs`,
   `docs/RELEASING.md` and a provenance-enabled release workflow.
+- **npm release `0.1.1` (2026-12-03):** all 39 `@nabasolution/*` packages are
+  published, including the new CRM, procurement, HRM, payroll and manufacturing
+  domains. `npx @nabasolution/cli` installs the CLI and its templates without a
+  checkout.
 - **npm scope is `@nabasolution/*`.** The `naba` org was unavailable on npm, so
   every package, import, registry entry, template and example moved to the
   `@nabasolution` scope. The CLI binary is still `naba`.

@@ -1070,13 +1070,13 @@ naba ai generate "<request>" [--dry-run] [--yes] [--force] [--json]
 - Acceptance unchanged except the US probe now asserts state tax: **BD 14,
   US 15** checks. Workspace suite: ~326 tests (last full run 324 passed, 0
   failed, 2 optional PostgreSQL-server skips that need `DATABASE_URL`);
-  `pnpm release:check` reports 34 packages packable (publishing still external,
+  `pnpm release:check` reports 39 packages packable (publishing still external,
   versions still `0.1.0`).
 
 ## 15. v0.4 additions
 
 Additive to sections 1–14, which remain valid. v0.4 closes the remaining
-*code-level* gaps; external accounts, the 57-domain product scope and the
+*code-level* gaps; external accounts, the 52-domain product scope and the
 single-writer/RLS architecture boundary stay outside. Verification:
 [V0.4-STATUS.md](V0.4-STATUS.md).
 
@@ -1202,6 +1202,6 @@ export function renderTaxFilingCsv(input: TaxFilingExport): string;
   2026-12-02).
 - Acceptance: **BD 14 / US 15** (US includes `US-CA` 7.25% state tax).
 - Browser E2E: **15/15** across Chromium, Firefox and WebKit.
-- `pnpm release:check`: **34 packages packable** (publishing external,
+- `pnpm release:check`: **39 packages packable** (publishing external,
   versions still `0.1.0`).
 - API image: **≈154.8 MB**, digest-pinned, healthcheck verified.

@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/inventory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tenant-scoped stock reservations, commits, releases and restocking.",
   "keywords": [
     "naba",

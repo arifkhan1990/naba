@@ -1,0 +1,43 @@
+{
+  "name": "@nabasolution/payroll",
+  "version": "0.1.1",
+  "description": "Tenant-scoped payroll: salary structures, payroll runs, payslips, deductions and tax.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "business-domain",
+    "domain": "payroll",
+    "countries": [
+      "*"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@nabasolution/core": "^0.1.0",
+      "@nabasolution/hrm": "^0.1.0",
+      "@nabasolution/runtime": "^0.1.0"
+    },
+    "provides": [
+      "payroll.salary-structures",
+      "payroll.payroll-runs",
+      "payroll.payslips",
+      "payroll.calculation",
+      "payroll.tax"
+    ],
+    "permissions": [
+      "payroll.read",
+      "payroll.write",
+      "payroll.approve"
+    ],
+    "events": {
+      "publishes": [
+        "payroll.salary_structure.created",
+        "payroll.salary_structure.revised",
+        "payroll.run.created",
+        "payroll.run.completed",
+        "payroll.run.cancelled",
+        "payroll.payslip.issued"
+      ],
+      "subscribes": []
+    }
+  }
+}

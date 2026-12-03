@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/country-sg",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Singapore country pack: SGD, en-SG, GST 9%.",
   "naba": {
     "apiVersion": "1",

@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/country-gb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "United Kingdom country pack: GBP, en-GB, VAT 20%.",
   "naba": {
     "apiVersion": "1",

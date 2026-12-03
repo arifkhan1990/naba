@@ -226,7 +226,7 @@ test("dependency cycles fail the plan", () => {
 });
 
 test("country presets do not leak planned capabilities into modules", () => {
-  for (const presetId of ["ecommerce", "marketplace", "saas", "crm", "erp", "lms", "booking", "logistics"]) {
+  for (const presetId of ["ecommerce", "marketplace", "saas", "crm", "erp", "procurement", "manufacturing", "hrm", "lms", "booking", "logistics"]) {
     const plan = resolveInstallPlan({ country: "BD", preset: presetId });
     assert.equal(plan.ok, true, `${presetId}: ${plan.errors.join("; ")}`);
     for (const entry of plan.required) {

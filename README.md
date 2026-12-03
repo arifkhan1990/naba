@@ -31,17 +31,24 @@ and so on.
 > chain** — digest-pinned base images, CycloneDX SBOM in CI, SHA-pinned GitHub
 > Actions, Helm `image.digest`. What it is **not**: production- or
 > merchant-certified, IdP-provisioned, RLS-backed, or horizontally scalable
-> for stock. 57 of 61 business domains remain catalogued but planned. Read
+> for stock. 52 of 61 business domains remain catalogued but planned. Read
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for scope and non-goals and
 > [docs/V0.4-STATUS.md](docs/V0.4-STATUS.md) for the current
 > risk-closure matrix (prior matrices: [V0.3](docs/V0.3-STATUS.md),
 > [V0.2](docs/V0.2-STATUS.md)).
 >
-> **Distribution.** The source tree is public and usable today — see
-> [Use it](#use-it). npm packages are release-ready: `pnpm release:check`
-> validates all 34 packages and `pnpm release:pack` builds installable tarballs.
-> The first publish is a maintainer step, after which `npx @nabasolution/cli` needs no
-> checkout. See [docs/RELEASING.md](docs/RELEASING.md).
+> **Distribution.** The source tree is public and all 39 `@nabasolution/*`
+> packages are published to npm at **v0.1.1**, so `npx @nabasolution/cli` needs
+> no checkout. `pnpm release:check` validates the set and
+> `pnpm release:pack` builds installable tarballs. See
+> [docs/RELEASING.md](docs/RELEASING.md).
+>
+> **Post-v0.4 worktree additions.** `@nabasolution/crm` and
+> `@nabasolution/procurement` are now implemented domains with tenant-scoped
+> services, REST routes, events, snapshots, tests and generated-project
+> wiring. Nine of 61 business domains are implemented; 52 remain planned. The
+> `crm`, `procurement`, `manufacturing`, `hrm` and `erp` presets generate
+> runnable projects.
 
 ---
 
@@ -65,7 +72,7 @@ pnpm --filter my-store start
 Open <http://localhost:3000/api/health> and
 <http://localhost:3000/api/catalog>.
 
-**From npm (after the first publish).** No clone or build step:
+**From npm.** No clone or build step:
 
 ```bash
 npx @nabasolution/cli create my-store --country BD --preset ecommerce --yes
@@ -106,10 +113,15 @@ curl http://localhost:3000/api/health
 curl http://localhost:3000/api/catalog
 ```
 
-Two generated examples are included: `examples/demo-store` (Bangladesh) and
-`examples/us-store` (United States). Both are current-wiring projects —
+Six generated examples are included: `examples/demo-store` (Bangladesh
+e-commerce), `examples/us-store` (United States e-commerce),
+`examples/crm-demo` (CRM API), `examples/procurement-demo` (procurement API),
+`examples/manufacturing-demo` (manufacturing API) and `examples/hrm-demo`
+(HR + payroll API). The storefront examples use the
 PostgreSQL store, tax engine, OIDC-capable RBAC guards and the shared Postgres
-runtime — and both pass the same acceptance probe.
+runtime, and both pass the same acceptance probe. The CRM, procurement and HR
+examples are backend-only and use the same generated project path with
+`--frontend none`.
 
 ### Data, auth, webhooks and providers (v0.4)
 
@@ -261,6 +273,11 @@ rewrites existing files.
 | `@nabasolution/inventory` | Atomic reservations, commits, releases, restocking (tenant-scoped) |
 | `@nabasolution/payment` | Payment orchestration, verification, refunds, signature-verified webhooks (tenant-scoped) |
 | `@nabasolution/accounting` | Double-entry journals and trial balance (tenant-scoped) |
+| `@nabasolution/crm` | Accounts, contacts, lead conversion, opportunities, pipeline analytics and activities (tenant-scoped) |
+| `@nabasolution/procurement` | Suppliers, requisitions, RFQs, quotes, purchase orders, receiving, invoice matching and scorecards (tenant-scoped) |
+| `@nabasolution/hrm` | Departments, positions, employees, contracts, attendance, shifts, leave and lifecycle (tenant-scoped) |
+| `@nabasolution/payroll` | Salary structures, payroll runs, payslips, deductions and flat-rate tax (tenant-scoped) |
+| `@nabasolution/manufacturing` | Work centers, BOMs, routings, work orders, production reporting and quality inspections (tenant-scoped) |
 | `@nabasolution/auth` | HMAC-signed tokens, `authorize` RBAC helper |
 | `@nabasolution/auth-oidc` | OIDC/JWT verification (jose, JWKS, RS256/ES256) for admin guards |
 | `@nabasolution/country-*` | BD, US, GB, AE, IN, SG, CA, SA country data |
@@ -288,7 +305,7 @@ my-store/
 
 ```bash
 pnpm verify                       # build + workspace unit tests + both acceptance probes
-pnpm release:check                # pack-readiness (34 packages) — does not publish
+pnpm release:check                # pack-readiness (39 packages) — does not publish
 pnpm release:pack                 # installable tarballs in release/packages
 pnpm --filter demo-store build
 pnpm --filter demo-store test
@@ -321,7 +338,9 @@ numbers.
 - [docs/CONTRACTS.md](docs/CONTRACTS.md) — public interfaces and acceptance criteria (v0.1 baseline + v0.2–v0.4 additions)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design, roadmap, risks
 - [docs/RELEASING.md](docs/RELEASING.md) — npm release, provenance and tarball bundle
+- [docs/NPM-PUBLISH-BATCHES.md](docs/NPM-PUBLISH-BATCHES.md) — 25 + 14 staged publish plan
 - [docs/V0.4-STATUS.md](docs/V0.4-STATUS.md) — current risk-closure matrix and verification commands
+- [docs/REQUIREMENTS-TRACEABILITY.md](docs/REQUIREMENTS-TRACEABILITY.md) — requirements-to-implementation matrix (done / partial / missing)
 - [docs/V0.3-STATUS.md](docs/V0.3-STATUS.md), [docs/V0.2-STATUS.md](docs/V0.2-STATUS.md) — prior milestone matrices
 - [e2e/README.md](e2e/README.md) — Playwright browser E2E setup and limits
 - [registry/catalog.json](registry/catalog.json) — machine-readable package and domain registry
@@ -358,11 +377,11 @@ numbers.
 v0.4 closes the remaining **code-level** gaps; it is **not a
 production-certified release**:
 
-- **57 of 61 business domains are a product roadmap.** They stay catalogued
+- **52 of 61 business domains are a product roadmap.** They stay catalogued
   and unplanned-installable; nothing is faked.
-- **npm publishing is external.** `pnpm release:check` (34 packages) and the
-  release workflow are ready, but an npm token and a version bump are required
-  — workspace packages are still `0.1.0`.
+- **Releases are maintainer-gated.** All 39 `@nabasolution/*` packages are
+  published at `0.1.1`; future releases need an npm token (or trusted
+  publishing) and `node scripts/bump-version.mjs`.
 - **Merchant certification, 3DS and payment-token decryption are external.**
   Webhook signature verification is implemented for five providers (Google Pay
   via gateway), but real provider accounts and approval are not ours.

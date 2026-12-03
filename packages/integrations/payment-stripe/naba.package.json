@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/payment-stripe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stripe sandbox payment adapter.",
   "naba": {
     "apiVersion": "1",

@@ -27,6 +27,43 @@ importers:
         specifier: ^5.9.2
         version: 5.9.3
 
+  examples/crm-demo:
+    dependencies:
+      '@nabasolution/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nabasolution/auth-oidc':
+        specifier: workspace:*
+        version: link:../../packages/auth-oidc
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@nabasolution/country-bd':
+        specifier: workspace:*
+        version: link:../../packages/countries/country-bd
+      '@nabasolution/crm':
+        specifier: workspace:*
+        version: link:../../packages/crm
+      '@nabasolution/database-postgres':
+        specifier: workspace:*
+        version: link:../../packages/database-postgres
+      '@nabasolution/persistence':
+        specifier: workspace:*
+        version: link:../../packages/persistence
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.7
+      tsx:
+        specifier: ^4.19.0
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+
   examples/demo-store:
     dependencies:
       '@nabasolution/accounting':
@@ -83,6 +120,123 @@ importers:
       '@nabasolution/tax':
         specifier: workspace:*
         version: link:../../packages/tax
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.7
+      tsx:
+        specifier: ^4.19.0
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+
+  examples/hrm-demo:
+    dependencies:
+      '@nabasolution/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nabasolution/auth-oidc':
+        specifier: workspace:*
+        version: link:../../packages/auth-oidc
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@nabasolution/country-bd':
+        specifier: workspace:*
+        version: link:../../packages/countries/country-bd
+      '@nabasolution/database-postgres':
+        specifier: workspace:*
+        version: link:../../packages/database-postgres
+      '@nabasolution/hrm':
+        specifier: workspace:*
+        version: link:../../packages/hrm
+      '@nabasolution/payroll':
+        specifier: workspace:*
+        version: link:../../packages/payroll
+      '@nabasolution/persistence':
+        specifier: workspace:*
+        version: link:../../packages/persistence
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.7
+      tsx:
+        specifier: ^4.19.0
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+
+  examples/manufacturing-demo:
+    dependencies:
+      '@nabasolution/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nabasolution/auth-oidc':
+        specifier: workspace:*
+        version: link:../../packages/auth-oidc
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@nabasolution/country-bd':
+        specifier: workspace:*
+        version: link:../../packages/countries/country-bd
+      '@nabasolution/database-postgres':
+        specifier: workspace:*
+        version: link:../../packages/database-postgres
+      '@nabasolution/inventory':
+        specifier: workspace:*
+        version: link:../../packages/inventory
+      '@nabasolution/manufacturing':
+        specifier: workspace:*
+        version: link:../../packages/manufacturing
+      '@nabasolution/persistence':
+        specifier: workspace:*
+        version: link:../../packages/persistence
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.7
+      tsx:
+        specifier: ^4.19.0
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+
+  examples/procurement-demo:
+    dependencies:
+      '@nabasolution/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nabasolution/auth-oidc':
+        specifier: workspace:*
+        version: link:../../packages/auth-oidc
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@nabasolution/country-bd':
+        specifier: workspace:*
+        version: link:../../packages/countries/country-bd
+      '@nabasolution/database-postgres':
+        specifier: workspace:*
+        version: link:../../packages/database-postgres
+      '@nabasolution/persistence':
+        specifier: workspace:*
+        version: link:../../packages/persistence
+      '@nabasolution/procurement':
+        specifier: workspace:*
+        version: link:../../packages/procurement
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
     devDependencies:
       '@types/node':
         specifier: ^22.15.0
@@ -269,6 +423,15 @@ importers:
         specifier: workspace:*
         version: link:../../core
 
+  packages/crm:
+    dependencies:
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../core
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../runtime
+
   packages/database-postgres:
     dependencies:
       '@electric-sql/pglite':
@@ -287,6 +450,15 @@ importers:
       '@types/pg':
         specifier: ^8.15.5
         version: 8.23.1
+
+  packages/hrm:
+    dependencies:
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../core
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../runtime
 
   packages/integrations/email-resend:
     dependencies:
@@ -381,6 +553,19 @@ importers:
         specifier: workspace:*
         version: link:../runtime
 
+  packages/manufacturing:
+    dependencies:
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../core
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../runtime
+    devDependencies:
+      '@nabasolution/inventory':
+        specifier: workspace:*
+        version: link:../inventory
+
   packages/payment:
     dependencies:
       '@nabasolution/core':
@@ -390,11 +575,32 @@ importers:
         specifier: workspace:*
         version: link:../runtime
 
+  packages/payroll:
+    dependencies:
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../core
+      '@nabasolution/hrm':
+        specifier: workspace:*
+        version: link:../hrm
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../runtime
+
   packages/persistence:
     dependencies:
       '@nabasolution/core':
         specifier: workspace:*
         version: link:../core
+
+  packages/procurement:
+    dependencies:
+      '@nabasolution/core':
+        specifier: workspace:*
+        version: link:../core
+      '@nabasolution/runtime':
+        specifier: workspace:*
+        version: link:../runtime
 
   packages/runtime:
     dependencies:

@@ -1,6 +1,6 @@
 {
   "name": "@nabasolution/payment-bkash",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "bKash sandbox payment adapter for Bangladesh.",
   "naba": {
     "apiVersion": "1",

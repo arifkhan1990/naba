@@ -1,0 +1,63 @@
+{
+  "name": "@nabasolution/procurement",
+  "version": "0.1.1",
+  "description": "Tenant-scoped procurement: suppliers, requisitions, RFQs, quotes, purchase orders, receiving and invoice matching.",
+  "naba": {
+    "apiVersion": "1",
+    "type": "business-domain",
+    "domain": "procurement",
+    "countries": [
+      "*"
+    ],
+    "maturity": "beta",
+    "implemented": true,
+    "dependencies": {
+      "@nabasolution/core": "^0.1.0",
+      "@nabasolution/runtime": "^0.1.0"
+    },
+    "provides": [
+      "procurement.suppliers",
+      "procurement.requisitions",
+      "procurement.rfqs",
+      "procurement.quotes",
+      "procurement.purchase-orders",
+      "procurement.receiving",
+      "procurement.invoice-matching",
+      "procurement.scorecards"
+    ],
+    "permissions": [
+      "procurement.read",
+      "procurement.write",
+      "procurement.approve",
+      "procurement.receive",
+      "procurement.match"
+    ],
+    "events": {
+      "publishes": [
+        "procurement.supplier.created",
+        "procurement.supplier.updated",
+        "procurement.supplier.archived",
+        "procurement.requisition.created",
+        "procurement.requisition.submitted",
+        "procurement.requisition.approved",
+        "procurement.requisition.rejected",
+        "procurement.requisition.converted",
+        "procurement.rfq.created",
+        "procurement.rfq.issued",
+        "procurement.rfq.awarded",
+        "procurement.quote.received",
+        "procurement.quote.selected",
+        "procurement.purchase_order.created",
+        "procurement.purchase_order.submitted",
+        "procurement.purchase_order.approved",
+        "procurement.purchase_order.ordered",
+        "procurement.purchase_order.cancelled",
+        "procurement.goods_receipt.completed",
+        "procurement.invoice.matched",
+        "procurement.invoice.exception",
+        "procurement.invoice.approved"
+      ],
+      "subscribes": []
+    }
+  }
+}

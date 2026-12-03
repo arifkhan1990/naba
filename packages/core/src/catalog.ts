@@ -150,6 +150,223 @@ export const PACKAGE_MANIFESTS: PackageManifest[] = [
       subscribes: ["order.confirmed"]
     }
   }),
+  manifest(
+    "@nabasolution/crm",
+    "Tenant-scoped accounts, contacts, leads, opportunities, activities and pipeline analytics.",
+    {
+      type: "business-domain",
+      domain: "crm",
+      maturity: "beta",
+      implemented: true,
+      countries: ["*"],
+      dependencies: { ...CORE_DEP, "@nabasolution/runtime": "^0.1.0" },
+      provides: [
+        "crm.accounts",
+        "crm.contacts",
+        "crm.leads",
+        "crm.opportunities",
+        "crm.activities",
+        "crm.pipeline"
+      ],
+      permissions: ["crm.read", "crm.write", "crm.leads.manage", "crm.opportunities.manage"],
+      events: {
+        publishes: [
+          "crm.account.created",
+          "crm.account.updated",
+          "crm.account.archived",
+          "crm.contact.created",
+          "crm.contact.updated",
+          "crm.lead.created",
+          "crm.lead.qualified",
+          "crm.lead.converted",
+          "crm.lead.disqualified",
+          "crm.opportunity.created",
+          "crm.opportunity.stage_changed",
+          "crm.opportunity.won",
+          "crm.opportunity.lost",
+          "crm.activity.logged",
+          "crm.activity.completed"
+        ],
+        subscribes: []
+      }
+    }
+  ),
+  manifest(
+    "@nabasolution/procurement",
+    "Suppliers, requisitions, RFQs, quotes, purchase orders, receiving and invoice matching.",
+    {
+      type: "business-domain",
+      domain: "procurement",
+      maturity: "beta",
+      implemented: true,
+      countries: ["*"],
+      dependencies: { ...CORE_DEP, "@nabasolution/runtime": "^0.1.0" },
+      provides: [
+        "procurement.suppliers",
+        "procurement.requisitions",
+        "procurement.rfqs",
+        "procurement.quotes",
+        "procurement.purchase-orders",
+        "procurement.receiving",
+        "procurement.invoice-matching",
+        "procurement.scorecards"
+      ],
+      permissions: [
+        "procurement.read",
+        "procurement.write",
+        "procurement.approve",
+        "procurement.receive",
+        "procurement.match"
+      ],
+      events: {
+        publishes: [
+          "procurement.supplier.created",
+          "procurement.supplier.updated",
+          "procurement.supplier.archived",
+          "procurement.requisition.created",
+          "procurement.requisition.submitted",
+          "procurement.requisition.approved",
+          "procurement.requisition.rejected",
+          "procurement.requisition.converted",
+          "procurement.rfq.created",
+          "procurement.rfq.issued",
+          "procurement.rfq.awarded",
+          "procurement.quote.received",
+          "procurement.quote.selected",
+          "procurement.purchase_order.created",
+          "procurement.purchase_order.submitted",
+          "procurement.purchase_order.approved",
+          "procurement.purchase_order.ordered",
+          "procurement.purchase_order.cancelled",
+          "procurement.goods_receipt.completed",
+          "procurement.invoice.matched",
+          "procurement.invoice.exception",
+          "procurement.invoice.approved"
+        ],
+        subscribes: []
+      }
+    }
+  ),
+  manifest(
+    "@nabasolution/hrm",
+    "Departments, positions, employees, contracts, attendance, shifts and leave.",
+    {
+      type: "business-domain",
+      domain: "hrm",
+      maturity: "beta",
+      implemented: true,
+      countries: ["*"],
+      dependencies: { ...CORE_DEP, "@nabasolution/runtime": "^0.1.0" },
+      provides: [
+        "hrm.departments",
+        "hrm.positions",
+        "hrm.employees",
+        "hrm.contracts",
+        "hrm.attendance",
+        "hrm.shifts",
+        "hrm.leave"
+      ],
+      permissions: ["hrm.read", "hrm.write", "hrm.approve"],
+      events: {
+        publishes: [
+          "hrm.department.created",
+          "hrm.position.created",
+          "hrm.shift.created",
+          "hrm.employee.created",
+          "hrm.employee.updated",
+          "hrm.employee.activated",
+          "hrm.employee.terminated",
+          "hrm.contract.created",
+          "hrm.contract.ended",
+          "hrm.attendance.recorded",
+          "hrm.leave.requested",
+          "hrm.leave.approved",
+          "hrm.leave.rejected",
+          "hrm.leave.cancelled"
+        ],
+        subscribes: []
+      }
+    }
+  ),
+  manifest(
+    "@nabasolution/payroll",
+    "Salary structures, payroll runs, payslips, deductions and flat-rate tax.",
+    {
+      type: "business-domain",
+      domain: "payroll",
+      maturity: "beta",
+      implemented: true,
+      countries: ["*"],
+      dependencies: {
+        ...CORE_DEP,
+        "@nabasolution/hrm": "^0.1.0",
+        "@nabasolution/runtime": "^0.1.0"
+      },
+      provides: [
+        "payroll.salary-structures",
+        "payroll.payroll-runs",
+        "payroll.payslips",
+        "payroll.calculation",
+        "payroll.tax"
+      ],
+      permissions: ["payroll.read", "payroll.write", "payroll.approve"],
+      events: {
+        publishes: [
+          "payroll.salary_structure.created",
+          "payroll.salary_structure.revised",
+          "payroll.run.created",
+          "payroll.run.completed",
+          "payroll.run.cancelled",
+          "payroll.payslip.issued"
+        ],
+        subscribes: []
+      }
+    }
+  ),
+  manifest(
+    "@nabasolution/manufacturing",
+    "Work centers, BOMs, routings, work orders, production reporting and quality inspections.",
+    {
+      type: "business-domain",
+      domain: "manufacturing",
+      maturity: "beta",
+      implemented: true,
+      countries: ["*"],
+      dependencies: { ...CORE_DEP, "@nabasolution/runtime": "^0.1.0" },
+      optionalDependencies: { "@nabasolution/inventory": "^0.1.0" },
+      provides: [
+        "manufacturing.work-centers",
+        "manufacturing.boms",
+        "manufacturing.routings",
+        "manufacturing.work-orders",
+        "manufacturing.production",
+        "manufacturing.quality"
+      ],
+      permissions: [
+        "manufacturing.read",
+        "manufacturing.write",
+        "manufacturing.execute",
+        "manufacturing.quality"
+      ],
+      events: {
+        publishes: [
+          "manufacturing.work_center.created",
+          "manufacturing.bom.created",
+          "manufacturing.bom.activated",
+          "manufacturing.bom.archived",
+          "manufacturing.routing.created",
+          "manufacturing.work_order.created",
+          "manufacturing.work_order.released",
+          "manufacturing.work_order.started",
+          "manufacturing.production.reported",
+          "manufacturing.work_order.completed",
+          "manufacturing.work_order.cancelled",
+          "manufacturing.quality_inspection.completed"
+        ],
+        subscribes: []
+      }
+    }
+  ),
   manifest("@nabasolution/tax", "Country and region tax engine with inclusive/exclusive rates.", {
     type: "business-capability",
     domain: "tax",
@@ -481,11 +698,20 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     id: "crm",
     name: "CRM",
     group: GROUPS.marketing,
-    status: "planned",
+    status: "implemented",
     packages: ["@nabasolution/crm"],
-    capabilities: ["contacts", "accounts", "deals", "pipeline", "activities"],
-    dependencies: ["customer-experience"],
-    description: "Contacts, accounts, deal pipelines and activity tracking."
+    capabilities: [
+      "accounts",
+      "contacts",
+      "leads",
+      "opportunities",
+      "pipeline",
+      "activities",
+      "conversion",
+      "forecasting"
+    ],
+    dependencies: [],
+    description: "Accounts, contacts, lead conversion, deal pipelines and activity tracking."
   },
   {
     id: "sales-automation",
@@ -591,11 +817,20 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     id: "procurement",
     name: "Procurement",
     group: GROUPS.supply,
-    status: "planned",
+    status: "implemented",
     packages: ["@nabasolution/procurement"],
-    capabilities: ["purchase-orders", "rfq", "approvals", "receiving"],
-    dependencies: ["supplier-management", "inventory-warehouse"],
-    description: "Purchase orders, RFQs, approval chains and goods receiving."
+    capabilities: [
+      "suppliers",
+      "requisitions",
+      "rfqs",
+      "quotes",
+      "purchase-orders",
+      "receiving",
+      "invoice-matching",
+      "scorecards"
+    ],
+    dependencies: [],
+    description: "Supplier sourcing, approvals, purchase orders, receiving and invoice matching."
   },
   {
     id: "supplier-management",
@@ -641,11 +876,20 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     id: "manufacturing",
     name: "Manufacturing",
     group: GROUPS.supply,
-    status: "planned",
+    status: "implemented",
     packages: ["@nabasolution/manufacturing"],
-    capabilities: ["bom", "work-orders", "routing", "shop-floor"],
-    dependencies: ["inventory-warehouse", "qms", "plm"],
-    description: "Bills of material, work orders, routings and shop-floor execution."
+    capabilities: [
+      "work-centers",
+      "boms",
+      "routings",
+      "work-orders",
+      "production",
+      "quality",
+      "material-requirements",
+      "scrap"
+    ],
+    dependencies: ["inventory-warehouse"],
+    description: "BOMs, routings, work orders, production reporting and quality inspections."
   },
   {
     id: "plm",
@@ -691,11 +935,20 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     id: "hrm",
     name: "HRM",
     group: GROUPS.people,
-    status: "planned",
+    status: "implemented",
     packages: ["@nabasolution/hrm"],
-    capabilities: ["employees", "org-structure", "leave", "documents"],
-    dependencies: ["payroll"],
-    description: "Employee records, org structure, leave and HR documents."
+    capabilities: [
+      "departments",
+      "positions",
+      "employees",
+      "contracts",
+      "attendance",
+      "shifts",
+      "leave",
+      "lifecycle"
+    ],
+    dependencies: [],
+    description: "Employee records, org structure, contracts, attendance, shifts and leave."
   },
   {
     id: "workforce",
@@ -711,11 +964,18 @@ const DOMAIN_SEEDS: DomainSeed[] = [
     id: "payroll",
     name: "Payroll",
     group: GROUPS.people,
-    status: "planned",
+    status: "implemented",
     packages: ["@nabasolution/payroll"],
-    capabilities: ["pay-runs", "deductions", "benefits", "payslips"],
-    dependencies: ["hrm", "accounting"],
-    description: "Pay runs, deductions, benefits and payslip generation."
+    capabilities: [
+      "salary-structures",
+      "pay-runs",
+      "deductions",
+      "tax",
+      "payslips",
+      "revisions"
+    ],
+    dependencies: ["hrm"],
+    description: "Salary structures, pay runs, deductions, flat-rate tax and payslips."
   },
   {
     id: "talent-performance",
@@ -1087,15 +1347,49 @@ export const SOLUTION_PRESETS: SolutionPreset[] = [
   {
     id: "crm",
     name: "CRM",
-    description: "Authenticated customer relationship management foundation.",
-    modules: ["@nabasolution/auth"],
+    description: "Accounts, contacts, lead conversion, deal pipelines and activity tracking.",
+    modules: ["@nabasolution/auth", "@nabasolution/crm"],
     optional: ["@nabasolution/email-resend"]
   },
   {
     id: "erp",
     name: "ERP",
-    description: "Integrated commerce, stock, payment and accounting operations.",
-    modules: ["@nabasolution/auth", ...STORE_MODULES],
+    description:
+      "Integrated commerce, CRM, procurement, manufacturing, HR, payroll, stock, payment and accounting operations.",
+    modules: [
+      "@nabasolution/auth",
+      "@nabasolution/crm",
+      "@nabasolution/procurement",
+      "@nabasolution/manufacturing",
+      "@nabasolution/hrm",
+      "@nabasolution/payroll",
+      ...STORE_MODULES
+    ],
+    optional: ["@nabasolution/email-resend"]
+  },
+  {
+    id: "procurement",
+    name: "Procurement",
+    description: "Suppliers, requisitions, RFQs, purchase orders, receiving and invoice matching.",
+    modules: ["@nabasolution/auth", "@nabasolution/procurement"],
+    optional: ["@nabasolution/email-resend"]
+  },
+  {
+    id: "manufacturing",
+    name: "Manufacturing",
+    description: "Work centers, BOMs, routings, work orders, production reporting and quality.",
+    modules: [
+      "@nabasolution/auth",
+      "@nabasolution/inventory",
+      "@nabasolution/manufacturing"
+    ],
+    optional: ["@nabasolution/email-resend"]
+  },
+  {
+    id: "hrm",
+    name: "HR & Payroll",
+    description: "Employees, departments, contracts, attendance, leave, salary structures and payslips.",
+    modules: ["@nabasolution/auth", "@nabasolution/hrm", "@nabasolution/payroll"],
     optional: ["@nabasolution/email-resend"]
   },
   {

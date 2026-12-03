@@ -84,6 +84,11 @@ export interface ModuleSelection {
   payment: boolean;
   accounting: boolean;
   commerce: boolean;
+  crm: boolean;
+  procurement: boolean;
+  manufacturing: boolean;
+  hrm: boolean;
+  payroll: boolean;
   auth: boolean;
 }
 
@@ -92,6 +97,11 @@ const MODULE_PACKAGES = {
   payment: "@nabasolution/payment",
   accounting: "@nabasolution/accounting",
   commerce: "@nabasolution/commerce",
+  crm: "@nabasolution/crm",
+  procurement: "@nabasolution/procurement",
+  manufacturing: "@nabasolution/manufacturing",
+  hrm: "@nabasolution/hrm",
+  payroll: "@nabasolution/payroll",
   auth: "@nabasolution/auth",
 } as const;
 
@@ -102,6 +112,11 @@ export function moduleSelection(plan: InstallPlan): ModuleSelection {
     payment: installed.has(MODULE_PACKAGES.payment),
     accounting: installed.has(MODULE_PACKAGES.accounting),
     commerce: installed.has(MODULE_PACKAGES.commerce),
+    crm: installed.has(MODULE_PACKAGES.crm),
+    procurement: installed.has(MODULE_PACKAGES.procurement),
+    manufacturing: installed.has(MODULE_PACKAGES.manufacturing),
+    hrm: installed.has(MODULE_PACKAGES.hrm),
+    payroll: installed.has(MODULE_PACKAGES.payroll),
     auth: installed.has(MODULE_PACKAGES.auth),
   };
 }

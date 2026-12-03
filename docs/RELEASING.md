@@ -19,7 +19,7 @@ node scripts/bump-version.mjs 0.2.0
 pnpm install --lockfile-only
 ```
 
-The script updates the root `package.json`, all 34 `packages/**/package.json`
+The script updates the root `package.json`, all 39 `packages/**/package.json`
 and the catalog manifests (`naba.package.json`). `release:check` fails if the
 versions diverge.
 
@@ -72,6 +72,9 @@ pnpm -r publish --access public --no-git-checks
 `pnpm publish` rewrites `workspace:*` into the real version, so the published
 manifests are self-contained. Do not use `npm publish` from a package directory
 directly: npm leaves `workspace:*` untouched.
+
+If the account is limited to **25 publishes per day**, use the dependency-safe
+two-day plan in [NPM-PUBLISH-BATCHES.md](NPM-PUBLISH-BATCHES.md) (25 + 14).
 
 ## 5. Verify the public install
 
